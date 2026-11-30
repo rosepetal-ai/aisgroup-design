@@ -1,0 +1,36 @@
+/* The AIS theme for a PrimeVue + Tailwind 4 app: import it after tailwindcss, with AisPreset in PrimeVue and .dark
+   on <html> in dark mode (PrimeVue's darkModeSelector). */
+@import './theme/tokens.css';
+
+/* The kit's components carry Tailwind classes, and Tailwind does not scan node_modules on its own. */
+@source './components';
+
+/* Tailwind's dark: variant on the same class as PrimeVue. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Top bar buttons (the package Button's topbar variant): light text, a translucent hover and round, the one exception
+   to «never pills» (top-bar buttons are round by design). The focus ring on the bar is the light brand blue, ≥ 3:1. */
+.ais-topbar {
+  --p-button-text-primary-color: var(--ais-topbar-foreground);
+  --p-button-text-primary-hover-background: color-mix(in srgb, var(--ais-topbar-foreground) 10%, transparent);
+  --p-button-text-primary-active-background: color-mix(in srgb, var(--ais-topbar-foreground) 15%, transparent);
+  --p-button-text-secondary-color: var(--ais-topbar-foreground);
+  --p-button-text-secondary-hover-background: color-mix(in srgb, var(--ais-topbar-foreground) 10%, transparent);
+  --p-button-text-secondary-active-background: color-mix(in srgb, var(--ais-topbar-foreground) 15%, transparent);
+  --p-focus-ring-color: var(--ais-topbar-muted);
+  --p-button-primary-focus-ring-color: var(--ais-topbar-muted);
+  --p-button-secondary-focus-ring-color: var(--ais-topbar-muted);
+  --p-button-contrast-focus-ring-color: var(--ais-topbar-muted);
+  --p-button-rounded-border-radius: 9999px;
+}
+
+/* Between items of content on one line, where the guide forbids «·»: list space, no character. With the spaces of
+   the text it leaves about 1rem between items, as the facts under a PageLayout title (gap-x-4). */
+.ais-separator {
+  display: inline-block;
+  width: 0.5rem;
+}

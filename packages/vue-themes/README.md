@@ -1,8 +1,10 @@
 # Vue theme adapters
 
-`node packages/vue-themes/generate.mjs` generates both adapters and resolved light/dark tokens from `packages/design/styles.css`. `--check` fails on drift. `@aisgroup/design` remains the component source of truth; these are token adapters, not equivalent implementations of its blocks.
+`node packages/vue-themes/generate.mjs` generates both adapters, resolved light/dark tokens and the generated files of the PrimeVue kit (`packages/design/primevue`: roles, palette and icon map) from `packages/design/styles.css` and the icon migration map. `--check` fails on drift. `@aisgroup/design` remains the component source of truth.
 
-For PrimeVue, install `primevue@^4`, `@primeuix/themes@^2`, Vue and Tailwind v4. Both are MIT; PrimeVue 5 and `@primeuix/themes` 3 are under PrimeUI's commercial licence, so do not upgrade to them. Import `primevue.mjs` as `preset` and use `app.use(PrimeVue, { theme: { preset, options: { darkModeSelector: '.dark', cssLayer: { name: 'primevue', order: 'theme, base, primevue, utilities' } } } })`. Import Tailwind and `base.css`; put `.dark` on `html` when switching modes. `base.css` sets `color-scheme: dark` on `.dark`, which the button colours (`light-dark()`) need; an app with another dark class uses it as `darkModeSelector` and sets `color-scheme: dark` on it. Layout utilities stay in Tailwind. Do not import the shadcn component CSS into a PrimeVue app.
+An app keeps the UI framework it already has: our design comes in through PrimeVue or Vuetify, never by replacing them with the shadcn-vue components. Moving an app to another framework is its owner's decision, asked for explicitly.
+
+For PrimeVue, use the kit of `@aisgroup/design/primevue` (`packages/design/primevue/README.md`): AisPreset, which adds each component's measures to these colours, the theme CSS, Lucide icons and our blocks on PrimeVue. `primevue.mjs` is the colour-only preset it grows from. Install `primevue@^4`, `@primeuix/themes@^2`, Vue and Tailwind v4. Both are MIT; PrimeVue 5 and `@primeuix/themes` 3 are under PrimeUI's commercial licence, so do not upgrade to them. To use the colour-only preset, import `primevue.mjs` as `preset` and use `app.use(PrimeVue, { theme: { preset, options: { darkModeSelector: '.dark', cssLayer: { name: 'primevue', order: 'theme, base, primevue, utilities' } } } })`. Import Tailwind and `base.css`; put `.dark` on `html` when switching modes. `base.css` sets `color-scheme: dark` on `.dark`, which the button colours (`light-dark()`) need; an app with another dark class uses it as `darkModeSelector` and sets `color-scheme: dark` on it. Layout utilities stay in Tailwind. Do not import the shadcn component CSS into a PrimeVue app.
 
 For Vuetify, install `vuetify` and Vue. Import `vuetify/styles`, `base.css`, and `theme` from `vuetify.mjs`; use `createVuetify({ theme, defaults: { VCard: { elevation: 0 } } })`. Switch `theme.global.name.value` between `aisLight` and `aisDark`. Vuetify geometry, control typography, density, icons and interaction behaviour still need an application adapter and visual review; a colour preset alone does not make a screen compliant. Use the exported radius CSS variables when implementing that adapter, not guessed values.
 
@@ -10,7 +12,7 @@ For Vuetify, install `vuetify` and Vue. Import `vuetify/styles`, `base.css`, and
 
 ## Component mapping
 
-The reference is `packages/design/catalog.ts`, its source and examples, and the guide’s `using-components` page. These mappings select a counterpart; they do not authorize new variants. PrimeVue primary, secondary and danger button colours are mapped explicitly. Its stock info, success, warn and help severities are not additional AIS action variants; use the existing status icon-and-word rule and the exported AIS status tokens.
+The reference is `packages/design/catalog.ts`, its source and examples, and the guide’s `using-components` page. These mappings tell which framework component does the job of each of ours, so a screen built with it follows our rules; they do not authorize new variants. PrimeVue primary, secondary and danger button colours are mapped explicitly. Its stock info, success, warn and help severities are not additional AIS action variants; use the existing status icon-and-word rule and the exported AIS status tokens.
 
 | AIS component / job | PrimeVue | Vuetify |
 | --- | --- | --- |
@@ -28,7 +30,7 @@ The reference is `packages/design/catalog.ts`, its source and examples, and the 
 | Breadcrumb, Sidebar, Sheet | Breadcrumb, Drawer | VBreadcrumbs, VNavigationDrawer |
 | Collapsible, Separator, Slider | Panel, Divider, Slider | VExpansionPanels, VDivider, VSlider |
 | ScrollArea, Kbd, NavigationMenu, Carousel | semantic markup / Menubar / Carousel | markup / VMenu / VCarousel |
-| TopBar and other brand blocks | Compose from reference source; no drop-in equivalent | Compose from reference source; no drop-in equivalent |
+| TopBar and other brand blocks | The kit's Ais* blocks (AisTopBar, AisPageHeader, AisEmpty, AisFigureCards, AisStatusLabel, AisLoginPage) | Compose from reference source; no drop-in equivalent |
 
 ## Rules that survive the mapping
 
