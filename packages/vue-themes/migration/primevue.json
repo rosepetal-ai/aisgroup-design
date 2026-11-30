@@ -1,5 +1,5 @@
 {
- "description": "PrimeVue 4 (and the v3 names still found in apps) to @aisgroup/design. Each entry: from (component, directive, service or setup piece), import, to (registry names), status, props (PrimeVue prop or usage: what replaces it), needs (components being added to the package), notes; useToast and useConfirm also carry a bridge, a file that keeps PrimeVue's call shape over ours while a large app's callers move. A full redesign removes PrimeVue; the adapters in packages/vue-themes are only a bridge for screens not yet moved.",
+ "description": "PrimeVue 4 (and the v3 names still found in apps) to @aisgroup/design. Each entry: from (component, directive, service or setup piece), import, to (registry names), status, props (PrimeVue prop or usage: what replaces it), needs (components being added to the package), notes; useToast and useConfirm also carry a bridge, a file that keeps PrimeVue's call shape over ours while a large app's callers move. An app on PrimeVue keeps it: a redesign uses the kit of @aisgroup/design/primevue. This map serves an owner who asked explicitly to move the app onto our components, and, read the other way, tells which of our components a PrimeVue component stands for.",
  "library": "primevue",
  "version": "4",
  "statuses": {

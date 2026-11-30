@@ -1,5 +1,5 @@
 {
- "description": "Vuetify 3 to @aisgroup/design. Each entry: from (component, directive, composable or setup piece), import, to (registry names), status, props (Vuetify prop or usage: what replaces it), needs (components being added to the package), notes. A full redesign removes Vuetify; the adapters in packages/vue-themes are only a bridge for screens not yet moved.",
+ "description": "Vuetify 3 to @aisgroup/design. Each entry: from (component, directive, composable or setup piece), import, to (registry names), status, props (Vuetify prop or usage: what replaces it), needs (components being added to the package), notes. An app on Vuetify keeps it: a redesign adapts our design to Vuetify (packages/vue-themes). This map serves an owner who asked explicitly to move the app onto our components, and, read the other way, tells which of our components a Vuetify component stands for.",
  "library": "vuetify",
  "version": "3",
  "statuses": {

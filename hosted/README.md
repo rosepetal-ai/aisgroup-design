@@ -4,7 +4,7 @@ The read-only MCP at `https://design.aisgroup.ai/mcp` (also `aisgroup-design.web
 
 | Surface | Tool | Downloads |
 | --- | --- | --- |
-| Code | `design_code` | Tailwind v4 theme, Vue component search, source and examples (`@aisgroup/design`), website components (`@aisgroup/web`), the PrimeVue and Vuetify adapters (`name`: `preset`, `base`, `readme`, `tokens`), the PrimeVue, Vuetify and icon migration maps (`kind=migration`) |
+| Code | `design_code` | Tailwind v4 theme, Vue component search, source and examples (`@aisgroup/design`), website components (`@aisgroup/web`), the PrimeVue and Vuetify adapters (`name`: `preset`, `base`, `readme`, `tokens`; PrimeVue apps take the kit of `@aisgroup/design/primevue`, which the readme sets up), the PrimeVue, Vuetify and icon migration maps (`kind=migration`) |
 | Assets | `design_assets` | Logos, favicons, the five decorative patterns and backgrounds, approved media, fonts |
 | Examples | `design_examples` | Document HTML and PDFs, product component views, approved images |
 | Standards | `design_standards` | Tokens (DTCG, CSS, JS), guide search and sections, brand rules in en, es and ca |

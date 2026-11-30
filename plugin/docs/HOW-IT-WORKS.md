@@ -54,7 +54,7 @@ It also writes `catalogue.json`, the list of assets. Each asset's usage rule is 
 
 | Tool | Answers from |
 |---|---|
-| `design_code` | the package's `styles.css` as a Tailwind v4 theme; `r/<name>.json` for each component or block, with the install line `npx shadcn-vue@latest add https://design.aisgroup.ai/r/<name>.json`; the `@aisgroup/web` website components; the PrimeVue and Vuetify presets |
+| `design_code` | the package's `styles.css` as a Tailwind v4 theme; `r/<name>.json` for each component or block, with the install line `npx shadcn-vue@latest add https://design.aisgroup.ai/r/<name>.json`; the `@aisgroup/web` website components; the PrimeVue kit (`@aisgroup/design/primevue`) and the Vuetify adapter, for apps that stay on those frameworks |
 | `design_assets` | `catalogue.json`: logos, favicons, patterns and backgrounds, approved media and fonts, each with its rule and a download URL on the guide |
 | `design_examples` | the marketing kit (documents with page and PDF URLs, the HTML source in chunks), product component views and approved images |
 | `design_standards` | `ais-tokens.json` (DTCG, CSS or JS), the guide's skills searched by heading, and `brand.md` in en, es or ca |
