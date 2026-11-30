@@ -44,7 +44,8 @@ const FIXTURE = {
   'src/Page.vue': PAGE,
   'src/app.css': '.card { color: #ff0000; border-radius: 6px; }\n',
   'src/i18n/es.json': '{ "app": "AISVision Systems" }\n',
-  'package.json': '{ "name": "app", "dependencies": { "primevue": "^4.0.0" } }\n',
+  // An app on PrimeVue keeps it; adding our components' primitives on top is a second kit.
+  'package.json': '{ "name": "app", "dependencies": { "primevue": "^4.0.0", "reka-ui": "^2.0.0" } }\n',
   'src/components/ui/button/Button.vue': '<template><button class="bg-red-500 font-bold">x</button></template>\n',
 };
 

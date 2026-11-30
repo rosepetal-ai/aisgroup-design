@@ -163,14 +163,14 @@ export function inspect({ open, contents, perRule }) {
   });
 
   // button-height: our scale only, 36 px default, 32 px sm in dense rows, 44 px touch, and 40 px modal, the only height
-  // in a dialog footer. button-row-height: buttons on one line of a row share one height. Our Button keeps data-size
+  // in a dialog footer (ours, PrimeVue's or Vuetify's: an app keeps its framework). button-row-height: buttons on one line of a row share one height. Our Button keeps data-size
   // under a trigger's data-slot; card, bar (top bar) and inline buttons take their height from their content.
   const SCALE = [32, 36, 40, 44];
   const BUTTONS = '[data-slot="button"],[data-size][data-variant],.p-button,.v-btn,button:not([data-slot]):not([role])';
   const buttons = tops.flatMap((r) => [...(r.matches(BUTTONS) ? [r] : []), ...r.querySelectorAll(BUTTONS)])
     .filter((e) => !e.closest(SKIP) && visible(e) && box(e).width > 2 && !/^(?:card|bar|inline)$/.test(e.dataset.size ?? '') && getComputedStyle(e).display !== 'inline');
   for (const e of buttons) {
-    const h = Math.round(box(e).height), footer = e.closest('[data-slot="dialog-footer"],[data-slot="alert-dialog-footer"]');
+    const h = Math.round(box(e).height), footer = e.closest('[data-slot="dialog-footer"],[data-slot="alert-dialog-footer"],.p-dialog-footer,.v-dialog .v-card-actions');
     if (footer ? h !== 40 : !SCALE.includes(h)) add('button-height', e, { height: h, allowed: footer ? [40] : SCALE, size: e.dataset.size ?? null });
   }
   // ponytail: a row is the nearest flex row or grid, at most three levels up, holding another button.
