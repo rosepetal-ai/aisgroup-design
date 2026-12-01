@@ -1,5 +1,6 @@
 /* The AIS theme for a PrimeVue + Tailwind 4 app: import it after tailwindcss, with AisPreset in PrimeVue and .dark
    on <html> in dark mode (PrimeVue's darkModeSelector). */
+@import 'tw-animate-css';
 @import './theme/tokens.css';
 
 /* The kit's components carry Tailwind classes, and Tailwind does not scan node_modules on its own. */
