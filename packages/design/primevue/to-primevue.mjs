@@ -135,6 +135,8 @@ const svgSelectors = (code) =>
     .replace(/\[(&?[_>]?)svg(?=[\]:])/g, '[$1:is(svg,.li)')
     .replace(/\*:\[svg/g, '*:[:is(svg,.li)')
     .replace(/has-\[>svg\]/g, 'has-[>:is(svg,.li)]')
+    // a PrimeVue control is a box around its input, so it shows disabled as data-disabled, not :disabled
+    .replace(/(?<=[\s'"`])([\w-]*:)?peer-disabled:([^\s'"`]+)/g, (all, pre = '') => `${all} ${pre}peer-data-disabled:${all.slice(all.indexOf('peer-disabled:') + 14)}`)
 
 export function toAisComponent(source, file) {
   const ts = file.endsWith('.ts')
@@ -163,6 +165,7 @@ export function toAisComponent(source, file) {
       return `import { ${list.join(', ')} } from ${q}../${id}${q}`
     })
     .replace(/(from\s+['"]\.\/)([A-Z]\w*)\.vue(['"])/g, '$1Ais$2.vue$3')
+    .replace(/(from\s+['"]\.\.\/[\w-]+\/)([A-Z]\w*)\.vue(['"])/g, '$1Ais$2.vue$3')
     .replace(/export\s*\{\s*default as (\w+)\s*\}\s*from\s*(['"])\.\/Ais(\w+)\.vue\2/g, 'export { default as Ais$1 } from $2./Ais$3.vue$2')
   if (icons.length) out = out.replace(/(import \{ lucide \} from '\.\.\/lucide'\n)/, `$1${icons.join('\n')}\n`)
   return header(file, ts) + svgSelectors(toAisClasses(out))
@@ -170,52 +173,83 @@ export function toAisComponent(source, file) {
 
 export function generateComponents({ check = false } = {}) {
   const written = []
-  const skipped = []
   const stale = []
   // the kit's own flat components (AisEmpty.vue, AisStatusLabel.vue…) stand for ours of the same name
   const flat = new Set(fs.readdirSync(OUT).filter((f) => /^Ais\w+\.vue$/.test(f)))
-  for (const id of fs.readdirSync(UI).sort()) {
-    const dir = path.join(UI, id)
-    const files = fs.readdirSync(dir).filter((f) => /\.(vue|ts)$/.test(f) && f !== 'index.ts')
-    const done = new Set()
-    // until nothing changes: a file is generated when what it imports from beside it is in the kit
-    for (let again = true; again; ) {
-      again = false
-      for (const f of files) {
-        if (done.has(f)) continue
-        const dest = path.join(OUT, id, f.endsWith('.vue') ? aisFile(f) : f)
-        if (flat.has(aisFile(f)) || !isGenerated(dest)) {
-          done.add(f)
+  const dest = (id, f) => path.join(OUT, id, f.endsWith('.vue') ? aisFile(f) : f)
+  // what the kit has: its files on disk plus what this run generates
+  const have = new Set()
+  for (const id of fs.readdirSync(OUT)) if (fs.statSync(path.join(OUT, id)).isDirectory()) for (const f of fs.readdirSync(path.join(OUT, id))) have.add(`${id}/${f}`)
+  const handWritten = (file) => fs.existsSync(file) && !isGenerated(file)
+  const resolves = (id, code) =>
+    [...code.matchAll(/import\s+(?:type\s+)?(?:\{([^}]*)\}|\w+)\s*from\s*['"](\.{1,2}\/[^'"]*)['"]/g)].every(([, names = '', spec]) => {
+      if (spec === '.' || spec === '../../../lib/utils' || spec === '../primitive' || spec === '../lucide') return true
+      let m
+      if ((m = spec.match(/^\.\/([\w-]+\.vue)$/))) return have.has(`${id}/${m[1]}`)
+      if ((m = spec.match(/^\.\/([\w-]+)$/))) return have.has(`${id}/${m[1]}.ts`)
+      if ((m = spec.match(/^\.\.\/([\w-]+)\/([\w-]+\.vue)$/))) return have.has(`${m[1]}/${m[2]}`)
+      if ((m = spec.match(/^\.\.\/([\w-]+)$/)))
+        return names.split(',').map((n) => n.trim().split(/\s+as\s+/)[0]).filter((n) => /^Ais/.test(n)).every((n) => have.has(`${m[1]}/${n}.vue`) || flat.has(`${n}.vue`))
+      return false
+    })
+  const ids = fs.readdirSync(UI).sort()
+  const done = new Set()
+  for (let again = true; again; ) {
+    again = false
+    for (const id of ids) {
+      for (const f of fs.readdirSync(path.join(UI, id)).filter((f) => /\.(vue|ts)$/.test(f) && f !== 'index.ts')) {
+        const key = `${id}/${f}`
+        if (done.has(key)) continue
+        const file = dest(id, f)
+        if (flat.has(aisFile(f)) || handWritten(file)) {
+          done.add(key)
           continue
         }
-        const code = toAisComponent(fs.readFileSync(path.join(dir, f), 'utf8'), `${id}/${f}`)
-        const locals = [...code.matchAll(/from\s+['"]\.\/([\w-]+(?:\.vue)?)['"]/g)].map((m) => m[1])
-        const ready = locals.every((l) => fs.existsSync(path.join(OUT, id, l.endsWith('.vue') ? l : `${l}.ts`)) || [...done].some((d) => d === l || d === `${l}.ts`))
-        if (BEHAVIOUR.test(code) || /from\s+['"]reka-ui['"]/.test(code) || !ready) continue
-        done.add(f)
+        const code = toAisComponent(fs.readFileSync(path.join(UI, id, f), 'utf8'), key)
+        if (BEHAVIOUR.test(code) || /from\s+['"]reka-ui['"]/.test(code) || !resolves(id, code)) continue
+        done.add(key)
+        have.add(`${id}/${path.basename(file)}`)
         again = true
         if (check) {
-          if (!fs.existsSync(dest) || fs.readFileSync(dest, 'utf8') !== code) stale.push(path.relative(HERE, dest))
+          if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== code) stale.push(path.relative(HERE, file))
         } else {
-          fs.mkdirSync(path.dirname(dest), { recursive: true })
-          fs.writeFileSync(dest, code)
-          written.push(path.relative(HERE, dest))
+          fs.mkdirSync(path.dirname(file), { recursive: true })
+          fs.writeFileSync(file, code)
+          written.push(path.relative(HERE, file))
         }
       }
     }
-    for (const f of files) if (!done.has(f) && !fs.existsSync(path.join(OUT, id, f.endsWith('.vue') ? aisFile(f) : f))) skipped.push(`${id}/${f}`)
-    // the folder's index: ours renamed, listing what the kit has
+  }
+  // a generated file this run did not write is one whose component now needs the kit's own: it goes
+  const produced = new Set([...done].map((k) => { const [id, f] = k.split('/'); return path.join(id, f.endsWith('.vue') ? aisFile(f) : f) }))
+  for (const id of fs.readdirSync(OUT).filter((d) => fs.statSync(path.join(OUT, d)).isDirectory())) {
+    for (const f of fs.readdirSync(path.join(OUT, id))) {
+      const file = path.join(OUT, id, f)
+      if (f === 'index.ts' || produced.has(path.join(id, f)) || !isGenerated(file)) continue
+      have.delete(`${id}/${f}`)
+      if (check) stale.push(path.relative(HERE, file))
+      else fs.rmSync(file)
+    }
+  }
+  const skipped = ids.flatMap((id) => fs.readdirSync(path.join(UI, id)).filter((f) => /\.(vue|ts)$/.test(f) && f !== 'index.ts' && !done.has(`${id}/${f}`)).map((f) => `${id}/${f}`))
+  // each folder's index: ours renamed, listing what the kit has
+  for (const id of ids) {
     const indexDest = path.join(OUT, id, 'index.ts')
-    if (!fs.existsSync(path.join(OUT, id)) || !isGenerated(indexDest)) continue
-    let index = toAisComponent(fs.readFileSync(path.join(dir, 'index.ts'), 'utf8'), `${id}/index.ts`)
-    index = index.replace(/export\s*\{\s*default as (\w+)\s*\}\s*from\s*['"]\.\/(\w+)\.vue['"]\n?/g, (all, name, file) => {
-      if (flat.has(`${file}.vue`)) return `export { default as ${name} } from '../${file}.vue'\n`
-      return fs.existsSync(path.join(OUT, id, `${file}.vue`)) || written.includes(path.join('components', id, `${file}.vue`)) ? all : ''
-    })
-    if (/from\s+['"]reka-ui['"]/.test(index)) index = index.replace(/^export[^\n]*from\s+['"]reka-ui['"]\n?/gm, '')
+    if (![...have].some((h) => h.startsWith(`${id}/`)) || handWritten(indexDest)) continue
+    let index = toAisComponent(fs.readFileSync(path.join(UI, id, 'index.ts'), 'utf8'), `${id}/index.ts`)
+    index = index
+      .replace(/export\s*\{\s*default as (\w+)\s*\}\s*from\s*['"]\.\/(\w+)\.vue['"]\n?/g, (all, name, file) => {
+        if (flat.has(`${file}.vue`)) return `export { default as ${name} } from '../${file}.vue'\n`
+        return have.has(`${id}/${file}.vue`) ? all : ''
+      })
+      .replace(/^export[^\n]*from\s+['"]reka-ui['"]\n?/gm, '')
+      .replace(/^export[^\n]*from\s+['"]\.\/([\w-]+)['"]\n?/gm, (all, file) => (have.has(`${id}/${file}.ts`) ? all : ''))
     if (check) {
       if (!fs.existsSync(indexDest) || fs.readFileSync(indexDest, 'utf8') !== index) stale.push(path.relative(HERE, indexDest))
-    } else fs.writeFileSync(indexDest, index)
+    } else {
+      fs.mkdirSync(path.dirname(indexDest), { recursive: true })
+      fs.writeFileSync(indexDest, index)
+    }
   }
   return { written, skipped, stale }
 }

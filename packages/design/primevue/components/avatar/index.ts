@@ -2,9 +2,12 @@
 import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 
+export { default as AisAvatar } from './AisAvatar.vue'
 export { default as AisAvatarBadge } from './AisAvatarBadge.vue'
+export { default as AisAvatarFallback } from './AisAvatarFallback.vue'
 export { default as AisAvatarGroup } from './AisAvatarGroup.vue'
 export { default as AisAvatarGroupCount } from './AisAvatarGroupCount.vue'
+export { default as AisAvatarImage } from './AisAvatarImage.vue'
 
 export const avatarVariants = cva(
   'size-8 rounded-full after:rounded-full data-[size=lg]:size-10 data-[size=sm]:size-6 group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:border-ais-border after:mix-blend-darken dark:after:mix-blend-lighten',
