@@ -1,22 +1,26 @@
 <script setup lang="ts">
 // The guide's StatusLabel: an icon in the tone and the word in muted text. Never colour alone or a tinted pill.
-// `icon` replaces the tone's icon (a clock for «pending», for instance) with a `li li-<name>` class.
-import { computed } from 'vue'
+// `icon` replaces the tone's icon (a clock for «pending», for instance): a component, as in the package
+// (`lucide('clock')`), or a `li li-<name>` class.
+import type { Component, HTMLAttributes } from 'vue'
+import { cn } from '../../lib/utils'
+import { lucide } from './lucide'
 
 export type AisStatusTone = 'success' | 'warning' | 'destructive' | 'info' | 'neutral' | 'running'
 
-const props = withDefaults(defineProps<{ tone?: AisStatusTone; icon?: string }>(), {
+const props = withDefaults(defineProps<{ tone?: AisStatusTone; icon?: Component | string; class?: HTMLAttributes['class'] }>(), {
   tone: 'neutral',
   icon: undefined,
+  class: undefined,
 })
 
-const ICONS: Record<AisStatusTone, string> = {
-  success: 'li li-circle-check',
-  warning: 'li li-triangle-alert',
-  destructive: 'li li-circle-x',
-  info: 'li li-info',
-  neutral: 'li li-circle',
-  running: 'li li-loader-circle li-spin',
+const ICONS: Record<AisStatusTone, Component> = {
+  success: lucide('circle-check'),
+  warning: lucide('triangle-alert'),
+  destructive: lucide('circle-x'),
+  info: lucide('info'),
+  neutral: lucide('circle'),
+  running: lucide('loader-circle'),
 }
 const TONES: Record<AisStatusTone, string> = {
   success: 'text-ais-success',
@@ -24,19 +28,18 @@ const TONES: Record<AisStatusTone, string> = {
   destructive: 'text-ais-destructive',
   info: 'text-ais-info',
   neutral: '',
-  running: '',
+  running: 'animate-spin motion-reduce:animate-none',
 }
-
-const iconClass = computed(() => [props.icon ?? ICONS[props.tone], TONES[props.tone]])
 </script>
 
 <template>
   <span
     data-slot="status-label"
     :data-tone="tone"
-    class="inline-flex items-center gap-1.5 whitespace-nowrap text-ais-muted-foreground"
+    :class="cn('inline-flex items-center gap-1.5 whitespace-nowrap text-ais-muted-foreground', props.class)"
   >
-    <i :class="iconClass" aria-hidden="true" />
+    <i v-if="typeof icon === 'string'" :class="cn(icon, 'size-4 shrink-0', TONES[tone])" aria-hidden="true" />
+    <component :is="icon ?? ICONS[tone]" v-else aria-hidden="true" :class="cn('size-4 shrink-0', TONES[tone])" />
     <slot />
   </span>
 </template>

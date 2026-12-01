@@ -1,0 +1,55 @@
+// The element a component renders: `as` a tag or component, or `asChild` to give its props to the one element in its
+// slot (a link styled as a Button). The kit's counterpart of reka-ui's Primitive, which the package's components use.
+import { cloneVNode, Comment, defineComponent, Fragment, h, inject, provide, type Component, type InjectionKey, type PropType, type VNode } from 'vue'
+
+export interface PrimitiveProps {
+  as?: string | Component
+  asChild?: boolean
+}
+
+const first = (nodes: VNode[]): VNode | undefined => {
+  for (const node of nodes) {
+    if (node.type === Comment) continue
+    if (node.type === Fragment && Array.isArray(node.children)) {
+      const inner = first(node.children as VNode[])
+      if (inner) return inner
+      continue
+    }
+    return node
+  }
+}
+
+export const Primitive = defineComponent({
+  name: 'Primitive',
+  inheritAttrs: false,
+  props: {
+    as: { type: [String, Object, Function] as PropType<string | Component>, default: 'div' },
+    asChild: { type: Boolean, default: false },
+  },
+  setup(props, { attrs, slots }) {
+    return () => {
+      if (props.asChild) {
+        const child = first(slots.default?.() ?? [])
+        return child ? cloneVNode(child, attrs, true) : null
+      }
+      return typeof props.as === 'string' ? h(props.as, attrs, slots.default?.()) : h(props.as, attrs, slots)
+    }
+  },
+})
+
+/** A context a component provides to the ones inside it: `[use, provide]`, as reka-ui's createContext. */
+export function createContext<T>(providerName: string | string[], contextName?: string) {
+  const name = Array.isArray(providerName) ? providerName.join(' or ') : providerName
+  const key: InjectionKey<T | null> = Symbol(contextName ?? `${name}Context`)
+  const use = <F extends T | null | undefined = T>(fallback?: F): F extends null ? T | null : T => {
+    const value = inject(key, fallback as T | null)
+    if (value) return value as never
+    if (value === null) return value as never
+    throw new Error(`Injection \`${key.toString()}\` not found. Component must be used within ${name}`)
+  }
+  const provideContext = (value: T) => {
+    provide(key, value)
+    return value
+  }
+  return [use, provideContext] as const
+}
