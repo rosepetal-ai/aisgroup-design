@@ -5,11 +5,45 @@
 /* The kit's components carry Tailwind classes, and Tailwind does not scan node_modules on its own. */
 @source './components';
 
-/* Tailwind's dark: variant on the same class as PrimeVue. */
-@custom-variant dark (&:where(.dark, .dark *));
+/* Tailwind's dark: variant on the same class as PrimeVue, as specific as the package's (:is, not :where), so a dark:
+   class wins over a state class the way it does in our components. */
+@custom-variant dark (&:is(.dark, .dark *));
 
 .dark {
   color-scheme: dark;
+}
+
+/* What components inherit, as the package's styles.css: text with no size of its own is 14 px in the text colour, the
+   preflight's borders take the border colour (Tailwind 3's and shadcn's, which the Ais* components expect) and
+   buttons show the pointer. */
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--ais-border);
+  }
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--ais-foreground);
+  -webkit-font-smoothing: antialiased;
+}
+[data-slot='select-trigger']:not(:disabled),
+[data-slot='select-item']:not([data-disabled]),
+[data-slot='combobox-item']:not([data-disabled]),
+[data-slot='dropdown-menu-item']:not([data-disabled]),
+[data-slot='dropdown-menu-checkbox-item']:not([data-disabled]),
+[data-slot='dropdown-menu-radio-item']:not([data-disabled]),
+[data-slot='dropdown-menu-sub-trigger']:not([data-disabled]),
+[data-slot='navigation-menu-link'] {
+  cursor: pointer;
 }
 
 /* Top bar buttons (the package Button's topbar variant): light text, a translucent hover and round, the one exception
