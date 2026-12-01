@@ -124,6 +124,10 @@ function build(targets, outFile) {
     for (const m of text.matchAll(/(?<![\w])(?:--)?li-([a-z0-9]+(?:-[a-z0-9]+)*)/g)) {
       if (m[1] !== 'spin' && !used.has(m[1])) used.set(m[1], file)
     }
+    // An icon as a component, for an `icon` prop or <component :is>: `const PlusIcon = lucide('plus')`
+    for (const m of text.matchAll(/(?<![\w])lucide\(\s*['"]([a-z0-9]+(?:-[a-z0-9]+)*)['"]\s*\)/g)) {
+      if (!used.has(m[1])) used.set(m[1], file)
+    }
   }
   for (const [, name] of INTERNAL) if (!used.has(name)) used.set(name, 'PrimeVue')
   const names = [...used.keys()].sort()
@@ -141,6 +145,8 @@ function build(targets, outFile) {
     ...names.map((n) => `  --li-${n}: ${svgDataUri(n)};`),
     '}',
     '',
+    '/* In Tailwind\'s components layer, so a utility on the icon (size-5, text-ais-success) or on its parent wins */',
+    '@layer components {',
     '.li {',
     '  display: inline-block;',
     '  flex-shrink: 0;',
@@ -167,6 +173,7 @@ function build(targets, outFile) {
     '  }',
     '}',
     ...names.map((n) => `.li-${n} { --li: var(--li-${n}); }`),
+    '}',
     '',
     '/* PrimeVue\'s internal icons (SVGs of @primevue/icons): the SVG paints the Lucide icon as a mask */',
     `:root :is(${INTERNAL.map(([s]) => s).join(', ')}) {`,
