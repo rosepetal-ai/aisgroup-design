@@ -1,0 +1,16 @@
+// The kit's Calendar and RangeCalendar parts, reka-ui's API on its own: the package's Calendar, RangeCalendar and date
+// pickers take their parts from here. The two calendars share every part but the root and the day.
+export { default as CalendarRoot } from './CalendarRoot.vue'
+export { default as CalendarCellTrigger } from './CalendarCellTrigger.vue'
+export { default as RangeCalendarRoot } from './RangeCalendarRoot.vue'
+export { default as RangeCalendarCellTrigger } from './RangeCalendarCellTrigger.vue'
+export { default as CalendarCell, default as RangeCalendarCell } from './CalendarCell.vue'
+export { default as CalendarGrid, default as RangeCalendarGrid } from './CalendarGrid.vue'
+export { default as CalendarGridBody, default as RangeCalendarGridBody } from './CalendarGridBody.vue'
+export { default as CalendarGridHead, default as RangeCalendarGridHead } from './CalendarGridHead.vue'
+export { default as CalendarGridRow, default as RangeCalendarGridRow } from './CalendarGridRow.vue'
+export { default as CalendarHeadCell, default as RangeCalendarHeadCell } from './CalendarHeadCell.vue'
+export { default as CalendarHeader, default as RangeCalendarHeader } from './CalendarHeader.vue'
+export { default as CalendarHeading, default as RangeCalendarHeading } from './CalendarHeading.vue'
+export { default as CalendarNext, default as RangeCalendarNext } from './CalendarNext.vue'
+export { default as CalendarPrev, default as RangeCalendarPrev } from './CalendarPrev.vue'

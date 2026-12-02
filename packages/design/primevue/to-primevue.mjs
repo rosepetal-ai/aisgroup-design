@@ -143,7 +143,7 @@ const svgSelectors = (code) =>
     .replace(/(?<=[\s'"`])([\w-]*:)?peer-disabled:([^\s'"`]+)/g, (all, pre = '') => `${all} ${pre}peer-data-disabled:${all.slice(all.indexOf('peer-disabled:') + 14)}`)
 
 // reka-ui's helpers and parts that have a kit or Vue counterpart, and where it is
-const REKA = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['ListboxRoot', 'ListboxContent', 'ListboxItem', 'ListboxGroup', 'ListboxGroupLabel', 'ListboxFilter', 'useFilter', ...'Anchor Cancel Content Empty Group Input Item ItemIndicator Label Portal Root Separator Trigger Viewport'.split(' ').map((p) => `Combobox${p}`)].map((n) => [n, '../listbox'])) }
+const REKA = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['ListboxRoot', 'ListboxContent', 'ListboxItem', 'ListboxGroup', 'ListboxGroupLabel', 'ListboxFilter', 'useFilter', ...'Anchor Cancel Content Empty Group Input Item ItemIndicator Label Portal Root Separator Trigger Viewport'.split(' ').map((p) => `Combobox${p}`)].map((n) => [n, '../listbox'])), ...Object.fromEntries(['Root', 'Header', 'Heading', 'Grid', 'GridHead', 'GridBody', 'GridRow', 'HeadCell', 'Cell', 'CellTrigger', 'Prev', 'Next'].flatMap((p) => [`Calendar${p}`, `RangeCalendar${p}`]).map((n) => [n, '../calendar-primitives'])) }
 
 export function toAisComponent(source, file) {
   const ts = file.endsWith('.ts')
@@ -169,14 +169,14 @@ export function toAisComponent(source, file) {
       }
       return "import { lucide } from '../lucide'"
     })
-    // another component of ours: its Ais counterpart under the same local name
-    .replace(/import\s*\{([^}]*)\}\s*from\s*(['"])\.\.\/(?!primitive\2|lucide\2|listbox\2)([\w-]+)\2/g, (_, names, q, id) => {
+    // another component of ours, or one of its folder's index ('.'): its Ais counterpart under the same local name
+    .replace(/import\s*\{([^}]*)\}\s*from\s*(['"])(\.|\.\.\/(?!(?:primitive|lucide|listbox|calendar-primitives)['"])[\w-]+)\2/g, (_, names, q, spec) => {
       const list = names.split(',').map((n) => n.trim()).filter(Boolean).map((n) => {
         if (/^type\s/.test(n)) return n
         const [name, local = name] = n.split(/\s+as\s+/).map((x) => x.trim())
-        return /^[A-Z]/.test(name) && !/(?:Variants|Props)$/.test(name) ? `Ais${name} as ${local}` : n
+        return /^[A-Z]/.test(name) && !/(?:Variants|Props)$/.test(name) && (spec !== '.' || /^[A-Z][a-z]/.test(name)) ? `Ais${name} as ${local}` : n
       })
-      return `import { ${list.join(', ')} } from ${q}../${id}${q}`
+      return `import { ${list.join(', ')} } from ${q}${spec}${q}`
     })
     .replace(/(from\s+['"]\.\/)([A-Z]\w*)\.vue(['"])/g, '$1Ais$2.vue$3')
     .replace(/(from\s+['"]\.\.\/[\w-]+\/)([A-Z]\w*)\.vue(['"])/g, '$1Ais$2.vue$3')

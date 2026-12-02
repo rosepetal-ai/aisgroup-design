@@ -18,44 +18,6 @@ export const classes: Record<string, string[]> = {
   'avatar/AvatarImage': [
     "rounded-full aspect-square size-full object-cover"
   ],
-  'calendar/Calendar': [
-    "p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)] group/calendar bg-ais-background in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
-    "pt-0",
-    "pointer-events-none flex items-center gap-1 absolute top-0 inset-x-0 justify-between",
-    "flex flex-col gap-y-4 mt-4 sm:flex-row sm:gap-x-4 sm:gap-y-0",
-    "mt-2 w-full"
-  ],
-  'calendar/CalendarCell': [
-    "relative p-0 text-center text-sm flex-1 focus-within:relative focus-within:z-20 [&:has([data-selected])]:rounded-md [&:has([data-selected])]:bg-ais-accent"
-  ],
-  'calendar/CalendarCellTrigger': [
-    "size-8 p-0 font-normal aria-selected:opacity-100 cursor-default",
-    "[&[data-today]:not([data-selected])]:bg-ais-accent [&[data-today]:not([data-selected])]:text-ais-accent-foreground",
-    "data-[selected]:bg-ais-primary data-[selected]:text-ais-primary-foreground data-[selected]:opacity-100 data-[selected]:hover:bg-ais-primary data-[selected]:hover:text-ais-primary-foreground data-[selected]:focus:bg-ais-primary data-[selected]:focus:text-ais-primary-foreground",
-    "data-[disabled]:text-ais-muted-foreground data-[disabled]:opacity-50",
-    "data-[unavailable]:text-ais-muted-foreground data-[unavailable]:line-through",
-    "data-[outside-view]:text-ais-muted-foreground"
-  ],
-  'calendar/CalendarGrid': [
-    "w-full border-collapse space-x-1"
-  ],
-  'calendar/CalendarHeadCell': [
-    "text-ais-muted-foreground rounded-md flex-1 font-normal text-sm"
-  ],
-  'calendar/CalendarHeader': [
-    "flex justify-center pt-1 relative items-center w-full px-8"
-  ],
-  'calendar/CalendarHeading': [
-    "text-sm font-medium"
-  ],
-  'calendar/CalendarNextButton': [
-    "pointer-events-auto size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
-    "cn-rtl-flip size-4"
-  ],
-  'calendar/CalendarPrevButton': [
-    "pointer-events-auto size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
-    "cn-rtl-flip size-4"
-  ],
   'checkbox/Checkbox': [
     "border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary data-[state=indeterminate]:bg-ais-primary dark:data-[state=indeterminate]:bg-ais-primary data-[state=indeterminate]:text-ais-primary-foreground data-[state=indeterminate]:border-ais-primary aria-invalid:aria-checked:border-ais-primary aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 flex size-4 items-center justify-center rounded-sm border shadow-xs transition-shadow group-has-disabled/field:opacity-50 focus-visible:ring-3 aria-invalid:ring-3 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
     "[&>:is(svg,.li)]:size-3.5 grid place-content-center text-current transition-none"
@@ -89,16 +51,6 @@ export const classes: Record<string, string[]> = {
   ],
   'context-menu/ContextMenuTrigger': [
     "select-none"
-  ],
-  'date-picker/DatePicker': [
-    "w-60 justify-start font-normal",
-    "text-ais-muted-foreground",
-    "w-auto p-0"
-  ],
-  'date-picker/DateRangePicker': [
-    "w-72 justify-start font-normal",
-    "text-ais-muted-foreground",
-    "w-auto p-0"
   ],
   'dialog/DialogContent': [
     "bg-ais-popover text-ais-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 flex flex-col max-w-[calc(100%-2rem)] max-h-[calc(100svh-100px)] overflow-hidden rounded-(--ais-radius-modal) text-sm shadow-xl dark:ring-1 dark:ring-ais-border duration-100 sm:max-w-117.5 fixed top-12.5 left-1/2 z-50 w-full -translate-x-1/2 outline-none",
@@ -239,46 +191,6 @@ export const classes: Record<string, string[]> = {
     "border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary aria-invalid:aria-checked:border-ais-primary aria-invalid:border-ais-destructive focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 dark:aria-invalid:border-ais-destructive/50 flex size-4 rounded-full focus-visible:ring-3 aria-invalid:ring-3 group/radio-group-item peer relative aspect-square shrink-0 border outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
     "flex size-4 items-center justify-center",
     "bg-ais-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-  ],
-  'range-calendar/RangeCalendar': [
-    "p-3",
-    "flex items-center gap-1",
-    "flex flex-col gap-y-4 mt-4 sm:flex-row sm:gap-x-4 sm:gap-y-0",
-    "mt-2 w-full"
-  ],
-  'range-calendar/RangeCalendarCell': [
-    "relative p-0 text-center text-sm focus-within:relative focus-within:z-20 [&:has([data-selected])]:bg-ais-accent first:[&:has([data-selected])]:rounded-l-md last:[&:has([data-selected])]:rounded-r-md [&:has([data-selected][data-selection-end])]:rounded-r-md [&:has([data-selected][data-selection-start])]:rounded-l-md"
-  ],
-  'range-calendar/RangeCalendarCellTrigger': [
-    "h-8 w-8 p-0 font-normal data-[selected]:opacity-100",
-    "[&[data-today]:not([data-selected])]:bg-ais-accent [&[data-today]:not([data-selected])]:text-ais-accent-foreground",
-    "data-[selection-start]:bg-ais-primary data-[selection-start]:text-ais-primary-foreground data-[selection-start]:hover:bg-ais-primary data-[selection-start]:hover:text-ais-primary-foreground data-[selection-start]:focus:bg-ais-primary data-[selection-start]:focus:text-ais-primary-foreground",
-    "data-[selection-end]:bg-ais-primary data-[selection-end]:text-ais-primary-foreground data-[selection-end]:hover:bg-ais-primary data-[selection-end]:hover:text-ais-primary-foreground data-[selection-end]:focus:bg-ais-primary data-[selection-end]:focus:text-ais-primary-foreground",
-    "data-[outside-view]:text-ais-muted-foreground",
-    "data-[disabled]:text-ais-muted-foreground data-[disabled]:opacity-50",
-    "data-[unavailable]:text-ais-muted-foreground data-[unavailable]:line-through"
-  ],
-  'range-calendar/RangeCalendarGrid': [
-    "w-full border-collapse space-x-1"
-  ],
-  'range-calendar/RangeCalendarHeadCell': [
-    "w-8 rounded-md text-sm font-normal text-ais-muted-foreground"
-  ],
-  'range-calendar/RangeCalendarHeader': [
-    "flex justify-center pt-1 relative items-center w-full"
-  ],
-  'range-calendar/RangeCalendarHeading': [
-    "text-sm font-medium"
-  ],
-  'range-calendar/RangeCalendarNextButton': [
-    "absolute right-1",
-    "size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
-    "size-4"
-  ],
-  'range-calendar/RangeCalendarPrevButton': [
-    "absolute left-1",
-    "size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
-    "size-4"
   ],
   'scroll-area/ScrollArea': [
     "size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ais-ring/50 focus-visible:outline-1"
