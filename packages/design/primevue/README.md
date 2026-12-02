@@ -71,7 +71,7 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | `ui/calendar`, `range-calendar`, `date-picker` | the same markup | generated on `calendar-primitives/`, the picker on `AisPopover` |
 | `ui/combobox`, `command`, `multi-select` | the same markup | generated on `listbox/`; Command's dialog on `AisDialog` |
 | `ui/navigation-menu` | the same markup | generated on `navigation-menu-primitives/` |
-| `ui/tabs` | the same markup (`TabsList` `variant` default, a segmented track, line or nav) | generated on `tabs-primitives/` |
+| `ui/tabs` | `AisTabs…` (`AisTabsList` `variant` default, a segmented track, line or nav) | PrimeVue `Tabs`, `TabList`, `Tab` and `TabPanel` |
 | `ui/input`, `textarea`, `badge`, `alert`, `card`, `separator`, `skeleton`, `input-group` | `AisInput`, `AisTextarea`, `AisBadge`, `AisAlert…`, `AisCard…`, `AisSeparator`, `AisSkeleton`, `AisInputGroup…` | PrimeVue `InputText`, `Textarea`, `Tag`, `Message`, `Card`, `Divider`, `Skeleton`, `InputGroup` and `InputGroupAddon`; the parts inside Alert, Card and InputGroup are our markup |
 | `ui/checkbox`, `radio-group`, `toggle-group`, `collapsible` | `AisCheckbox`, `AisRadioGroup…`, `AisToggleGroup…`, `AisCollapsible…` | PrimeVue `Checkbox`, `RadioButton` in a `RadioButtonGroup`, a `ToggleButton` per item (the group keeps our roving focus), `Accordion` with one panel |
 | `ui/number-field`, `pin-input`, `tags-input`, `scroll-area`, `file-upload` | `AisNumberField…`, `AisPinInput…`, `AisTagsInput…`, `AisScrollArea`, `AisFileUpload` | PrimeVue `InputNumber`, `InputOtp` (one per group), `AutoComplete` (`multiple`, no suggestions), `ScrollPanel`, `FileUpload` |
