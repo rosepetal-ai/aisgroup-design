@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { PROFILER_PARTS, ROSEPETAL_WIDGETS, WIDGETS } from '../data/catalog.js';
-import { blockItems, componentItems, primevueOf, sourceOf, version } from '../design/package';
+import { blockItems, componentItems, primevueBase, primevueOf, sourceOf, version } from '../design/package';
 
 // The index agents read to find a part: what it is for and where its code is. The components and blocks are
 // @aisgroup/design's own catalogue (packages/design/catalog.ts), read through the workspace; the widgets and the
@@ -10,7 +10,7 @@ const PROFILER = 'rosepetal-ai/rosepetal-node-red-profiler';
 const WIDGETS_REPO = 'rosepetal-ai/rosepetal-node-red-dashboard-contrib';
 
 // The same part in the PrimeVue kit, for an app that stays on PrimeVue
-const prime = (part: Parameters<typeof primevueOf>[0]) => { const k = primevueOf(part); return k ? `; PrimeVue: \`${k.name}\` from \`@aisgroup/design/primevue\` (\`${k.source}\`)` : ''; };
+const prime = (part: Parameters<typeof primevueOf>[0]) => { const k = primevueOf(part); return k ? `; PrimeVue: \`${k.name}\` from \`@aisgroup/design/primevue\`, ${primevueBase(k.base)} (\`${k.source}\`)` : ''; };
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ? site.href.replace(/\/$/, '') : '';

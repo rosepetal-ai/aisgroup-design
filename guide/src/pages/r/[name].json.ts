@@ -29,7 +29,7 @@ const local = (file: string, seen = new Set([file])): string[] => {
   return [...own, ...own.flatMap((p) => local(p, seen))];
 };
 
-type Item = { name: string; type: string; title: string; description: string; paths: string[]; primevue?: { name: string; source: string } };
+type Item = { name: string; type: string; title: string; description: string; paths: string[]; primevue?: { name: string; source: string; base: string[] } };
 const items: Item[] = [
   ...componentItems.map((c) => ({ name: c.id, type: 'registry:ui', title: c.name, description: c.description ?? '', paths: Object.keys(files).filter((f) => f.startsWith(`ui/${c.id}/`)).sort(), primevue: primevueOf(c) })),
   ...blockItems.map((b) => { const main = b.file!.replace(/^packages\/design\//, ''); return { name: b.id, type: 'registry:block', title: b.name, description: b.description ?? '', paths: [main, ...local(main)], primevue: primevueOf(b) }; }),
@@ -49,7 +49,7 @@ const item = (it: Item) => {
     registryDependencies: deps.map((d) => `${SITE}/r/${d}.json`),
     files: it.paths.map((p, i) => ({ path: target(p), type: it.type, content: content[i] })),
     // the same part in the PrimeVue kit: import { <name> } from '@aisgroup/design/primevue'
-    meta: { package: `@aisgroup/design@${version}`, source: sourceOf(`packages/design/${it.paths[0]}`), ...(it.primevue && { primevue: { import: it.primevue.name, from: '@aisgroup/design/primevue', source: it.primevue.source } }) },
+    meta: { package: `@aisgroup/design@${version}`, source: sourceOf(`packages/design/${it.paths[0]}`), ...(it.primevue && { primevue: { import: it.primevue.name, from: '@aisgroup/design/primevue', base: it.primevue.base, source: it.primevue.source } }) },
   };
 };
 
