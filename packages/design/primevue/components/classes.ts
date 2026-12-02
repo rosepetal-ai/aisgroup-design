@@ -18,6 +18,9 @@ export const classes: Record<string, string[]> = {
   'avatar/AvatarImage': [
     "rounded-full aspect-square size-full object-cover"
   ],
+  'card/Card': [
+    "border border-ais-border bg-ais-card text-ais-card-foreground gap-6 overflow-hidden rounded-xl py-6 text-sm shadow-xs has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl group/card flex flex-col"
+  ],
   'context-menu/ContextMenuCheckboxItem': [
     "focus:bg-ais-accent focus:text-ais-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm data-inset:pl-8 [&_:is(svg,.li):not([class*=size-])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
     "absolute right-2 pointer-events-none"
@@ -101,6 +104,12 @@ export const classes: Record<string, string[]> = {
   ],
   'empty/Empty': [
     "gap-4 p-12 flex w-full min-w-0 flex-1 flex-col items-center justify-center text-center text-balance"
+  ],
+  'input/Input': [
+    "dark:bg-ais-input/30 border-ais-input focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 h-9 rounded-md border bg-ais-background px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-ais-foreground placeholder:text-ais-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+  ],
+  'item/ItemSeparator': [
+    "my-2"
   ],
   'label/Label': [
     "gap-2 text-sm leading-none font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 peer-data-disabled:opacity-50 flex items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed peer-data-disabled:cursor-not-allowed"
@@ -212,6 +221,9 @@ export const classes: Record<string, string[]> = {
   'sheet/SheetTitle': [
     "text-ais-foreground font-medium cn-font-heading"
   ],
+  'skeleton/Skeleton': [
+    "bg-ais-muted rounded-md animate-pulse"
+  ],
   'slider/Slider': [
     "data-vertical:min-h-40 relative flex w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col",
     "bg-ais-primary/15 rounded-full data-horizontal:h-1.5 data-vertical:w-1.5 relative grow overflow-hidden data-horizontal:w-full data-vertical:h-full",
@@ -278,6 +290,9 @@ export const classes: Record<string, string[]> = {
   ],
   'tags-input/TagsInputItemText': [
     "py-0.5 px-2 text-sm rounded bg-transparent"
+  ],
+  'textarea/Textarea': [
+    "border-ais-input dark:bg-ais-input/30 focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 rounded-md border bg-ais-background px-2.5 py-2 text-base shadow-xs transition-[color,box-shadow] focus-visible:ring-3 aria-invalid:ring-3 md:text-sm flex field-sizing-content min-h-16 w-full outline-none placeholder:text-ais-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
   ],
   'tooltip/TooltipContent': [
     "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm bg-ais-foreground text-ais-background z-50 w-fit max-w-xs origin-(--reka-tooltip-content-transform-origin)",
