@@ -54,5 +54,7 @@ defineExpose({ goToStep, nextStep: () => goToStep(step.value + 1), prevStep: () 
 <template>
   <div role="group" aria-label="progress" :dir="dir" :data-linear="linear ? '' : undefined" :data-orientation="orientation" :class="cn(C[0], props.class)">
     <slot v-bind="helpers" />
+    <!-- reka-ui's announcement of the current step, for screen readers -->
+    <div aria-live="polite" aria-atomic="true" role="status" style="transform: translateX(-100%); position: absolute; pointer-events: none; opacity: 0; margin: 0px">Step {{ step }} of {{ total }}</div>
   </div>
 </template>

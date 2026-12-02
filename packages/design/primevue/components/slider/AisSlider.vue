@@ -29,6 +29,22 @@ function update(v: number | number[]) {
   emit('update:modelValue', next)
 }
 const vertical = computed(() => props.orientation === 'vertical')
+// reka-ui's big steps, which PrimeVue's Slider lacks: Page Up and Down, or Shift with an arrow, move ten steps
+function onKeydown(e: KeyboardEvent) {
+  const thumb = e.target as HTMLElement
+  const page = e.key === 'PageUp' || e.key === 'PageDown'
+  const arrow = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)
+  if (props.disabled || !thumb.matches?.('[data-slot=slider-thumb]') || !(page || (e.shiftKey && arrow))) return
+  e.preventDefault()
+  e.stopPropagation()
+  const i = thumb.dataset.pcSection === 'endhandler' ? 1 : 0
+  const next = [...values.value]
+  const dir = ['PageUp', 'ArrowUp', 'ArrowRight'].includes(e.key) ? 1 : -1
+  next[i] = Math.min(props.max, Math.max(props.min, (next[i] ?? props.min) + props.step * 10 * dir))
+  if (range.value && next[0] > next[1]) return
+  update(next)
+  emit('valueCommit', next)
+}
 // reka-ui's thumb position: the thumb's centre moves 8 px inwards at each end, so it never leaves the track
 const at = (v: number) => {
   const percent = ((v - props.min) / (props.max - props.min)) * 100
@@ -45,6 +61,7 @@ const thumb =
     :data-vertical="vertical ? '' : undefined"
     :data-disabled="disabled ? '' : undefined"
     :data-orientation="orientation"
+    @keydown.capture="onKeydown"
     :class="cn('data-vertical:min-h-40 relative flex w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col', props.class)"
   >
     <Slider

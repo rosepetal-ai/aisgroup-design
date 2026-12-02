@@ -29,6 +29,8 @@ export function place(anchor: Anchor, el: HTMLElement, name: string, o: Placemen
   el.style.setProperty(`--reka-${name}-trigger-width`, `${a.width}px`)
   const room = (s: Side) => (s === 'bottom' ? vh - a.bottom : s === 'top' ? a.top : s === 'left' ? a.left : vw - a.right) - sideOffset - pad(s)
   const vertical = side === 'top' || side === 'bottom'
+  // measured at the corner, so the edge of the screen never narrows it where it stood before (a resize)
+  Object.assign(el.style, { position: 'fixed', top: '0px', left: '0px' })
   // the available room first (the content may size to it), then the content's own size
   const size = () => ({ w: el.offsetWidth, h: el.offsetHeight })
   let { w, h } = size()
