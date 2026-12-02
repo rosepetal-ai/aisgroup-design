@@ -1,12 +1,10 @@
 <script setup lang="ts">
-// Options that belong together.
+// Options that belong together: their label and items join the list in their place (PrimeVue's list is flat).
 import type { HTMLAttributes } from 'vue'
-import { cn } from '../../../lib/utils'
-import { classes } from '../classes'
 
-const props = defineProps<{ class?: HTMLAttributes['class'] }>()
+defineProps<{ class?: HTMLAttributes['class'] }>()
 </script>
 
 <template>
-  <div role="group" data-slot="select-group" :class="cn(classes['select/SelectGroup'][0], props.class)"><slot /></div>
+  <slot />
 </template>

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// A line between groups of options.
+// A line between groups of options, a line of PrimeVue's list that cannot be chosen.
 import type { HTMLAttributes } from 'vue'
-import { cn } from '../../../lib/utils'
-import { classes } from '../classes'
+import { usePart } from '../collect'
 
 const props = defineProps<{ class?: HTMLAttributes['class'] }>()
+usePart('separator', props)
 </script>
 
 <template>
-  <div aria-hidden="true" data-slot="select-separator" :class="cn(classes['select/SelectSeparator'][0], props.class)" />
+  <span v-if="false" />
 </template>

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// The muted name of a group of options.
+// The muted name of a group of options, a line of PrimeVue's list that cannot be chosen.
 import type { HTMLAttributes } from 'vue'
-import { cn } from '../../../lib/utils'
-import { classes } from '../classes'
+import { usePart } from '../collect'
 
 const props = defineProps<{ class?: HTMLAttributes['class'] }>()
+usePart('label', props)
 </script>
 
 <template>
-  <div data-slot="select-label" :class="cn(classes['select/SelectLabel'][0], props.class)"><slot /></div>
+  <span v-if="false" />
 </template>

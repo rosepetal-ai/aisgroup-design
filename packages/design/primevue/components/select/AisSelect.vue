@@ -1,8 +1,10 @@
 <script setup lang="ts">
-// The package's Select: one value from a short list. v-model is the chosen item's value (an array with `multiple`);
-// v-model:open the list. The list renders in PrimeVue's Portal under the trigger, as ours.
-import { computed, ref, toRef } from 'vue'
-import { uid, useOpen } from '../overlay'
+// The package's Select: one value from a short list, on PrimeVue's Select (rendered by AisSelectTrigger, with the
+// items of AisSelectContent as its options). v-model is the chosen item's value (an array with `multiple`);
+// v-model:open the list.
+import { computed, ref, toRef, type VNode } from 'vue'
+import { provideParts } from '../collect'
+import { useOpen } from '../overlay'
 import { provideSelect } from './context'
 
 const props = withDefaults(
@@ -13,6 +15,9 @@ const emit = defineEmits<{ 'update:modelValue': [value: unknown]; 'update:open':
 const inner = ref(props.defaultValue)
 const value = computed(() => (props.modelValue === undefined ? inner.value : props.modelValue))
 const { open, setOpen } = useOpen(props, emit as (e: 'update:open', v: boolean) => void)
+const parts = provideParts()
+const text = (nodes: VNode[] | undefined): string => (nodes ?? []).map((n) => (typeof n.children === 'string' ? n.children : Array.isArray(n.children) ? text(n.children as VNode[]) : '')).join('')
+const items = computed(() => parts.value.filter((p) => p.kind === 'item'))
 provideSelect({
   value,
   update: (v) => {
@@ -26,11 +31,12 @@ provideSelect({
   },
   open,
   setOpen,
-  texts: new Map(),
-  version: ref(0),
-  trigger: ref(),
+  parts,
+  label: (v) => {
+    const p = items.value.find((i) => i.props.value === v)
+    return p && (p.props.textValue ?? text(p.slots.default?.()).trim())
+  },
   disabled: toRef(props, 'disabled'),
-  contentId: uid('ais-select'),
   multiple: props.multiple,
 })
 </script>

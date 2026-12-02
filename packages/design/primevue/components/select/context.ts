@@ -1,6 +1,7 @@
-// The Select's state: its value, the texts of its items (registered as they mount, so AisSelectValue shows the chosen
-// one's text while the list is closed), its open state and its trigger.
-import type { Ref } from 'vue'
+// The Select's state: its value, its open state and the parts declared inside it (the content, items, labels and
+// separators), which AisSelectTrigger gives PrimeVue's Select as its options.
+import type { Ref, ShallowRef } from 'vue'
+import type { Part } from '../collect'
 import { createContext } from '../primitive'
 
 export const [useSelect, provideSelect] = createContext<{
@@ -8,10 +9,9 @@ export const [useSelect, provideSelect] = createContext<{
   update: (v: unknown) => void
   open: Ref<boolean>
   setOpen: (v: boolean) => void
-  texts: Map<unknown, string>
-  version: Ref<number>
-  trigger: Ref<HTMLElement | undefined>
+  parts: ShallowRef<Part[]>
+  /** the text of the item with this value */
+  label: (v: unknown) => string | undefined
   disabled: Ref<boolean>
-  contentId: string
   multiple: boolean
 }>('AisSelect')
