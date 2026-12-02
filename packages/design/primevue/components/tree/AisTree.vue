@@ -56,33 +56,37 @@ function rows(items: any[], level = 1, parentItem?: any): any[] {
 }
 const flattenItems = computed(() => rows(props.items))
 
-function bubbleUp(row: any) {
-  if (row.parentItem == null || !Array.isArray(model.value) || !props.multiple) return
+// reka-ui's selection, computed on a local copy and written once: with v-model the prop only changes after the
+// parent re-renders, so reading it back between the steps would lose them
+function bubbleUp(row: any, value: any[]): any[] {
+  if (row.parentItem == null) return value
   const parent = flattenItems.value.find((r) => props.getKey(r.value) === props.getKey(row.parentItem))
-  if (!parent) return
-  const all = props.getChildren(parent.value)?.every((c) => (model.value as any[]).some((v) => props.getKey(v) === props.getKey(c)))
-  model.value = all ? [...(model.value as any[]), parent.value] : (model.value as any[]).filter((v) => props.getKey(v) !== props.getKey(parent.value))
-  bubbleUp(parent)
+  if (!parent) return value
+  const all = props.getChildren(parent.value)?.every((c) => value.some((v) => props.getKey(v) === props.getKey(c)))
+  return bubbleUp(parent, all ? [...value, parent.value] : value.filter((v) => props.getKey(v) !== props.getKey(parent.value)))
 }
 function select(item: unknown) {
   const same = (v: unknown) => props.getKey(v ?? {}) === props.getKey(item)
-  const list = Array.isArray(model.value) ? [...model.value] : model.value === undefined ? [] : [model.value]
-  const had = props.multiple && Array.isArray(model.value) ? model.value.findIndex(same) !== -1 : undefined
-  // reka-ui's "toggle" selection
-  if (props.multiple) {
-    const at = list.findIndex(same)
-    if (at === -1) list.push(item)
-    else list.splice(at, 1)
-    model.value = list
-  } else model.value = list.findIndex(same) !== -1 ? undefined : item
-  if (props.bubbleSelect && props.multiple && Array.isArray(model.value)) {
+  if (!props.multiple || !Array.isArray(model.value)) {
+    // reka-ui's "toggle" selection of one item
+    const one = model.value as unknown
+    model.value = one !== undefined && !Array.isArray(one) && same(one) ? undefined : item
+    return
+  }
+  let next = [...model.value]
+  const at = next.findIndex(same)
+  const had = at !== -1
+  // reka-ui takes out only the first copy (its list can hold one twice after a parent's selection)
+  next = had ? next.filter((_, i) => i !== at) : [...next, item]
+  if (props.bubbleSelect) {
     const row = flattenItems.value.find((r) => props.getKey(r.value) === props.getKey(item))
-    if (row) bubbleUp(row)
+    if (row) next = bubbleUp(row, next)
   }
-  if (props.propagateSelect && props.multiple && Array.isArray(model.value)) {
+  if (props.propagateSelect) {
     const children = flatten(props.getChildren(item) ?? [], props.getChildren)
-    model.value = had ? (model.value as any[]).filter((v) => !children.some((c) => props.getKey(v ?? {}) === props.getKey(c))) : [...(model.value as any[]), ...children]
+    next = had ? next.filter((v) => !children.some((c) => props.getKey(v ?? {}) === props.getKey(c))) : [...next, ...children]
   }
+  model.value = next
 }
 function toggle(item: unknown) {
   if (!props.getChildren(item)) return

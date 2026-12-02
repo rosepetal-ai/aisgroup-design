@@ -61,6 +61,9 @@ async function setOpen(v: boolean) {
   open.value = v
   search.value = ''
   if (v) {
+    // the list renders a tick after it opens (in its portal): the chosen option is highlighted once it is there,
+    // after the first one, as reka-ui's does
+    await nextTick()
     await nextTick()
     const list = [...document.querySelectorAll<HTMLElement>(`#${CSS.escape(contentId)} [role=option]:not([data-disabled])`)]
     const el = list.find((i) => i.dataset.state === 'checked') ?? list[0]

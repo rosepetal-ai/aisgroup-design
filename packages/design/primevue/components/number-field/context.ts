@@ -30,6 +30,30 @@ export function useNumberField(props: NumberFieldProps, value: Ref<number | null
     return { decimal: parts.find((p) => p.type === 'decimal')?.value ?? '.', minus: parts.find((p) => p.type === 'minusSign')?.value ?? '-' }
   })
   const percent = computed(() => props.formatOptions?.style === 'percent')
+  // @internationalized/number's isValidPartialNumber, which reka-ui checks on every keystroke: once the format's
+  // literals (currency, percent, spaces), a leading sign, the group marks, the digits and one decimal mark are taken
+  // out, nothing may remain. ponytail: Latin digits only; other numbering systems if an app ever needs them
+  const partial = computed(() => {
+    const fmt = new Intl.NumberFormat(locale.value, props.formatOptions)
+    const parts = fmt.formatToParts(-12345.6789)
+    const of = (type: string) => parts.find((x) => x.type === type)?.value
+    const literals = [...new Set(parts.filter((x) => !['decimal', 'fraction', 'integer', 'minusSign', 'plusSign', 'group'].includes(x.type)).map((x) => x.value))]
+    const plus = new Intl.NumberFormat(locale.value, { ...props.formatOptions, signDisplay: 'always' }).formatToParts(1).find((x) => x.type === 'plusSign')?.value
+    return { literals, group: of('group'), decimal: of('decimal'), minus: of('minusSign') ?? '-', plus, grouping: fmt.resolvedOptions().useGrouping !== false, noFraction: fmt.resolvedOptions().maximumFractionDigits === 0 }
+  })
+  function isValidPartial(text: string): boolean {
+    const p = partial.value
+    let v = text
+    for (const l of p.literals) v = v.split(l).join('')
+    v = v.replace('-', p.minus)
+    if (v.startsWith(p.minus) && (props.min ?? -Infinity) < 0) v = v.slice(p.minus.length)
+    else if (p.plus && v.startsWith(p.plus) && (props.max ?? Infinity) > 0) v = v.slice(p.plus.length)
+    if (p.decimal && v.includes(p.decimal) && p.noFraction) return false
+    if (p.group && p.grouping) v = v.split(p.group).join('')
+    v = v.replace(/\d/g, '')
+    if (p.decimal) v = v.replace(p.decimal, '')
+    return v.length === 0
+  }
   // ponytail: digits, the locale's decimal mark and a minus; enough for the decimal, percent and currency formats we use
   function parse(text: string): number {
     const { decimal, minus } = symbols.value
@@ -106,7 +130,7 @@ export function useNumberField(props: NumberFieldProps, value: Ref<number | null
     if (input.value) input.value.value = raw.length ? text.value : raw
   }
   const inputMode = computed(() => ((formatter.value.resolvedOptions().maximumFractionDigits ?? 0) > 0 ? 'decimal' : 'numeric'))
-  return { input, text, inputMode, decreaseDisabled, increaseDisabled, change, edge, apply, value }
+  return { isValidPartial, input, text, inputMode, decreaseDisabled, increaseDisabled, change, edge, apply, value }
 }
 
 export const [useNumberFieldContext, provideNumberFieldContext] = createContext<ReturnType<typeof useNumberField> & { props: NumberFieldProps }>('AisNumberField')

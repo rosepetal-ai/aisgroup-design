@@ -14,6 +14,7 @@ const ctx = usePagination()
     type="button"
     data-slot="pagination-item"
     data-type="page"
+    :value="value"
     :aria-label="`Page ${value}`"
     :aria-current="ctx.page.value === value ? 'page' : undefined"
     :data-selected="ctx.page.value === value ? 'true' : undefined"

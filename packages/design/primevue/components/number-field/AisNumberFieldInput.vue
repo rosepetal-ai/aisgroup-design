@@ -37,7 +37,7 @@ function onBeforeInput(e: InputEvent) {
   if (e.isComposing || e.inputType.startsWith('delete') || e.inputType.startsWith('history')) return
   const t = e.target as HTMLInputElement
   const next = t.value.slice(0, t.selectionStart ?? undefined) + (e.data ?? '') + t.value.slice(t.selectionEnd ?? undefined)
-  if (!/^[\s\d.,\-−+%€$£¥'  \p{L}]*$/u.test(next)) e.preventDefault()
+  if (!ctx.isValidPartial(next)) e.preventDefault()
 }
 </script>
 
