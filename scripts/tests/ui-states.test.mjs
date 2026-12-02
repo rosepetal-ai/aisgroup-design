@@ -27,7 +27,17 @@ document.querySelector('button').addEventListener('click', () => {
 });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelector('[role=menu]')?.remove(); });
 </script>`);
+// PrimeVue's own Select and a v-tooltip target, as PrimeVue renders them: no data-slot, an overlay on the body.
+const prime = page(`<div class="p-select" style="display: inline-block; width: 80px; height: 32px">Size</div>
+<span data-pd-tooltip="true" aria-label="Zoom in" style="display: inline-block; height: 32px; margin-left: 16px">Zoom</span>
+<script>
+const add = (role, html, css) => { const o = Object.assign(document.createElement('div'), { innerHTML: html }); o.setAttribute('role', role); o.style.cssText = css; document.body.append(o); };
+document.querySelector('.p-select').addEventListener('click', () => document.querySelector('[role=listbox]') || add('listbox', '<div role="option">A very long option label</div>', 'position: fixed; top: 56px; left: 16px; width: 60px; overflow: hidden; white-space: nowrap; border: 1px solid #888'));
+document.querySelector('[data-pd-tooltip]').addEventListener('mouseenter', () => document.querySelector('[role=tooltip]') || add('tooltip', 'Zoom in', 'position: fixed; top: 56px; left: 200px; padding: 4px 8px; background: #111; color: #fff'));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('[role=listbox],[role=tooltip]').forEach((o) => o.remove()); });
+</script>`);
 const PAGES = {
+  '/primevue': prime,
   '/menu-clipped': menu('width: 60px'),
   '/menu-fixed': menu('min-width: max(8rem, 60px); width: max-content'),
   '/small-label': page('<label style="font-size: 12px">Batch</label>'),
@@ -120,6 +130,18 @@ test('DropdownMenuContent (built guide preview) grows to its longest item; the t
   } finally {
     await browser.close();
     server.close();
+  }
+});
+
+test('opens PrimeVue\'s own overlays too: a Select and a v-tooltip', async () => {
+  const server = await serve(), out = tmp();
+  try {
+    const r = await run({ baseURL: server.url, routes: ['/primevue'], themes: ['light'], viewports: [{ width: 1440, height: 900 }], out, settle: 0 });
+    assert.deepEqual(r.states[0].opened, ['open p-select Size', 'open tooltip Zoom in'], JSON.stringify(r.states));
+    assert.equal(r.findings.find((f) => f.rule === 'clipped-text')?.state, 'open p-select Size');
+  } finally {
+    server.close();
+    fs.rmSync(out, { recursive: true, force: true });
   }
 });
 
