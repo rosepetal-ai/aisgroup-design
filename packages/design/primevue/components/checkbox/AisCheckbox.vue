@@ -52,7 +52,7 @@ const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter
           props.class,
         ),
       },
-      input: { class: 'peer absolute inset-0 z-10 m-0 size-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed' },
+      input: { role: 'checkbox', class: 'peer absolute inset-0 z-10 m-0 size-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed' },
       box: { 'data-slot': 'checkbox-indicator', class: 'grid place-content-center text-current transition-none [&>:is(svg,.li)]:size-3.5' },
     }"
     @update:model-value="update"

@@ -56,7 +56,19 @@ export function useDismiss(open: Ref<boolean>, close: () => void, emit: Emit, { 
     emit('interactOutside', e)
     if (dismissable && !e.defaultPrevented) close()
   }
+  // the focus stays inside while it is open, as reka-ui's trapped FocusScope; another layer opened from it (a select's
+  // list, a menu, a popover: portalled to the body) may take it
+  let scope: Element | null | undefined
+  const onFocusIn = (e: FocusEvent) => {
+    const target = e.target as Element | null
+    if (!open.value || !scope || !target || scope.contains(target)) return
+    if (target.closest('[data-slot$="-content"], [role=listbox], [role=menu], [role=dialog], [role=alertdialog]')) return
+    ;(firstTabbable(scope) ?? (scope as HTMLElement)).focus({ preventScroll: true })
+  }
+  watch(open, (v) => (v ? document.addEventListener('focusin', onFocusIn) : document.removeEventListener('focusin', onFocusIn)), { immediate: true })
+  onBeforeUnmount(() => document.removeEventListener('focusin', onFocusIn))
   const onShown = (content: Element | null | undefined) => {
+    scope = content
     const e = new Event('openAutoFocus', { cancelable: true })
     emit('openAutoFocus', e)
     if (!e.defaultPrevented) (firstTabbable(content) ?? (content as HTMLElement | null))?.focus({ preventScroll: true })

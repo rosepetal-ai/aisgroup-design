@@ -1,6 +1,6 @@
 // The element a component renders: `as` a tag or component, or `asChild` to give its props to the one element in its
 // slot (a link styled as a Button). The kit's counterpart of reka-ui's Primitive, which the package's components use.
-import { cloneVNode, Comment, defineComponent, Fragment, h, inject, provide, type Component, type InjectionKey, type PropType, type VNode } from 'vue'
+import { cloneVNode, Comment, defineComponent, Fragment, getCurrentInstance, h, inject, provide, useId as vueUseId, type Component, type InjectionKey, type PropType, type VNode } from 'vue'
 
 export interface PrimitiveProps {
   as?: string | Component
@@ -30,7 +30,11 @@ export const Primitive = defineComponent({
     return () => {
       if (props.asChild) {
         const child = first(slots.default?.() ?? [])
-        return child ? cloneVNode(child, attrs, true) : null
+        if (!child) return null
+        // as reka-ui's Slot: the child's own attributes win; classes, styles and handlers add up
+        const own = child.props ?? {}
+        const extra = Object.fromEntries(Object.entries(attrs).filter(([k]) => !(k in own) || k === 'class' || k === 'style' || /^on[A-Z]/.test(k)))
+        return cloneVNode(child, extra, true)
       }
       return typeof props.as === 'string' ? h(props.as, attrs, slots.default?.()) : h(props.as, attrs, slots)
     }
@@ -52,4 +56,11 @@ export function createContext<T>(providerName: string | string[], contextName?: 
     return value
   }
   return [use, provideContext] as const
+}
+
+let count = 0
+/** An id for aria links: Vue's inside a component, a counter outside one (reka-ui's useId does the same). */
+export function useId(deterministic?: string, prefix = 'ais'): string {
+  if (deterministic) return deterministic
+  return (getCurrentInstance() ? vueUseId() : undefined) ?? `${prefix}-${++count}`
 }

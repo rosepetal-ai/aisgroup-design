@@ -10,6 +10,7 @@ export { default as AisItemFooter } from './AisItemFooter.vue'
 export { default as AisItemGroup } from './AisItemGroup.vue'
 export { default as AisItemHeader } from './AisItemHeader.vue'
 export { default as AisItemMedia } from './AisItemMedia.vue'
+export { default as AisItemSeparator } from './AisItemSeparator.vue'
 export { default as AisItemTitle } from './AisItemTitle.vue'
 
 export const itemVariants = cva(

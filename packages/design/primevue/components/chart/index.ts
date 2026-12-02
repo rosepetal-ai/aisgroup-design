@@ -2,8 +2,10 @@
 import type { Component, Ref } from 'vue'
 import { createContext } from '../primitive'
 
+export { default as AisChartContainer } from './AisChartContainer.vue'
 export { default as AisChartLegendContent } from './AisChartLegendContent.vue'
 export { default as AisChartTooltipContent } from './AisChartTooltipContent.vue'
+export { componentToString } from './utils'
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 export const THEMES = { light: '', dark: '.dark' } as const

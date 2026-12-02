@@ -56,30 +56,6 @@ export const classes: Record<string, string[]> = {
     "pointer-events-auto size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
     "cn-rtl-flip size-4"
   ],
-  'carousel/CarouselContent': [
-    "overflow-hidden",
-    "-ml-4",
-    "-mt-4 flex-col"
-  ],
-  'carousel/CarouselItem': [
-    "min-w-0 shrink-0 grow-0 basis-full",
-    "pl-4",
-    "pt-4"
-  ],
-  'carousel/CarouselNext': [
-    "rounded-full absolute touch-manipulation",
-    "top-1/2 -right-12 -translate-y-1/2",
-    "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
-    "cn-rtl-flip",
-    "sr-only"
-  ],
-  'carousel/CarouselPrevious': [
-    "rounded-full absolute touch-manipulation",
-    "top-1/2 -left-12 -translate-y-1/2",
-    "-top-12 left-1/2 -translate-x-1/2 rotate-90",
-    "cn-rtl-flip",
-    "sr-only"
-  ],
   'checkbox/Checkbox': [
     "border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary data-[state=indeterminate]:bg-ais-primary dark:data-[state=indeterminate]:bg-ais-primary data-[state=indeterminate]:text-ais-primary-foreground data-[state=indeterminate]:border-ais-primary aria-invalid:aria-checked:border-ais-primary aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 flex size-4 items-center justify-center rounded-sm border shadow-xs transition-shadow group-has-disabled/field:opacity-50 focus-visible:ring-3 aria-invalid:ring-3 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
     "[&>:is(svg,.li)]:size-3.5 grid place-content-center text-current transition-none"
@@ -169,23 +145,6 @@ export const classes: Record<string, string[]> = {
   'context-menu/ContextMenuTrigger': [
     "select-none"
   ],
-  'data-table/DataTable': [
-    "text-right tabular-nums",
-    "w-full max-w-0",
-    "@container flex w-full flex-col gap-4",
-    "truncate",
-    "hover:bg-transparent",
-    "p-0",
-    "p-10",
-    "flex items-center justify-between gap-4",
-    "text-ais-muted-foreground",
-    "mx-0 w-auto"
-  ],
-  'data-table/DataTableColumnHeader': [
-    "-mr-2.5",
-    "-ml-2.5",
-    "text-ais-muted-foreground"
-  ],
   'data-table/DataTableFacetedFilter': [
     "border-dashed bg-ais-card",
     "mx-0.5 h-4 self-center",
@@ -196,9 +155,6 @@ export const classes: Record<string, string[]> = {
     "flex-1 truncate",
     "text-ais-muted-foreground tabular-nums",
     "m-1 w-[calc(100%-0.5rem)]"
-  ],
-  'data-table/DataTableViewOptions': [
-    "w-48"
   ],
   'date-picker/DatePicker': [
     "w-60 justify-start font-normal",
@@ -263,9 +219,6 @@ export const classes: Record<string, string[]> = {
   ],
   'empty/Empty': [
     "gap-4 p-12 flex w-full min-w-0 flex-1 flex-col items-center justify-center text-center text-balance"
-  ],
-  'item/ItemSeparator': [
-    "my-2"
   ],
   'label/Label': [
     "gap-2 text-sm leading-none font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 peer-data-disabled:opacity-50 flex items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed peer-data-disabled:cursor-not-allowed"
@@ -455,9 +408,6 @@ export const classes: Record<string, string[]> = {
   ],
   'sheet/SheetTitle': [
     "text-ais-foreground font-medium cn-font-heading"
-  ],
-  'sidebar/SidebarProvider': [
-    "group/sidebar-wrapper has-data-[variant=inset]:bg-ais-sidebar flex min-h-svh w-full data-resizing:cursor-ew-resize data-resizing:select-none data-resizing:**:transition-none!"
   ],
   'slider/Slider': [
     "data-vertical:min-h-40 relative flex w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col",
