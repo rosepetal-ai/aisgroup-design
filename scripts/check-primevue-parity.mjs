@@ -405,10 +405,10 @@ const RAW_OVERLAYS = [
 const RAW_KNOWN = [
   [/^radio/, /^icon missing$/, "RadioButton has no slot for its dot: it is its .p-radiobutton-icon element, an 8 px circle in the primary foreground (ours' CircleIcon's size and colour), and the measure finds icons as svg or .li, which CSS cannot add"],
   [/^status (success|warning)/, /^icon missing$/, "the preset paints StatusLabel's Lucide icon as the Tag's ::before (the Tag has no icon element unless the app passes `icon`), and the measure cannot see a pseudo-element"],
-  [/^tooltip$/, /^icon missing$/, "PrimeVue's tooltip arrow is a CSS triangle, ours an SVG"],
-  [/^select panel$/, /^icon missing$/, 'the chosen option\'s check is painted with ::after (PrimeVue draws one only with checkmark)'],
+  [/^tooltip$/, /^icon missing$/, "the measure reads v-tooltip's .p-tooltip-text, and its arrow is the text's sibling, a CSS triangle (ours' size and colour) that CSS cannot turn into an svg; the kit's AisTooltip draws ours' SVG arrow"],
+  [/^select panel$/, /^icon missing$/, "a Select without `checkmark` has no check element: the preset paints ours' Lucide check as the chosen option's ::after, which the measure cannot see (with `checkmark` PrimeVue draws its own check icon; the kit's AisSelect draws ours)"],
   [/^table (header|body) cell/, /^w /, "DataTable sizes its columns by content; ours gives the primary column the free width (a column's style sets it)"],
-  [/^multiselect$/, /^(h |icon-colour )/, "MultiSelect keeps its chevron and lays chips in its own label; ours is a TagsInput in the box"],
+  [/^multiselect$/, /^(h |icon-colour )/, "MultiSelect display=chip keeps its muted chevron (the first icon the measure finds) and wraps its chips in its own label at its own width; ours is a TagsInput with no chevron, which in PrimeVue is AutoComplete multiple (the kit's AisMultiSelect)"],
   [/^button disabled hover$/, /^bg /, "ours' Button keeps its hover background when disabled (only cursor-not-allowed and 50 % opacity mark it); PrimeVue styles hover on an enabled Button only, and the preset keeps that, so a disabled button never looks pressable"],
 ]
 const known = (name, d) => {
