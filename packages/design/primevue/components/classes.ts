@@ -63,6 +63,36 @@ export const classes: Record<string, string[]> = {
   'combobox/ComboboxViewport': [
     "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto p-1 data-empty:p-0"
   ],
+  'command/Command': [
+    "bg-ais-popover text-ais-popover-foreground rounded-xl! p-1 flex size-full flex-col overflow-hidden"
+  ],
+  'command/CommandDialog': [
+    "overflow-hidden p-0",
+    "sr-only"
+  ],
+  'command/CommandEmpty': [
+    "py-6 text-center text-sm"
+  ],
+  'command/CommandGroup': [
+    "text-ais-foreground overflow-hidden p-1",
+    "text-ais-muted-foreground px-2 py-1.5 text-sm font-medium"
+  ],
+  'command/CommandInput': [
+    "p-1 pb-0",
+    "bg-ais-input/30 border-ais-input/30 h-8! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:pl-2!",
+    "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+    "size-4 shrink-0 opacity-50"
+  ],
+  'command/CommandItem': [
+    "data-highlighted:bg-ais-muted data-highlighted:text-ais-foreground data-highlighted:**:[:is(svg,.li)]:text-ais-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! [&_:is(svg,.li):not([class*=size-])]:size-4 group/command-item data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
+    "ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[state=checked]/command-item:opacity-100"
+  ],
+  'command/CommandList': [
+    "no-scrollbar max-h-72 scroll-py-1 outline-none overflow-x-hidden overflow-y-auto"
+  ],
+  'command/CommandSeparator': [
+    "bg-ais-border -mx-1 h-px w-auto"
+  ],
   'context-menu/ContextMenuCheckboxItem': [
     "focus:bg-ais-accent focus:text-ais-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm data-inset:pl-8 [&_:is(svg,.li):not([class*=size-])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
     "absolute right-2 pointer-events-none"
@@ -337,6 +367,19 @@ export const classes: Record<string, string[]> = {
   'switch/Switch': [
     "data-checked:bg-ais-primary data-unchecked:bg-ais-input focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 dark:data-unchecked:bg-ais-input/80 shrink-0 rounded-full border border-transparent shadow-xs focus-visible:ring-3 aria-invalid:ring-3 data-[size=default]:h-[18.4px] data-[size=default]:w-8 data-[size=sm]:h-3.5 data-[size=sm]:w-6 peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
     "bg-ais-background dark:data-unchecked:bg-ais-foreground dark:data-checked:bg-ais-primary-foreground rounded-full group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 pointer-events-none block ring-0 transition-transform"
+  ],
+  'tabs/Tabs': [
+    "gap-2 group/tabs flex data-horizontal:flex-col"
+  ],
+  'tabs/TabsContent': [
+    "text-sm flex-1 outline-none"
+  ],
+  'tabs/TabsTrigger': [
+    "gap-1.5 rounded-md border border-transparent px-3 py-1 text-sm font-medium group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_:is(svg,.li):not([class*=size-])]:size-4 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-ais-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-ais-foreground focus-visible:border-ais-ring focus-visible:ring-3 focus-visible:ring-ais-ring/15 focus-visible:outline-1 focus-visible:outline-ais-ring disabled:pointer-events-none disabled:opacity-50 dark:text-ais-muted-foreground dark:hover:text-ais-foreground [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
+    "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
+    "data-active:bg-ais-background data-active:text-ais-foreground dark:data-active:border-ais-input dark:data-active:bg-ais-input/30 dark:data-active:text-ais-foreground",
+    "after:absolute after:bg-ais-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:-bottom-1.25 group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+    "group-data-[variant=nav]/tabs-list:h-auto group-data-[variant=nav]/tabs-list:flex-none group-data-[variant=nav]/tabs-list:gap-2.5 group-data-[variant=nav]/tabs-list:border-0 group-data-[variant=nav]/tabs-list:px-3 group-data-[variant=nav]/tabs-list:py-2.5 group-data-[variant=nav]/tabs-list:text-ais-foreground group-data-[variant=nav]/tabs-list:hover:bg-ais-muted group-data-[variant=nav]/tabs-list:after:hidden group-data-[variant=nav]/tabs-list:data-active:bg-ais-muted group-data-[variant=nav]/tabs-list:data-active:text-ais-brand dark:group-data-[variant=nav]/tabs-list:data-active:border-transparent dark:group-data-[variant=nav]/tabs-list:data-active:bg-ais-muted dark:group-data-[variant=nav]/tabs-list:data-active:text-ais-foreground max-lg:group-data-[variant=nav]/tabs-list:w-auto"
   ],
   'tags-input/TagsInput': [
     "flex flex-wrap gap-2 items-center rounded-md border border-ais-input bg-ais-background dark:bg-ais-input/30 px-2 py-1 text-sm shadow-xs transition-[color,box-shadow] outline-none",
