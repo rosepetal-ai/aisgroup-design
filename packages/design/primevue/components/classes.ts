@@ -28,6 +28,44 @@ export const classes: Record<string, string[]> = {
     "[&>:is(svg,.li)]:size-3.5",
     "cn-rtl-flip"
   ],
+  'calendar/Calendar': [
+    "p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)] group/calendar bg-ais-background in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+    "pt-0",
+    "pointer-events-none flex items-center gap-1 absolute top-0 inset-x-0 justify-between",
+    "flex flex-col gap-y-4 mt-4 sm:flex-row sm:gap-x-4 sm:gap-y-0",
+    "mt-2 w-full"
+  ],
+  'calendar/CalendarCell': [
+    "relative p-0 text-center text-sm flex-1 focus-within:relative focus-within:z-20 [&:has([data-selected])]:rounded-md [&:has([data-selected])]:bg-ais-accent"
+  ],
+  'calendar/CalendarCellTrigger': [
+    "size-8 p-0 font-normal aria-selected:opacity-100 cursor-default",
+    "[&[data-today]:not([data-selected])]:bg-ais-accent [&[data-today]:not([data-selected])]:text-ais-accent-foreground",
+    "data-[selected]:bg-ais-primary data-[selected]:text-ais-primary-foreground data-[selected]:opacity-100 data-[selected]:hover:bg-ais-primary data-[selected]:hover:text-ais-primary-foreground data-[selected]:focus:bg-ais-primary data-[selected]:focus:text-ais-primary-foreground",
+    "data-[disabled]:text-ais-muted-foreground data-[disabled]:opacity-50",
+    "data-[unavailable]:text-ais-muted-foreground data-[unavailable]:line-through",
+    "data-[outside-view]:text-ais-muted-foreground"
+  ],
+  'calendar/CalendarGrid': [
+    "w-full border-collapse space-x-1"
+  ],
+  'calendar/CalendarHeadCell': [
+    "text-ais-muted-foreground rounded-md flex-1 font-normal text-sm"
+  ],
+  'calendar/CalendarHeader': [
+    "flex justify-center pt-1 relative items-center w-full px-8"
+  ],
+  'calendar/CalendarHeading': [
+    "text-sm font-medium"
+  ],
+  'calendar/CalendarNextButton': [
+    "pointer-events-auto size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+    "cn-rtl-flip size-4"
+  ],
+  'calendar/CalendarPrevButton': [
+    "pointer-events-auto size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+    "cn-rtl-flip size-4"
+  ],
   'card/Card': [
     "border border-ais-border bg-ais-card text-ais-card-foreground gap-6 overflow-hidden rounded-xl py-6 text-sm shadow-xs has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl group/card flex flex-col"
   ],

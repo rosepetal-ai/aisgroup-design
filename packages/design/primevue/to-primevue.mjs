@@ -149,7 +149,7 @@ const svgSelectors = (code) =>
     .replace(/(?<=[\s'"`])([\w-]*:)?peer-disabled:([^\s'"`]+)/g, (all, pre = '') => `${all} ${pre}peer-data-disabled:${all.slice(all.indexOf('peer-disabled:') + 14)}`)
 
 // reka-ui's helpers and parts that have a kit or Vue counterpart, and where it is
-const REKA = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['Root', 'Header', 'Heading', 'Grid', 'GridHead', 'GridBody', 'GridRow', 'HeadCell', 'Cell', 'CellTrigger', 'Prev', 'Next'].flatMap((p) => [`Calendar${p}`, `RangeCalendar${p}`]).map((n) => [n, '../calendar-primitives'])) }
+const REKA = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['Root', 'Header', 'Heading', 'Grid', 'GridHead', 'GridBody', 'GridRow', 'HeadCell', 'Cell', 'CellTrigger', 'Prev', 'Next'].map((p) => `RangeCalendar${p}`).map((n) => [n, '../calendar-primitives'])) }
 
 export function toAisComponent(source, file) {
   const ts = file.endsWith('.ts')
