@@ -232,6 +232,7 @@ async function measureOverlays(browser, base, kit, ex, runs) {
 // Behaviour: the same clicks and keys on an example in both kits (interactions.json), compared after each step on
 // what a user meets: the focus, the states of the parts (open, selected, checked, highlighted, current), the values
 // in the fields and the text on the page
+const { default: KIT_KNOWN } = await import('./primevue-parity/known.mjs')
 const INTERACTIONS = JSON.parse(fs.readFileSync(path.join(FIXTURE, 'interactions.json'), 'utf8'))
 function snapshot() {
   const vis = (e) => {
@@ -558,6 +559,16 @@ await browser.close()
 server.close()
 if (!args.keep) fs.rmSync(outDir, { recursive: true, force: true })
 
+// The kit's known differences (primevue-parity/known.mjs): reported, not failed
+for (const r of rows) {
+  if (!r.d.length || r.label.startsWith('raw/')) continue
+  const id = r.label.split('/')[0]
+  const k = KIT_KNOWN.find((e) => e.item === id && e.where.test(`${r.label} ${r.slot}`) && r.d.every((x) => e.diff.test(x)))
+  if (!k) continue
+  knownDiffs.push(`${r.label} ${r.slot}: ${r.d.join(', ')} (${k.why})`)
+  r.d = []
+}
+
 // Report: per catalogue item, the pairs measured and those that differ
 const byId = {}
 for (const r of rows) {
@@ -569,7 +580,7 @@ for (const r of rows) {
   if (r.d.length) s.diffs.push(`${r.label} ${r.slot}: ${r.d.join(', ')}`)
 }
 const failing = Object.values(byId).reduce((n, s) => n + s.diffs.length, 0)
-if (knownDiffs.length) console.log(`known differences of plain PrimeVue (not failed): ${knownDiffs.length}${args.report ? `\n${knownDiffs.map((d) => `  ${d}`).join('\n')}` : ''}`)
+if (knownDiffs.length) console.log(`known differences (not failed): ${knownDiffs.length}${args.report ? `\n${knownDiffs.map((d) => `  ${d}`).join('\n')}` : ''}`)
 console.log('item'.padEnd(18), 'pairs'.padStart(6), 'same'.padStart(6), 'missing'.padStart(8), 'differ'.padStart(7))
 for (const [id, s] of Object.entries(byId).sort()) console.log(id.padEnd(18), String(s.pairs).padStart(6), String(s.same).padStart(6), String(s.missing).padStart(8), String(s.diffs.length - s.missing).padStart(7))
 const pageErrors = errors.prime.filter((e) => !errors.ours.includes(e))
