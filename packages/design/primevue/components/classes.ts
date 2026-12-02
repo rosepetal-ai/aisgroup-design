@@ -18,10 +18,6 @@ export const classes: Record<string, string[]> = {
   'avatar/AvatarImage': [
     "rounded-full aspect-square size-full object-cover"
   ],
-  'checkbox/Checkbox': [
-    "border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary data-[state=indeterminate]:bg-ais-primary dark:data-[state=indeterminate]:bg-ais-primary data-[state=indeterminate]:text-ais-primary-foreground data-[state=indeterminate]:border-ais-primary aria-invalid:aria-checked:border-ais-primary aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 flex size-4 items-center justify-center rounded-sm border shadow-xs transition-shadow group-has-disabled/field:opacity-50 focus-visible:ring-3 aria-invalid:ring-3 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
-    "[&>:is(svg,.li)]:size-3.5 grid place-content-center text-current transition-none"
-  ],
   'context-menu/ContextMenuCheckboxItem': [
     "focus:bg-ais-accent focus:text-ais-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm data-inset:pl-8 [&_:is(svg,.li):not([class*=size-])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
     "absolute right-2 pointer-events-none"
