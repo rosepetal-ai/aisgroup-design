@@ -161,7 +161,7 @@ async function measureExample(browser, base, kit, ex, runs) {
     await setTheme(p, theme)
     await setWidth(p, width)
     await p.waitForTimeout(60)
-    const r = (out[`${theme} ${width}`] = { slots: await p.evaluate(collect, { scope }), states: {} })
+    const r = (out[`${theme} ${width}`] = { slots: await p.evaluate(collect, { scope }), outside: await p.evaluate(collect, { outside: true }), states: {} })
     if (args.sheets && width === 1440) {
       fs.mkdirSync(path.join(args.sheets, '.shots'), { recursive: true })
       await p.locator(scope).screenshot({ path: shot(ex, kit, theme) }).catch(() => {})
@@ -202,9 +202,10 @@ async function measureOverlays(browser, base, kit, ex, runs) {
     const t = p.locator(`main ${TRIGGER}`).nth(i)
     const slot = await t.getAttribute('data-slot')
     if (await t.isVisible()) {
-      if (slot === 'tooltip-trigger') await t.hover()
-      else if (slot === 'context-menu-trigger') await t.click({ button: 'right' })
-      else await t.click()
+      // force: an overlay the example opens by default may lie over its own trigger
+      if (slot === 'tooltip-trigger') await t.hover({ force: true, timeout: 3000 }).catch(() => {})
+      else if (slot === 'context-menu-trigger') await t.click({ button: 'right', force: true, timeout: 3000 }).catch(() => {})
+      else await t.click({ force: true, timeout: 3000 }).catch(() => {})
       await p.waitForTimeout(slot === 'tooltip-trigger' ? 900 : 400)
       for (const [theme, width] of runs) {
         await setTheme(p, theme)
@@ -309,6 +310,7 @@ for (const ex of examples) {
     const key = `${theme} ${width}`
     const a = res.ours.out[key], b = res.prime.out[key]
     compareSlots(a.slots, b.slots, `${ex} ${key}`, rows)
+    compareSlots(a.outside, b.outside, `${ex} ${key} open at rest`, rows)
     for (const state of ['hover', 'focus']) compareSlots(a.states[state], b.states[state], `${ex} ${key} ${state}`, rows)
     for (const [k, slots] of Object.entries(res.ours.overlays[key] ?? {})) compareSlots(slots, res.prime.overlays[key]?.[k], `${ex}${k} ${key} open`, rows)
   }
