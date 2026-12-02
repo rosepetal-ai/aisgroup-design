@@ -17,6 +17,22 @@ const raw = import.meta.glob('@aisgroup/design-src/{ui/*/*,blocks/*,lib/*,exampl
 export const files: Record<string, string> = Object.fromEntries(Object.entries(raw).map(([p, text]) => [p.replace(/^(?:@aisgroup\/design-src|.*?\/(?:packages\/design|node_modules\/@aisgroup\/design))\//, ''), text]));
 export { default as styles } from '@aisgroup/design-src/styles.css?raw';
 
+/** The PrimeVue kit's counterpart of a component or block (@aisgroup/design/primevue): its main export and its folder. */
+const kit = import.meta.glob('@aisgroup/design-src/primevue/components/{*/index.ts,Ais*.vue}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const kitFile = (end: string) => Object.entries(kit).find(([p]) => p.endsWith(`/primevue/components/${end}`));
+const pascal = (id: string) => id.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
+export function primevueOf(part: CatalogItem & { kind?: 'component' | 'block' }): { name: string; source: string } | undefined {
+  if (part.file?.includes('/blocks/')) {
+    const name = `Ais${part.file.split('/').at(-1)!.replace(/\.vue$/, '')}`;
+    return kitFile(`${name}.vue`) && { name, source: sourceOf(`packages/design/primevue/components/${name}.vue`) };
+  }
+  const index = kitFile(`${part.id}/index.ts`);
+  if (!index) return undefined;
+  const names = [...index[1].matchAll(/as (Ais\w+)/g)].map((m) => m[1]);
+  const name = names.find((n) => n === `Ais${pascal(part.id)}`) ?? names[0];
+  return name ? { name, source: sourceOf(`packages/design/primevue/components/${part.id}`) } : undefined;
+}
+
 /** The examples of a component or block: each with its name, the line under its title (its first comment) and its code. */
 export const examples = (id: string, lang: Lang = 'en') => Object.keys(files).filter((p) => p.startsWith(`examples/${id}/`) && p.endsWith('.vue')).sort()
   .map((p) => {

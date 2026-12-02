@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 import { Code } from 'astro:components';
 import Guide from '../../../layouts/Guide.astro';
 import { languages, order, ui, type Lang } from '../../../i18n';
-import { localizePart, examples, parts, type CatalogItem } from '../../../design/package';
+import { localizePart, examples, parts, primevueOf, type CatalogItem } from '../../../design/package';
 
 export async function getStaticPaths() {
   const entries = await getCollection('guide');
@@ -23,9 +23,12 @@ const list = examples(part.id, lang);
 const playground = import.meta.env.PUBLIC_PLAYGROUND_URL;
 const label = { en: 'Open in the playground', es: 'Abrir en el playground', ca: 'Obre al playground' }[lang];
 const t = ui[lang];
+// The same component in the PrimeVue kit, for an app that stays on PrimeVue
+const prime = primevueOf(part);
 ---
 <Guide lang={lang} slug="components" title={part.name} headings={list.map((e) => ({ depth: 2, slug: e.slug, text: e.name }))} titles={titles}>
   <p>{part.description}</p>
+  {prime && <p>PrimeVue: <code>{prime.name}</code> (<code>@aisgroup/design/primevue</code>)</p>}
   {playground && <p><a href={`${playground.replace(/\/$/, '')}/#${part.id}`}>{label}</a></p>}
   <div class="theme-switch" role="group" aria-label={`${t.light} / ${t.dark}`}>
     <button type="button" data-theme="light" aria-pressed="true">{t.light}</button><button type="button" data-theme="dark" aria-pressed="false">{t.dark}</button>
