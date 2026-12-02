@@ -87,7 +87,7 @@ test('fails on a clipped menu, a 12 px label, a page wider than the phone, butto
     assert.deepEqual(r.routes['/dividers'], { 'divider-overflow': 1, 'divider-off-centre': 1 });
     assert.deepEqual(r.findings.find((f) => f.rule === 'divider-off-centre').measured, { offset: -8, height: 16, rowHeight: 32 });
     assert.equal(r.routes['/dividers-fixed'], undefined, JSON.stringify(r.findings.filter((f) => f.route === '/dividers-fixed')));
-    const clipped = r.findings.find((f) => f.rule === 'clipped-text');
+    const clipped = r.findings.find((f) => f.rule === 'clipped-text' && f.route === '/menu-clipped');
     assert.equal(clipped.state, 'open dropdown-menu Dev');
     assert.equal(clipped.element.text, 'Documentation');
     assert(fs.existsSync(clipped.screenshot), 'every failure has its screenshot');
