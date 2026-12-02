@@ -4,7 +4,8 @@
 // data-slot is measured in both (box, padding, corners, borders, type, colours resolved to hex, shadow, focus outline,
 // its icon) and paired by example, slot and order. Also measured: hover and keyboard focus of the controls, and every
 // overlay an example opens from its trigger (data-slot="…-trigger"). In light and dark, at 1440 × 900 and 390 × 844.
-// Fails on any measure beyond the tolerance: 1 px for boxes, the same hex for colours.
+// And the review's page of PR 68 in plain PrimeVue with AisPreset against ours (item «raw»): what the preset alone
+// gives an app. Fails on any measure beyond the tolerance: 1 px for boxes, the same hex for colours.
 //   node scripts/check-primevue-parity.mjs [--only <id>[,<id>…]] [--report] [--json out.json] [--sheets <dir>] [--quick]
 //   --report   prints the table and exits 0     --quick   light at 1440 only, no overlays at 390
 // Heavy (a Vite build and Chromium): run it through the render lock when the machine is short of memory.
@@ -48,6 +49,7 @@ function prepare() {
   }
   // ais-icons.mjs reads lucide-static from the folder it runs in
   execFileSync(process.execPath, [path.join(DESIGN, 'primevue/icons/ais-icons.mjs'), 'build', out, '--out', path.join(out, 'ais-icons.css')], { cwd: DESIGN, stdio: 'pipe' })
+  execFileSync(process.execPath, [path.join(DESIGN, 'primevue/icons/ais-icons.mjs'), 'build', path.join(FIXTURE, 'raw'), '--out', path.join(FIXTURE, 'raw/ais-icons.css')], { cwd: DESIGN, stdio: 'pipe' })
 }
 let toPrimeVueModule
 
@@ -86,10 +88,13 @@ function probe(el) {
   const colours = (s) => s.replace(/(?:rgba?|color|oklab|oklch|lab|lch|hsla?|color-mix)\((?:[^()]|\([^()]*\))*\)|#[0-9a-fA-F]{3,8}\b/g, (c) => hex(c))
   const s = getComputedStyle(el)
   const r = el.getBoundingClientRect()
-  // the first icon in the element or its children; a wrapper with display: contents counts as not there
+  // the first icon in the element or below it; a wrapper with display: contents counts as not there
   const kids = (e) => [...e.children].flatMap((c) => (getComputedStyle(c).display === 'contents' ? kids(c) : [c]))
   const isIcon = (e) => e.matches('svg, .li')
-  const icon = isIcon(el) ? el : kids(el).find(isIcon) ?? kids(el).flatMap(kids).find(isIcon) ?? null
+  // breadth first, five levels down: PrimeVue nests its icons deeper than ours (a Message's in a content wrapper,
+  // a Menu's in its list, item and link)
+  let icon = isIcon(el) ? el : null
+  for (let level = kids(el), n = 0; !icon && level.length && n < 5; level = level.flatMap(kids), n++) icon = level.find(isIcon) ?? null
   let ic = null
   if (icon) {
     const is = getComputedStyle(icon)
@@ -280,6 +285,148 @@ async function sheets(browser, dir, examples) {
   fs.rmSync(shots, { recursive: true, force: true })
 }
 
+// The review's page of PR 68 (raw/Ours.vue, raw/Prime.vue): plain PrimeVue components with AisPreset, as an app
+// that does not use the kit's Ais* components gets them, measured against ours. Pairs: [name, ours, PrimeVue].
+const RAW_PAIRS = [
+  ['topbar', '[data-m=topbar]', '[data-m=topbar]'],
+  ['topbar button', '[data-m=topbar-btn]', '[data-m=topbar-btn]'],
+  ['button default', '[data-m=btn-default]', '[data-m=btn-default]'],
+  ['button secondary', '[data-m=btn-secondary]', '[data-m=btn-secondary]'],
+  ['button outline', '[data-m=btn-outline]', '[data-m=btn-outline]'],
+  ['button ghost', '[data-m=btn-ghost]', '[data-m=btn-ghost]'],
+  ['button destructive', '[data-m=btn-destructive]', '[data-m=btn-destructive]'],
+  ['button link', '[data-m=btn-link]', '[data-m=btn-link]'],
+  ['button sm', '[data-m=btn-sm]', '[data-m=btn-sm]'],
+  ['button lg', '[data-m=btn-lg]', '[data-m=btn-lg]'],
+  ['button icon', '[data-m=btn-icon]', '[data-m=btn-icon]'],
+  ['button disabled', '[data-m=btn-disabled]', '[data-m=btn-disabled]'],
+  ['input', '[data-m=input]', '[data-m=input]'],
+  ['textarea', '[data-m=textarea]', '[data-m=textarea]'],
+  ['select', '[data-m=select]', '[data-m=select]'],
+  ['multiselect', '[data-m=multiselect] > *:first-child', '[data-m=multiselect]'],
+  ['checkbox', '[data-m=checkbox]', '[data-m=checkbox] .p-checkbox-box'],
+  ['radio', '[data-m=radio]', '[data-m=radio] .p-radiobutton-box'],
+  ['switch', '[data-m=switch]', '[data-m=switch] .p-toggleswitch-slider'],
+  ['datepicker', '[data-m=datepicker]', '[data-m=datepicker] input'],
+  ['tab active', '[data-m=tab-active]', '[data-m=tab-active]'],
+  ['tab inactive', '[data-m=tab]', '[data-m=tab]'],
+  ['card', '[data-m=card]', '[data-m=card]'],
+  ['card title', '[data-m=card-title]', '[data-m=card] .p-card-title'],
+  ['badge default', '[data-m=badge-default]', '[data-m=badge-default]'],
+  ['badge secondary', '[data-m=badge-secondary]', '[data-m=badge-secondary]'],
+  ['badge outline', '[data-m=badge-outline]', '[data-m=badge-outline]'],
+  ['status success', '[data-m=status-success]', '[data-m=status-success]'],
+  ['status warning', '[data-m=status-warning]', '[data-m=status-warning]'],
+  ['status destructive', '[data-m=status-destructive]', '[data-m=status-destructive]'],
+  ['alert info', '[data-m=alert-info]', '[data-m=alert-info]'],
+  ['alert success', '[data-m=alert-success]', '[data-m=alert-success]'],
+  ['alert warning', '[data-m=alert-warning]', '[data-m=alert-warning]'],
+  ['alert error', '[data-m=alert-error]', '[data-m=alert-error]'],
+  ['table header cell', '[data-m=datatable] th', '[data-m=datatable] th'],
+  ['table body cell', '[data-m=datatable] tbody td', '[data-m=datatable] tbody td'],
+  ['table row', '[data-m=datatable] tbody tr', '[data-m=datatable] tbody tr'],
+  ['paginator active page', '[data-m=page-active]', '[data-m=paginator] .p-paginator-page-selected'],
+  ['paginator page', '[data-m=page]', '[data-m=paginator] .p-paginator-page:not(.p-paginator-page-selected)'],
+  ['skeleton', '[data-m=skeleton]', '[data-m=skeleton]'],
+  ['breadcrumb link', '[data-m=crumb-link]', '[data-m=breadcrumb] .p-breadcrumb-item-link'],
+  ['breadcrumb current', '[data-m=crumb-page]', '[data-m=breadcrumb] li:last-child .p-breadcrumb-item-link'],
+  ['avatar', '[data-m=avatar] [data-slot=avatar-fallback]', '[data-m=avatar]'],
+  ['progress', '[data-m=progress]', '[data-m=progress]'],
+  ['figure card', '[data-m=figures] > *:first-child', '[data-m=figures] > *:first-child'],
+]
+const RAW_HOVER = /^button|^input|^select$|^tab inactive|^paginator page|^table row|^breadcrumb link/
+const RAW_FOCUS = /^button default|^button outline|^input|^select$|^textarea|^checkbox/
+// [name, how it opens (?open= or a click/hover on data-m), ours, PrimeVue]
+const RAW_OVERLAYS = [
+  ['dialog', 'dialog', '[data-m=dialog]', '.p-dialog'],
+  ['dialog title', 'dialog', '[data-m=dialog-title]', '.p-dialog-title'],
+  ['dialog cancel', 'dialog', '[data-m=dialog-cancel]', '[data-m=dialog-cancel]'],
+  ['dialog save', 'dialog', '[data-m=dialog-save]', '[data-m=dialog-save]'],
+  ['sheet', 'sheet', '[data-m=sheet]', '.p-drawer'],
+  ['sheet title', 'sheet', '[data-m=sheet-title]', '.p-drawer-title'],
+  ['select panel', 'select', '[data-m=select-panel]', '.p-select-overlay'],
+  ['select option', 'select', '[data-m=select-panel] [role=option]', '.p-select-overlay [role=option]'],
+  ['menu panel', 'menu', '[data-m=menu-panel]', '.p-menu-overlay'],
+  ['menu item', 'menu', '[data-m=menu-item]', '.p-menu .p-menu-item-content'],
+  ['tooltip', 'tooltip', '[data-m=tooltip]', '.p-tooltip-text'],
+  ['toast', 'toast', '[data-sonner-toast]', '.p-toast-message'],
+]
+// What plain PrimeVue cannot show as ours, with the reason; these measures are reported, not failed.
+// [pair name, the differences allowed (a pattern on each), why]
+const RAW_KNOWN = [
+  [/^radio/, /^icon missing$/, 'RadioButton draws its dot as a CSS circle (8 px, the same colour), not an icon'],
+  [/^status (success|warning)/, /^icon missing$/, 'the preset paints the StatusLabel icon (Lucide) with ::before on the Tag'],
+  [/^tooltip$/, /^icon missing$/, "PrimeVue's tooltip arrow is a CSS triangle, ours an SVG"],
+  [/^select panel$/, /^icon missing$/, 'the chosen option\'s check is painted with ::after (PrimeVue draws one only with checkmark)'],
+  [/^table (header|body) cell/, /^w /, "DataTable sizes its columns by content; ours gives the primary column the free width (a column's style sets it)"],
+  [/^multiselect$/, /^(h |icon-colour )/, "MultiSelect keeps its chevron and lays chips in its own label; ours is a TagsInput in the box"],
+  [/^button disabled hover$/, /^bg /, 'a disabled PrimeVue Button has no hover; the measure of ours keeps the hover background under the pointer'],
+  [/^textarea$/, /^h 64→66$/, 'on phones (16 px text) a two-row Textarea is 2 px taller than ours, which grows with its content'],
+]
+const known = (name, d) => {
+  const k = RAW_KNOWN.find(([n, allowed]) => n.test(name) && d.length && d.every((x) => allowed.test(x)))
+  return k ? k[2] : null
+}
+
+async function rawPage(browser, base, kit, { width, query = '' }) {
+  const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, reducedMotion: 'reduce' })
+  const p = await context.newPage()
+  const errors = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  await p.goto(`${base}/raw-${kit}.html?${query}`)
+  await p.addStyleTag({ content: FREEZE })
+  await p.evaluate(`window.__probe = ${probe.toString()}`)
+  await p.evaluate(() => document.fonts.ready)
+  await p.waitForTimeout(400)
+  return { p, context, errors }
+}
+const rawOne = (p, sel) => p.locator(sel).first().evaluate((e) => window.__probe(e)).catch(() => null)
+async function measureRaw(browser, base, kit, runs) {
+  const out = {}
+  const errors = []
+  for (const [theme, width] of runs) {
+    const r = (out[`${theme} ${width}`] = {})
+    const { p, context, errors: errs } = await rawPage(browser, base, kit, { width, query: `theme=${theme}` })
+    for (const [name, ours, prime] of RAW_PAIRS) {
+      const sel = kit === 'ours' ? ours : prime
+      r[name] = await rawOne(p, sel)
+      if (width !== 1440) continue
+      const el = p.locator(sel).first()
+      if (RAW_HOVER.test(name) && (await el.count())) {
+        await el.hover({ timeout: 1500 }).catch(() => {})
+        await p.waitForTimeout(60)
+        r[`${name} hover`] = await rawOne(p, sel)
+        await p.mouse.move(0, 0)
+      }
+      if (RAW_FOCUS.test(name) && (await el.count())) {
+        await p.keyboard.press('Shift')
+        // PrimeVue's checkbox box sits next to its input: the focus goes to the control's input
+        await el.evaluate((e) => (e.matches('input,textarea,button,[tabindex]') ? e : e.querySelector('input,textarea,button,[tabindex]') ?? e.parentElement?.querySelector('input'))?.focus({ focusVisible: true }))
+        await p.waitForTimeout(60)
+        r[`${name} focus`] = await rawOne(p, sel)
+        await p.evaluate(() => document.activeElement?.blur())
+      }
+    }
+    // every icon PrimeVue draws itself (an SVG of @primevue/icons) is painted as a Lucide mask
+    if (kit === 'prime') r['PrimeVue icons are Lucide'] = await p.evaluate(() => [...document.querySelectorAll('svg.p-icon, svg[data-pc-section]')].filter((e) => e.getBoundingClientRect().width > 0 && getComputedStyle(e).maskImage === 'none').map((e) => e.getAttribute('class')))
+    errors.push(...errs)
+    await context.close()
+    if (width !== 1440) continue
+    for (const state of [...new Set(RAW_OVERLAYS.map((o) => o[1]))]) {
+      const open = ['dialog', 'sheet', 'toast'].includes(state)
+      const { p, context, errors: errs } = await rawPage(browser, base, kit, { width, query: `theme=${theme}${open ? `&open=${state}` : ''}` })
+      if (state === 'select') await p.locator('[data-m=select]').first().click({ timeout: 3000 }).catch(() => {})
+      if (state === 'menu') await p.locator('[data-m=open-menu]').first().click({ timeout: 3000 }).catch(() => {})
+      if (state === 'tooltip') await p.locator('[data-m=open-tooltip]').first().hover({ timeout: 3000 }).catch(() => {})
+      await p.waitForTimeout(state === 'tooltip' ? 900 : 500)
+      for (const [name, st, ours, prime] of RAW_OVERLAYS) if (st === state) r[name] = await rawOne(p, kit === 'ours' ? ours : prime)
+      errors.push(...errs)
+      await context.close()
+    }
+  }
+  return { out, errors }
+}
+
 // --- run
 toPrimeVueModule = await import(path.join(DESIGN, 'primevue/to-primevue.mjs'))
 prepare()
@@ -297,6 +444,7 @@ const examples = fs
   .sort()
 const runs = args.quick ? [['light', 1440]] : [['light', 1440], ['dark', 1440], ['light', 390], ['dark', 390]]
 const rows = []
+const knownDiffs = []
 const errors = { ours: [], prime: [] }
 for (const ex of examples) {
   const res = {}
@@ -315,6 +463,26 @@ for (const ex of examples) {
     for (const [k, slots] of Object.entries(res.ours.overlays[key] ?? {})) compareSlots(slots, res.prime.overlays[key]?.[k], `${ex}${k} ${key} open`, rows)
   }
 }
+if (!only || only.has('raw')) {
+  const res = {}
+  for (const kit of ['ours', 'prime']) {
+    const m = await measureRaw(browser, base, kit, runs)
+    res[kit] = m.out
+    errors[kit].push(...m.errors.map((e) => `raw: ${e}`))
+  }
+  for (const [theme, width] of runs) {
+    const key = `${theme} ${width}`
+    for (const [name, a] of Object.entries(res.ours[key] ?? {})) {
+      if (!a) continue
+      const d = diff(a, res.prime[key]?.[name])
+      const why = known(name, d)
+      if (why) knownDiffs.push(`raw/preset ${key} ${name}: ${d.join(', ')} (${why})`)
+      rows.push({ label: `raw/preset ${key}`, slot: name, d: why ? [] : d })
+    }
+    const naked = res.prime[key]?.['PrimeVue icons are Lucide'] ?? []
+    rows.push({ label: `raw/icons ${key}`, slot: 'PrimeVue icons are Lucide', d: naked.length ? [`not Lucide: ${[...new Set(naked)].join(' | ')}`] : [] })
+  }
+}
 if (args.sheets) await sheets(browser, args.sheets, examples)
 await browser.close()
 server.close()
@@ -331,6 +499,7 @@ for (const r of rows) {
   if (r.d.length) s.diffs.push(`${r.label} ${r.slot}: ${r.d.join(', ')}`)
 }
 const failing = Object.values(byId).reduce((n, s) => n + s.diffs.length, 0)
+if (knownDiffs.length) console.log(`known differences of plain PrimeVue (not failed): ${knownDiffs.length}${args.report ? `\n${knownDiffs.map((d) => `  ${d}`).join('\n')}` : ''}`)
 console.log('item'.padEnd(18), 'pairs'.padStart(6), 'same'.padStart(6), 'missing'.padStart(8), 'differ'.padStart(7))
 for (const [id, s] of Object.entries(byId).sort()) console.log(id.padEnd(18), String(s.pairs).padStart(6), String(s.same).padStart(6), String(s.missing).padStart(8), String(s.diffs.length - s.missing).padStart(7))
 const pageErrors = errors.prime.filter((e) => !errors.ours.includes(e))
