@@ -3,10 +3,10 @@
 import type { HTMLAttributes } from 'vue'
 
 import { lucide } from '../lucide'
-const PanelLeftIcon = lucide('panel-left')
 import { cn } from '../../../lib/utils'
 import { AisButton as Button } from '../button'
 import { useSidebar } from './utils'
+const PanelLeftIcon = lucide('panel-left')
 
 const props = defineProps<{
   class?: HTMLAttributes['class']

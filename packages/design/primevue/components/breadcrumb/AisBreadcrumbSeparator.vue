@@ -3,8 +3,8 @@
 import type { HTMLAttributes } from 'vue'
 
 import { lucide } from '../lucide'
-const ChevronRightIcon = lucide('chevron-right')
 import { cn } from '../../../lib/utils'
+const ChevronRightIcon = lucide('chevron-right')
 
 const props = defineProps<{
   class?: HTMLAttributes['class']

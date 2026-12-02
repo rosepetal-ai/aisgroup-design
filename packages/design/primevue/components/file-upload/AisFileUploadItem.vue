@@ -2,15 +2,15 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { lucide } from '../lucide'
-const CircleAlertIcon = lucide('circle-alert')
-const FileIcon = lucide('file')
-const XIcon = lucide('x')
 import { cn } from '../../../lib/utils'
 import { AisButton as Button } from '../button'
 import { AisItem as Item, AisItemActions as ItemActions, AisItemContent as ItemContent, AisItemDescription as ItemDescription, AisItemMedia as ItemMedia, AisItemTitle as ItemTitle } from '../item'
 import { AisProgress as Progress } from '../progress'
 import { AisTooltip as Tooltip, AisTooltipContent as TooltipContent, AisTooltipTrigger as TooltipTrigger } from '../tooltip'
 import { formatBytes } from '.'
+const CircleAlertIcon = lucide('circle-alert')
+const FileIcon = lucide('file')
+const XIcon = lucide('x')
 
 // One file in an upload list, as an outline item: name, size, progress while it uploads, an error as a toned icon
 // and its words, and a remove button.

@@ -3,12 +3,12 @@
 import type { HTMLAttributes } from 'vue'
 import type { FileRejection } from '.'
 import { lucide } from '../lucide'
-const UploadIcon = lucide('upload')
 import { ref } from 'vue'
 import { cn } from '../../../lib/utils'
 import { AisButton as Button } from '../button'
 import { AisEmpty as Empty, AisEmptyContent as EmptyContent, AisEmptyDescription as EmptyDescription, AisEmptyHeader as EmptyHeader, AisEmptyMedia as EmptyMedia, AisEmptyTitle as EmptyTitle } from '../empty'
 import { acceptsFile } from '.'
+const UploadIcon = lucide('upload')
 
 // A dashed drop zone, built from Empty: drop files on it or choose them with its button. It checks type (`accept`,
 // as the file input reads it) and size (`maxSize`, in bytes) and emits the files it takes and the ones it rejects.

@@ -4,12 +4,12 @@ import type { DateRange, DateValue } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import { DateFormatter, getLocalTimeZone } from '@internationalized/date'
 import { lucide } from '../lucide'
-const CalendarIcon = lucide('calendar')
 import { computed, ref } from 'vue'
 import { cn } from '../../../lib/utils'
 import { AisButton as Button } from '../button'
 import { AisPopover as Popover, AisPopoverContent as PopoverContent, AisPopoverTrigger as PopoverTrigger } from '../popover'
 import { AisRangeCalendar as RangeCalendar } from '../range-calendar'
+const CalendarIcon = lucide('calendar')
 
 // A date range: the button writes both ends in the locale; two months side by side; it closes once both ends are set.
 const props = withDefaults(defineProps<{

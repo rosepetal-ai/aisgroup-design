@@ -4,12 +4,12 @@ import type { DateValue } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import { DateFormatter, getLocalTimeZone } from '@internationalized/date'
 import { lucide } from '../lucide'
-const CalendarIcon = lucide('calendar')
 import { computed, ref } from 'vue'
 import { cn } from '../../../lib/utils'
 import { AisButton as Button } from '../button'
 import { AisCalendar as Calendar } from '../calendar'
 import { AisPopover as Popover, AisPopoverContent as PopoverContent, AisPopoverTrigger as PopoverTrigger } from '../popover'
+const CalendarIcon = lucide('calendar')
 
 // One date: an outline button with the date written in the locale, and the calendar in a popover that closes on a pick.
 const props = withDefaults(defineProps<{

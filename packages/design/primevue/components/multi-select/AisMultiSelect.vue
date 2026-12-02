@@ -4,12 +4,12 @@ import type { AcceptableValue } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import type { MultiSelectOption } from '.'
 import { lucide } from '../lucide'
-const CheckIcon = lucide('check')
 import { ComboboxInput } from '../listbox'
 import { ref } from 'vue'
 import { cn } from '../../../lib/utils'
 import { AisCombobox as Combobox, AisComboboxAnchor as ComboboxAnchor, AisComboboxEmpty as ComboboxEmpty, AisComboboxItem as ComboboxItem, AisComboboxItemIndicator as ComboboxItemIndicator, AisComboboxList as ComboboxList, AisComboboxViewport as ComboboxViewport } from '../combobox'
 import { AisTagsInput as TagsInput, AisTagsInputInput as TagsInputInput, AisTagsInputItem as TagsInputItem, AisTagsInputItemDelete as TagsInputItemDelete, AisTagsInputItemText as TagsInputItemText } from '../tags-input'
+const CheckIcon = lucide('check')
 
 // Several values from a list, shown as tags in the field: type to search, Enter or a click adds, Backspace or the
 // cross removes. Only listed options can be added (shadcn-vue's tags input with combobox, as one component).

@@ -16,7 +16,7 @@ export const buttonVariants = cva(
         destructive: 'bg-ais-destructive text-ais-destructive-foreground hover:bg-ais-destructive/90 focus-visible:ring-ais-destructive/20',
         link: 'text-ais-primary underline-offset-4 hover:underline',
         // Top bar (navy): full-height segments; active/open item in white.
-        topbar: 'rounded-none text-ais-topbar-muted hover:text-ais-topbar-foreground aria-[current=page]:text-ais-topbar-foreground aria-expanded:text-ais-topbar-foreground focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-ais-inset focus-visible:ring-ais-topbar-foreground/40 active:not-aria-[haspopup]:translate-y-0',
+        topbar: 'rounded-none text-ais-topbar-muted hover:text-ais-topbar-foreground aria-[current=page]:text-ais-topbar-foreground aria-expanded:text-ais-topbar-foreground focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ais-topbar-foreground/40 active:not-aria-[haspopup]:translate-y-0',
         // Top bar, "rounded tabs" alternative: the active item gets a soft tint.
         'topbar-tab': 'text-ais-topbar-muted hover:bg-ais-topbar-foreground/10 hover:text-ais-topbar-foreground aria-[current=page]:bg-ais-topbar-foreground/15 aria-[current=page]:text-ais-topbar-foreground aria-expanded:text-ais-topbar-foreground focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-ais-topbar-foreground/40',
         // Top bar, soft filled control (controller picker).

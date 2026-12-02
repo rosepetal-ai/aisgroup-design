@@ -59,7 +59,8 @@ export const lucideName = (exportName) =>
 
 /** A class list of ours with the kit's colour utilities. */
 const VAR = new RegExp(`var\\(--(${ROLES.join('|')})\\)`, 'g')
-export const toAisClasses = (classes) => classes.replace(COLOUR, '$1-ais-$2').replace(VAR, 'var(--ais-$1)').replace(/(?<=[(,]\s*|var\()--radius(-modal)?(?=[),\s])/g, '--ais-radius$1')
+// ring-inset is Tailwind's inset ring, not the colour role `inset`
+export const toAisClasses = (classes) => classes.replace(COLOUR, (all, u, role) => (/ring$/.test(u) && role === 'inset' ? all : `${u}-ais-${role}`)).replace(VAR, 'var(--ais-$1)').replace(/(?<=[(,]\s*|var\()--radius(-modal)?(?=[),\s])/g, '--ais-radius$1')
 
 export function toPrimeVue(source) {
   const kit = new Set()
@@ -143,7 +144,7 @@ const svgSelectors = (code) =>
     .replace(/(?<=[\s'"`])([\w-]*:)?peer-disabled:([^\s'"`]+)/g, (all, pre = '') => `${all} ${pre}peer-data-disabled:${all.slice(all.indexOf('peer-disabled:') + 14)}`)
 
 // reka-ui's helpers and parts that have a kit or Vue counterpart, and where it is
-const REKA = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['ListboxRoot', 'ListboxContent', 'ListboxItem', 'ListboxGroup', 'ListboxGroupLabel', 'ListboxFilter', 'useFilter', ...'Anchor Cancel Content Empty Group Input Item ItemIndicator Label Portal Root Separator Trigger Viewport'.split(' ').map((p) => `Combobox${p}`)].map((n) => [n, '../listbox'])), ...Object.fromEntries(['Root', 'Header', 'Heading', 'Grid', 'GridHead', 'GridBody', 'GridRow', 'HeadCell', 'Cell', 'CellTrigger', 'Prev', 'Next'].flatMap((p) => [`Calendar${p}`, `RangeCalendar${p}`]).map((n) => [n, '../calendar-primitives'])) }
+const REKA = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['ListboxRoot', 'ListboxContent', 'ListboxItem', 'ListboxGroup', 'ListboxGroupLabel', 'ListboxFilter', 'useFilter', ...'Anchor Cancel Content Empty Group Input Item ItemIndicator Label Portal Root Separator Trigger Viewport'.split(' ').map((p) => `Combobox${p}`)].map((n) => [n, '../listbox'])), ...Object.fromEntries(['Root', 'Header', 'Heading', 'Grid', 'GridHead', 'GridBody', 'GridRow', 'HeadCell', 'Cell', 'CellTrigger', 'Prev', 'Next'].flatMap((p) => [`Calendar${p}`, `RangeCalendar${p}`]).map((n) => [n, '../calendar-primitives'])), ...Object.fromEntries('Root List Item Trigger Content Link Viewport Indicator'.split(' ').map((p) => [`NavigationMenu${p}`, '../navigation-menu-primitives'])), RadioGroupRoot: '../radio-group-primitives', RadioGroupItem: '../radio-group-primitives', RadioGroupIndicator: '../radio-group-primitives', ToggleGroupRoot: '../toggle-group-primitives', ToggleGroupItem: '../toggle-group-primitives', TabsRoot: '../tabs-primitives', TabsList: '../tabs-primitives', TabsTrigger: '../tabs-primitives', TabsContent: '../tabs-primitives' }
 
 export function toAisComponent(source, file) {
   const ts = file.endsWith('.ts')
@@ -170,7 +171,7 @@ export function toAisComponent(source, file) {
       return "import { lucide } from '../lucide'"
     })
     // another component of ours, or one of its folder's index ('.'): its Ais counterpart under the same local name
-    .replace(/import\s*\{([^}]*)\}\s*from\s*(['"])(\.|\.\.\/(?!(?:primitive|lucide|listbox|calendar-primitives)['"])[\w-]+)\2/g, (_, names, q, spec) => {
+    .replace(/import\s*\{([^}]*)\}\s*from\s*(['"])(\.|\.\.\/(?!(?:primitive|lucide|listbox|[\w-]+-primitives)['"])[\w-]+)\2/g, (_, names, q, spec) => {
       const list = names.split(',').map((n) => n.trim()).filter(Boolean).map((n) => {
         if (/^type\s/.test(n)) return n
         const [name, local = name] = n.split(/\s+as\s+/).map((x) => x.trim())
@@ -181,7 +182,11 @@ export function toAisComponent(source, file) {
     .replace(/(from\s+['"]\.\/)([A-Z]\w*)\.vue(['"])/g, '$1Ais$2.vue$3')
     .replace(/(from\s+['"]\.\.\/[\w-]+\/)([A-Z]\w*)\.vue(['"])/g, '$1Ais$2.vue$3')
     .replace(/export\s*\{\s*default as (\w+)\s*\}\s*from\s*(['"])\.\/Ais(\w+)\.vue\2/g, 'export { default as Ais$1 } from $2./Ais$3.vue$2')
-  if (icons.length) out = out.replace(/(import \{ lucide \} from '\.\.\/lucide'\n)/, `$1${icons.join('\n')}\n`)
+  // the icons after the last import: a generic <script setup> (DataTable's) takes only imports before its code
+  if (icons.length) {
+    const last = [...out.matchAll(/^import\s[\s\S]*?\sfrom\s+['"][^'"]+['"];?\n|^import\s+['"][^'"]+['"];?\n/gm)].pop()
+    out = out.slice(0, last.index + last[0].length) + icons.join('\n') + '\n' + out.slice(last.index + last[0].length)
+  }
   return header(file, ts) + svgSelectors(toAisClasses(out))
 }
 
@@ -314,15 +319,54 @@ export const classes: Record<string, string[]> = ${JSON.stringify(lists, null, 2
   return { written, skipped, stale }
 }
 
+// --- The kit's copies of the package's blocks
+// A block of ours (PageLayout, ConfirmDialog, LogTerminal…) is the same block in the kit, made of the kit's components:
+// its source with the kit's names, colours and icons, as components/Ais<Block>.vue beside the kit's own blocks. A block
+// the kit writes itself (no «Generated» header) is never overwritten.
+const BLOCKS = path.join(HERE, '../blocks')
+const ROLE_NAME = new RegExp(`(['"])--(${ROLES.join('|')})\\1`, 'g')
+
+export function toAisBlock(source, file) {
+  return toAisComponent(source.replace(/(['"])\.\.\/ui\/([\w-]+)\1/g, "'../$2'"), file)
+    .replace(/^(\/\/|<!--) Generated by (.*?) from packages\/design\/ui\//, '$1 Generated by $2 from packages/design/blocks/')
+    // the kit's components and helpers sit beside the block, ours' files (the logos) stay where they are
+    .replace(/(from\s+)(['"])\.\.\/([\w-]+)\2/g, '$1$2./$3$2')
+    .replace(/(['"])\.\.\/lib\/utils\1/g, "'../../lib/utils'")
+    .replace(/(from\s+)(['"])\.\/([\w-]+\.svg)\2/g, '$1$2../../blocks/$3$2')
+    // a role a block reads from the page (getPropertyValue('--brand-muted'))
+    .replace(ROLE_NAME, '$1--ais-$2$1')
+}
+
+export function generateBlocks({ check = false } = {}) {
+  const written = []
+  const stale = []
+  for (const f of fs.readdirSync(BLOCKS).filter((f) => /\.(vue|ts)$/.test(f)).sort()) {
+    const file = path.join(OUT, f.endsWith('.vue') ? aisFile(f) : f)
+    if (fs.existsSync(file) && !isGenerated(file)) continue
+    const code = toAisBlock(fs.readFileSync(path.join(BLOCKS, f), 'utf8'), f)
+    if (BEHAVIOUR.test(code.replace(/^import\s+type\s[^\n]*\n/gm, ''))) continue
+    if (check) {
+      if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== code) stale.push(path.relative(HERE, file))
+    } else {
+      fs.writeFileSync(file, code)
+      written.push(path.relative(HERE, file))
+    }
+  }
+  return { written, stale }
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv[2] === '--components') {
     const check = process.argv.includes('--check')
     const { written, skipped, stale } = generateComponents({ check })
+    const blocks = generateBlocks({ check })
+    written.push(...blocks.written)
+    stale.push(...blocks.stale)
     if (check && stale.length) {
       console.error(`Stale PrimeVue kit components (run node packages/design/primevue/to-primevue.mjs --components): ${stale.join(', ')}`)
       process.exit(1)
     }
-    console.log(check ? 'PrimeVue kit components checked.' : `${written.length} kit components generated; written by hand or missing: ${skipped.join(', ') || 'none'}`)
+    console.log(check ? 'PrimeVue kit components checked.' : `${written.length} kit components and blocks generated; written by hand or missing: ${skipped.join(', ') || 'none'}`)
   } else if (process.argv[2]) process.stdout.write(toPrimeVue(fs.readFileSync(process.argv[2], 'utf8')))
   else {
     console.error('usage: node to-primevue.mjs <Example.vue>   (prints it for the PrimeVue kit)\n       node to-primevue.mjs --components [--check]')

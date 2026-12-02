@@ -3,7 +3,6 @@
 import type { Column, RowData } from '@tanstack/vue-table'
 import type { Component, HTMLAttributes } from 'vue'
 import { lucide } from '../lucide'
-const CirclePlusIcon = lucide('circle-plus')
 import { computed, ref } from 'vue'
 import { cn } from '../../../lib/utils'
 import { AisBadge as Badge } from '../badge'
@@ -12,6 +11,7 @@ import { AisCommand as Command, AisCommandEmpty as CommandEmpty, AisCommandGroup
 import { AisPopover as Popover, AisPopoverContent as PopoverContent, AisPopoverTrigger as PopoverTrigger } from '../popover'
 import { AisSeparator as Separator } from '../separator'
 import type { DataTableFeatures } from '.'
+const CirclePlusIcon = lucide('circle-plus')
 
 // A filter in a data table's toolbar, as in shadcn's tasks example: a dashed button that opens the list of options
 // with their row counts (searchable when it is long); the chosen options show as chips on the button. With a

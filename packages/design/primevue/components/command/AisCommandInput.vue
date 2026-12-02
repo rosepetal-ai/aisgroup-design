@@ -4,13 +4,13 @@ import type { ListboxFilterProps } from 'reka-ui'
 
 import type { HTMLAttributes } from 'vue'
 import { lucide } from '../lucide'
-const SearchIcon = lucide('search')
 import { reactiveOmit } from '@vueuse/core'
 import { cn } from '../../../lib/utils'
 import { ListboxFilter } from '../listbox'
 import { useForwardProps } from '../primitive'
 import { AisInputGroup as InputGroup, AisInputGroupAddon as InputGroupAddon } from '../input-group'
 import { useCommand } from '.'
+const SearchIcon = lucide('search')
 
 defineOptions({
   inheritAttrs: false,

@@ -1,11 +1,18 @@
 // The AIS Group components and blocks built on PrimeVue 4, the counterparts of the shadcn-vue ones in this package.
 // Each component of ours is here with the same props, slots, events and variants, under its name with Ais in front.
+export { default as AisBrandLoader } from './AisBrandLoader.vue'
 export { default as AisBrandLogo } from './AisBrandLogo.vue'
+export { default as AisConfirmDialog } from './AisConfirmDialog.vue'
+export { default as AisConfirmHost } from './AisConfirmHost.vue'
+export { useConfirm } from './confirm'
+export type { ConfirmRequest } from './confirm'
 export { default as AisEmpty } from './AisEmpty.vue'
 export { default as AisFigureCard } from './AisFigureCard.vue'
 export { default as AisFigureCards } from './AisFigureCards.vue'
 export { default as AisInspectionGrid } from './AisInspectionGrid.vue'
 export { default as AisLoginPage } from './AisLoginPage.vue'
+export { default as AisLogTerminal } from './AisLogTerminal.vue'
+export { default as AisPageLayout } from './AisPageLayout.vue'
 export type { AisFigure } from './AisFigureCards.vue'
 export { default as AisPageHeader } from './AisPageHeader.vue'
 export { default as AisStatusLabel } from './AisStatusLabel.vue'

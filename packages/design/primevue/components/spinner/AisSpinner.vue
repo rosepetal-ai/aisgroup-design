@@ -3,8 +3,8 @@
 import type { HTMLAttributes } from 'vue'
 
 import { lucide } from '../lucide'
-const Loader2Icon = lucide('loader-2')
 import { cn } from '../../../lib/utils'
+const Loader2Icon = lucide('loader-2')
 
 const props = defineProps<{
   class?: HTMLAttributes['class']

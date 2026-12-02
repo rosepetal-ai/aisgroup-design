@@ -4,10 +4,10 @@ import type { WithClassAsProps } from './interface'
 
 import type { ButtonVariants } from '../button'
 import { lucide } from '../lucide'
-const ChevronLeftIcon = lucide('chevron-left')
 import { cn } from '../../../lib/utils'
 import { AisButton as Button } from '../button'
 import { useCarousel } from './useCarousel'
+const ChevronLeftIcon = lucide('chevron-left')
 
 const props = withDefaults(defineProps<{
   variant?: ButtonVariants['variant']

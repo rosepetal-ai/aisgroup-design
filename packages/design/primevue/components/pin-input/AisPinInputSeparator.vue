@@ -3,8 +3,8 @@
 import type { PrimitiveProps } from '../primitive'
 
 import { lucide } from '../lucide'
-const MinusIcon = lucide('minus')
 import { Primitive, useForwardProps } from '../primitive'
+const MinusIcon = lucide('minus')
 
 const props = defineProps<PrimitiveProps>()
 const forwardedProps = useForwardProps(props)

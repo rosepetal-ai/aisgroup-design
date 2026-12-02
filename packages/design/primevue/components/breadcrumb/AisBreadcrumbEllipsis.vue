@@ -3,8 +3,8 @@
 import type { HTMLAttributes } from 'vue'
 
 import { lucide } from '../lucide'
-const MoreHorizontalIcon = lucide('more-horizontal')
 import { cn } from '../../../lib/utils'
+const MoreHorizontalIcon = lucide('more-horizontal')
 
 const props = defineProps<{
   class?: HTMLAttributes['class']

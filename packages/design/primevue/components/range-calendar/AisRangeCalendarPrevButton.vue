@@ -4,12 +4,12 @@ import type { RangeCalendarPrevProps } from 'reka-ui'
 
 import type { HTMLAttributes } from 'vue'
 import { lucide } from '../lucide'
-const ChevronLeftIcon = lucide('chevron-left')
 import { reactiveOmit } from '@vueuse/core'
 import { cn } from '../../../lib/utils'
 import { RangeCalendarPrev } from '../calendar-primitives'
 import { useForwardProps } from '../primitive'
 import { buttonVariants } from '../button'
+const ChevronLeftIcon = lucide('chevron-left')
 
 const props = defineProps<RangeCalendarPrevProps & { class?: HTMLAttributes['class'] }>()
 

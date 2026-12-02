@@ -4,13 +4,13 @@ import type { ListboxItemEmits, ListboxItemProps } from 'reka-ui'
 
 import type { HTMLAttributes } from 'vue'
 import { lucide } from '../lucide'
-const CheckIcon = lucide('check')
 import { reactiveOmit, useCurrentElement } from '@vueuse/core'
 import { cn } from '../../../lib/utils'
 import { ListboxItem } from '../listbox'
 import { useForwardPropsEmits, useId } from '../primitive'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useCommand, useCommandGroup } from '.'
+const CheckIcon = lucide('check')
 
 const props = defineProps<ListboxItemProps & { class?: HTMLAttributes['class'] }>()
 const emits = defineEmits<ListboxItemEmits>()

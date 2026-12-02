@@ -4,11 +4,11 @@ import type { CellData, Column, RowData } from '@tanstack/vue-table'
 import type { HTMLAttributes } from 'vue'
 import type { DataTableFeatures } from '.'
 import { lucide } from '../lucide'
+import { cn } from '../../../lib/utils'
+import { AisButton as Button } from '../button'
 const ArrowDownIcon = lucide('arrow-down')
 const ArrowUpDownIcon = lucide('arrow-up-down')
 const ArrowUpIcon = lucide('arrow-up')
-import { cn } from '../../../lib/utils'
-import { AisButton as Button } from '../button'
 
 // A sortable header: a ghost button that sorts ascending, then descending. Number columns align it to the right.
 const props = defineProps<{

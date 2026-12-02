@@ -4,11 +4,11 @@ import type { VueTable } from '@tanstack/vue-table'
 import type { HTMLAttributes } from 'vue'
 import type { DataTableFeatures } from '.'
 import { lucide } from '../lucide'
-const Columns3Icon = lucide('columns-3')
 import { computed } from 'vue'
 import { cn } from '../../../lib/utils'
 import { AisButton as Button } from '../button'
 import { AisDropdownMenu as DropdownMenu, AisDropdownMenuCheckboxItem as DropdownMenuCheckboxItem, AisDropdownMenuContent as DropdownMenuContent, AisDropdownMenuTrigger as DropdownMenuTrigger } from '../dropdown-menu'
+const Columns3Icon = lucide('columns-3')
 
 // The columns a person can show or hide, named by their header.
 const props = withDefaults(defineProps<{

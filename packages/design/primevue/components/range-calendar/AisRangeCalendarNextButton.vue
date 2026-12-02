@@ -4,12 +4,12 @@ import type { RangeCalendarNextProps } from 'reka-ui'
 
 import type { HTMLAttributes } from 'vue'
 import { lucide } from '../lucide'
-const ChevronRightIcon = lucide('chevron-right')
 import { reactiveOmit } from '@vueuse/core'
 import { cn } from '../../../lib/utils'
 import { RangeCalendarNext } from '../calendar-primitives'
 import { useForwardProps } from '../primitive'
 import { buttonVariants } from '../button'
+const ChevronRightIcon = lucide('chevron-right')
 
 const props = defineProps<RangeCalendarNextProps & { class?: HTMLAttributes['class'] }>()
 
