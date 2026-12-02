@@ -73,7 +73,7 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | `ui/data-table` (TanStack) | `AisDataTable` (TanStack's columns, state and slots as ours), `AisDataTableColumnHeader`, `AisDataTableFacetedFilter`, `AisDataTableViewOptions` | PrimeVue `DataTable`, a `Column` per visible column drawing ours' header and cells; TanStack keeps the state and hands it the page's rows; one header row (a column group's own headers are not drawn); the filter on `AisPopover` and `AisCommand`, the view options on `AisDropdownMenu` |
 | `ui/calendar` | `AisCalendar` (ours' parts are its DatePicker's sections, not components of their own) | PrimeVue `DatePicker` (`inline`): ours' dates as its Date and back, ours' locale as its own |
 | `ui/range-calendar` | `AisRangeCalendar` (as AisCalendar, no parts of its own) | PrimeVue `DatePicker` (`inline`, `selectionMode="range"`, `numberOfMonths`); ours' range picks, highlight and Escape |
-| `ui/date-picker` | the same markup | generated on `AisPopover` and `AisCalendar` |
+| `ui/date-picker` | `AisDatePicker`, `AisDateRangePicker` | PrimeVue `DatePicker` with its own overlay (AisCalendar or AisRangeCalendar, not inline): ours' button its dropdown button, the overlay ours' popover content |
 | `ui/combobox`, `multi-select` | `AisCombobox…`, `AisMultiSelect` | PrimeVue `AutoComplete` (its root our input group), `AutoComplete multiple` (ours is typed in the field: PrimeVue's MultiSelect keeps its search in its panel) |
 | `ui/command` | `AisCommand…` | PrimeVue `Listbox` with `filter`; `AisCommandDialog` on `AisDialog` |
 | `ui/navigation-menu` | `AisNavigationMenu…` | PrimeVue `Menubar`: a trigger's content is its submenu (no shared viewport) |

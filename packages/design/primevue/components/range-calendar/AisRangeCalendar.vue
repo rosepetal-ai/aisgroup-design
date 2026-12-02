@@ -6,9 +6,9 @@
 // while the pointer or the focus is on another day, Escape back to the last whole range.
 import type { HTMLAttributes } from 'vue'
 import { CalendarDate, getLocalTimeZone, isSameDay, today } from '@internationalized/date'
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, inject, nextTick, ref, watch } from 'vue'
 import { cn } from '../../../lib/utils'
-import { calendarPt, refocus as focusAgain, heading, LocalDatePicker, navClass, navIconClass, primeLocale, type DateRange, type DateValue } from '../calendar/prime'
+import { calendarPt, refocus as focusAgain, heading, LocalDatePicker, navClass, overlayPt, PICKER, navIconClass, primeLocale, type DateRange, type DateValue } from '../calendar/prime'
 import { classes } from '../classes'
 import { lucide } from '../lucide'
 
@@ -185,15 +185,34 @@ const jsMax = computed(() => props.maxValue?.toDate(getLocalTimeZone()))
 const names = computed(() => primeLocale(props.locale, props.weekStartsOn, props.weekdayFormat))
 const text = computed(() => heading(props.locale, shown.value, props.numberOfMonths))
 const label = computed(() => `${props.calendarLabel ?? 'Event Date'}, ${text.value}`)
+const root = computed(() => ({ 'data-slot': 'range-calendar', 'aria-label': label.value, 'data-readonly': props.readonly ? '' : undefined, 'data-disabled': props.disabled ? '' : undefined, dir: props.dir, class: cn(classes['range-calendar/RangeCalendar'][0], props.class), onKeydown: escape }))
+// in a date picker: PrimeVue's own overlay under the picker's button, closed once both ends are set; the button takes
+// the focus back as it closes
+const picker = inject(PICKER, null)
+const Trigger = (p: { toggle: (e: Event) => void }) => picker?.trigger(p.toggle)
+const allPt = computed(() => {
+  const days = { ...pt, dayView: { ...pt.dayView, onMouseleave: () => (focused.value = undefined) } }
+  return picker ? { ...days, ...overlayPt(picker, root.value, pt.calendarContainer) } : { ...days, root: { ...root.value, class: cn('block', root.value.class) } }
+})
+watch(model, (v) => picker && v.start && v.end && editing.value === false && dp.value && ((dp.value as unknown as { overlayVisible: boolean }).overlayVisible = false))
+function closed() {
+  if (!picker) return
+  picker.open.value = false
+  const a = document.activeElement
+  if (a === document.body || !(a instanceof HTMLElement) || !a.offsetParent) dp.value?.$el.querySelector<HTMLElement>('button')?.focus()
+}
 </script>
 
 <template>
   <LocalDatePicker
     ref="dp"
-    inline
+    :inline="!picker"
+    :show-icon="!!picker"
+    icon-display="button"
     unstyled
     selection-mode="range"
     :ais-locale="names"
+    :ais-initial-focus="!!picker"
     :ais-tab-stop="stop.toString()"
     :number-of-months="numberOfMonths"
     :min-date="jsMin"
@@ -202,12 +221,11 @@ const label = computed(() => `${props.calendarLabel ?? 'Event Date'}, ${text.val
     :disabled="disabled"
     show-other-months
     :select-other-months="!disableDaysOutsideCurrentView"
-    :pt="{
-      root: { 'data-slot': 'range-calendar', 'aria-label': label, 'data-readonly': readonly ? '' : undefined, 'data-disabled': disabled ? '' : undefined, dir, class: cn('block', classes['range-calendar/RangeCalendar'][0], props.class), onKeydown: escape },
-      ...pt,
-      dayView: { ...pt.dayView, onMouseleave: () => (focused = undefined) },
-    }"
+    :pt="allPt"
+    @show="picker && (picker.open.value = true)"
+    @hide="closed"
   >
+    <template v-if="picker" #dropdownbutton="{ toggleCallback }"><Trigger :toggle="toggleCallback" /></template>
     <template #header>
       <!-- reka-ui's visually hidden heading of the calendar, first in it as ours (the later months' headers are hidden) -->
       <div style="border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; white-space: nowrap; width: 1px">

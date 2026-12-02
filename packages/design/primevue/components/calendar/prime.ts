@@ -3,13 +3,38 @@
 // the labels of ours, and ours' look on its sections.
 import { CalendarDate, DateFormatter, getDayOfWeek, getLocalTimeZone, isToday, ZonedDateTime, type DateValue } from '@internationalized/date'
 import DatePicker from 'primevue/datepicker'
-import { defineComponent, nextTick, type PropType } from 'vue'
+import { defineComponent, nextTick, type InjectionKey, type PropType, type Ref, type VNode } from 'vue'
 import { cn } from '../../../lib/utils'
 import { buttonVariants } from '../button'
 import { classes } from '../classes'
 
 export type { DateValue }
 export interface DateRange { start: DateValue | undefined; end: DateValue | undefined }
+
+/**
+ * What AisDatePicker and AisDateRangePicker hand their calendar: it is then PrimeVue's DatePicker with its own overlay
+ * (not inline), the picker's button its dropdown button (`trigger`, given PrimeVue's toggle) and the overlay ours'
+ * popover content. `open` follows the overlay. `size`: the button's size classes, on PrimeVue's root around it (the
+ * button fills it), so a Field's rule for its children reaches it as it reaches ours' button.
+ */
+export interface PickerOverlay { trigger: (toggle: (e: Event) => void) => VNode; open: Ref<boolean>; size: () => string }
+export const PICKER: InjectionKey<PickerOverlay> = Symbol('AisDatePicker')
+
+/**
+ * PrimeVue's props and sections for a calendar in a picker: no input of its own, its overlay ours' popover content
+ * (below the button, at its start) and the calendar's root (`root`: its data-slot, label and classes) on its months.
+ */
+export function overlayPt(picker: PickerOverlay, root: { class?: unknown; [k: string]: unknown }, months: (o: unknown) => Record<string, unknown>) {
+  return {
+    root: { class: cn('inline-flex', picker.size()) },
+    pcInputText: { root: { class: 'hidden' } },
+    panel: { 'data-slot': 'popover-content', 'data-state': 'open', 'data-side': 'bottom', 'data-align': 'start', class: cn(classes['popover/PopoverContent']?.[0], 'w-auto p-0') },
+    calendarContainer: (o: unknown) => {
+      const m = months(o)
+      return { ...root, ...m, class: cn(root.class as string, m.class as string) }
+    },
+  }
+}
 
 /** A date of ours as PrimeVue's Date (local midnight), and back in the kind of `like`. */
 export const toJs = (d: DateValue) => (d instanceof ZonedDateTime ? d.toDate() : d.toDate(getLocalTimeZone()))
@@ -49,7 +74,7 @@ export const isTodayDate = (d: CalendarDate) => isToday(d, getLocalTimeZone())
  */
 // PrimeVue's own methods, which the kit's DatePicker calls from its own
 type Fn = (this: unknown, ...args: any[]) => void
-const prime = (DatePicker as unknown as { methods: Record<'initFocusableCell' | 'navigateToMonth' | 'onDateCellKeydown' | 'updateFocus', Fn> }).methods
+const prime = (DatePicker as unknown as { methods: Record<'alignOverlay' | 'initFocusableCell' | 'navigateToMonth' | 'onDateCellKeydown' | 'updateFocus', Fn> }).methods
 type Self = { overlay?: HTMLElement; aisTarget?: string; navigationState: { backward?: boolean; button?: boolean } | null; navBackward: (e: Event) => void; navForward: (e: Event) => void }
 
 export const LocalDatePicker = defineComponent({
@@ -59,6 +84,8 @@ export const LocalDatePicker = defineComponent({
     aisLocale: { type: Object as PropType<Record<string, unknown>>, default: undefined },
     /** the day (its data-value) that is the table's tab stop, as ours' focused day */
     aisTabStop: { type: String, default: undefined },
+    /** in an overlay: that day takes the focus as it opens, as ours' initialFocus (PrimeVue's leaves it on the button) */
+    aisInitialFocus: { type: Boolean, default: false },
   },
   data: () => ({ aisTarget: undefined as string | undefined }),
   computed: {
@@ -76,10 +103,16 @@ export const LocalDatePicker = defineComponent({
   methods: {
     // the tab stop is ours' day (PrimeVue looks for the chosen day or today, and else for the first day by its styled
     // class, absent unstyled)
-    initFocusableCell(this: { inline: boolean; preventFocus: boolean; applyTabStop: () => void }) {
+    initFocusableCell(this: { inline: boolean; preventFocus: boolean; applyTabStop: () => void; aisInitialFocus: boolean; overlay?: HTMLElement }) {
       if (this.inline) this.preventFocus = true
       prime.initFocusableCell.call(this)
       this.applyTabStop()
+      if (this.aisInitialFocus && this.overlay && !this.overlay.contains(document.activeElement)) this.overlay.querySelector<HTMLElement>('[data-pc-section=day][tabindex="0"]')?.focus()
+    },
+    // its overlay 4 px from the button, as ours (PrimeVue's gap is its anchor gutter, 2 px)
+    alignOverlay(this: { overlay?: HTMLElement; inline: boolean }) {
+      prime.alignOverlay.call(this)
+      if (this.overlay && !this.inline) this.overlay.style.marginTop = this.overlay.style.transformOrigin === 'bottom' ? '-4px' : '4px'
     },
     applyTabStop(this: { overlay?: HTMLElement; aisTabStop?: string }) {
       const days = [...(this.overlay?.querySelectorAll<HTMLElement>('[data-pc-section=day][tabindex]') ?? [])]

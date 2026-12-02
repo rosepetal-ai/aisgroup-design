@@ -5,11 +5,11 @@
 // A press on the chosen day clears it unless preventDeselect, as ours; PrimeVue's keyboard model.
 import type { HTMLAttributes } from 'vue'
 import { CalendarDate, getLocalTimeZone, today } from '@internationalized/date'
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, inject, nextTick, ref, watch } from 'vue'
 import { cn } from '../../../lib/utils'
 import { classes } from '../classes'
 import { lucide } from '../lucide'
-import { calendarPt, refocus as focusAgain, fromJs, heading, LocalDatePicker, navClass, navIconClass, primeLocale, toJs, type DateValue } from './prime'
+import { calendarPt, refocus as focusAgain, fromJs, heading, LocalDatePicker, navClass, overlayPt, PICKER, navIconClass, primeLocale, toJs, type DateValue } from './prime'
 
 const ChevronLeftIcon = lucide('chevron-left')
 const ChevronRightIcon = lucide('chevron-right')
@@ -107,6 +107,8 @@ function pick(v: Date | Date[] | null | undefined) {
   if (props.readonly) return
   if (Array.isArray(v)) return setModel(v.map((d, i) => fromJs(d, list.value[i])))
   setModel(v ? fromJs(v, last.value) : undefined)
+  // in a date picker a pick closes it at once, as ours (PrimeVue's waits 150 ms)
+  if (picker && dp.value) (dp.value as unknown as { overlayVisible: boolean }).overlayVisible = false
 }
 // PrimeVue's props as values that change only with ours: a new Date on each render would send it back to the value's month
 const jsValue = computed(() => (props.multiple ? list.value.map(toJs) : last.value && toJs(last.value)))
@@ -115,14 +117,28 @@ const jsMax = computed(() => props.maxValue && toJs(props.maxValue))
 const names = computed(() => primeLocale(props.locale, props.weekStartsOn, props.weekdayFormat))
 const C = classes['calendar/Calendar']
 const text = computed(() => heading(props.locale, shown.value, props.numberOfMonths))
+const root = computed(() => ({ 'data-slot': 'calendar', 'aria-label': `${props.calendarLabel ?? 'Event Date'}, ${text.value}`, 'data-readonly': props.readonly ? '' : undefined, 'data-disabled': props.disabled ? '' : undefined, dir: props.dir, class: cn(C[0], props.class) }))
+// in a date picker: PrimeVue's own overlay under the picker's button, which takes the focus back as it closes
+const picker = inject(PICKER, null)
+const Trigger = (p: { toggle: (e: Event) => void }) => picker?.trigger(p.toggle)
+const allPt = computed(() => (picker ? { ...pt, ...overlayPt(picker, root.value, pt.calendarContainer) } : { ...pt, root: { ...root.value, class: cn('block', root.value.class) } }))
+function closed() {
+  if (!picker) return
+  picker.open.value = false
+  const a = document.activeElement
+  if (a === document.body || !(a instanceof HTMLElement) || !a.offsetParent) dp.value?.$el.querySelector<HTMLElement>('button')?.focus()
+}
 </script>
 
 <template>
   <LocalDatePicker
     ref="dp"
-    inline
+    :inline="!picker"
+    :show-icon="!!picker"
+    icon-display="button"
     unstyled
     :ais-locale="names"
+    :ais-initial-focus="!!picker"
     :ais-tab-stop="stop.toString()"
     :model-value="jsValue"
     :selection-mode="multiple ? 'multiple' : 'single'"
@@ -133,12 +149,12 @@ const text = computed(() => heading(props.locale, shown.value, props.numberOfMon
     :disabled="disabled"
     show-other-months
     :select-other-months="!disableDaysOutsideCurrentView"
-    :pt="{
-      root: { 'data-slot': 'calendar', 'aria-label': `${calendarLabel ?? 'Event Date'}, ${text}`, 'data-readonly': readonly ? '' : undefined, 'data-disabled': disabled ? '' : undefined, dir, class: cn('block', C[0], props.class) },
-      ...pt,
-    }"
+    :pt="allPt"
     @update:model-value="pick"
+    @show="picker && (picker.open.value = true)"
+    @hide="closed"
   >
+    <template v-if="picker" #dropdownbutton="{ toggleCallback }"><Trigger :toggle="toggleCallback" /></template>
     <template #header>
       <slot name="calendar-heading" :date="shown">
         <div data-slot="calendar-heading" :data-disabled="disabled ? '' : undefined" :class="classes['calendar/CalendarHeading'][0]">{{ text }}</div>

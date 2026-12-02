@@ -235,6 +235,16 @@ export const classes: Record<string, string[]> = {
     "text-ais-muted-foreground",
     "mx-0 w-auto"
   ],
+  'date-picker/DatePicker': [
+    "w-60 justify-start font-normal",
+    "text-ais-muted-foreground",
+    "w-auto p-0"
+  ],
+  'date-picker/DateRangePicker': [
+    "w-72 justify-start font-normal",
+    "text-ais-muted-foreground",
+    "w-auto p-0"
+  ],
     "focus:bg-ais-accent focus:text-ais-accent-foreground focus:**:text-ais-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm data-inset:pl-8 [&_:is(svg,.li):not([class*=size-])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
     "absolute right-2 flex items-center justify-center pointer-events-none"
   ],
