@@ -57,7 +57,7 @@ import { AisButton, AisDialog, AisDialogContent, AisDialogTrigger, useConfirm, t
 </script>
 ```
 
-A component of ours whose markup needs no behaviour library is copied as it is, with the kit's colour utilities and Lucide icons (`components/<id>/`, generated). The others are the kit's own, on PrimeVue's components where one fits and on the kit's parts where PrimeVue's DOM cannot give ours: `listbox/` (Listbox and Combobox), `menu/` (DropdownMenu and ContextMenu), `calendar-primitives/`, `navigation-menu-primitives/`, `radio-group-primitives/`, `toggle-group-primitives/` and `tabs-primitives/`, the last three on `roving.ts` (reka-ui's roving focus: one tab stop, the arrows between the items).
+A component of ours whose markup needs no behaviour library is copied as it is, with the kit's colour utilities and Lucide icons (`components/<id>/`, generated). The others are the kit's own, on PrimeVue's components where one fits and on the kit's parts where PrimeVue's DOM cannot give ours: `listbox/` (Listbox and Combobox), `menu/` (DropdownMenu and ContextMenu), `calendar-primitives/`, `navigation-menu-primitives/`, `checkbox-primitives/`, `radio-group-primitives/`, `toggle-group-primitives/` and `tabs-primitives/`, the last three on `roving.ts` (reka-ui's roving focus: one tab stop, the arrows between the items).
 
 ### API map
 
@@ -71,11 +71,11 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | `ui/calendar`, `range-calendar`, `date-picker` | the same markup | generated on `calendar-primitives/`, the picker on `AisPopover` |
 | `ui/combobox`, `command`, `multi-select` | the same markup | generated on `listbox/`; Command's dialog on `AisDialog` |
 | `ui/navigation-menu` | the same markup | generated on `navigation-menu-primitives/` |
-| `ui/radio-group`, `toggle-group`, `tabs` | the same markup (`TabsList` `variant` default, a segmented track, line or nav) | generated on `radio-group-primitives/`, `toggle-group-primitives/`, `tabs-primitives/` |
+| `ui/checkbox`, `radio-group`, `toggle-group`, `tabs` | the same markup (`TabsList` `variant` default, a segmented track, line or nav) | generated on `checkbox-primitives/`, `radio-group-primitives/`, `toggle-group-primitives/`, `tabs-primitives/` |
 | `ui/dialog`, `alert-dialog` | `AisDialog…`, `AisAlertDialog…` | PrimeVue `Dialog` |
 | `ui/sheet` | `AisSheet…` (`side`) | PrimeVue `Drawer` (`position`) |
 | `ui/pagination` | `AisPagination…` (v-model:page from 1, `total`, `itemsPerPage`, `siblingCount`, `showEdges`) | PrimeVue `Paginator` |
-| `ui/checkbox`, `switch`, `slider`, `progress`, `avatar`, `toggle` | `AisCheckbox`, `AisSwitch`, `AisSlider`, `AisProgress`, `AisAvatar…`, `AisToggle` | PrimeVue `Checkbox`, `ToggleSwitch`, `Slider`, `ProgressBar`, `Avatar`, `ToggleButton` |
+| `ui/switch`, `slider`, `progress`, `avatar`, `toggle` | `AisSwitch`, `AisSlider`, `AisProgress`, `AisAvatar…`, `AisToggle` | PrimeVue `ToggleSwitch`, `Slider`, `ProgressBar`, `Avatar`, `ToggleButton` |
 | `ui/select`, `popover`, `tooltip` | `AisSelect…`, `AisPopover…`, `AisTooltip…` | PrimeVue `Portal` and the kit's placement (`floating.ts`) |
 | `ui/dropdown-menu`, `context-menu` | `AisDropdownMenu…`, `AisContextMenu…` | `menu/` |
 | `ui/collapsible`, `label`, `separator`, `number-field`, `pin-input`, `scroll-area`, `stepper`, `tags-input`, `tree` | `AisCollapsible…`, `AisLabel`, `AisSeparator`, `AisNumberField…`, `AisPinInput…`, `AisScrollArea`, `AisStepper…`, `AisTagsInput…`, `AisTree…` | the kit's own (reka-ui's DOM, keys and values) |
