@@ -1,25 +1,28 @@
 <script setup lang="ts">
-// Opens and closes the section: a button, or with as-child the one element in its slot.
+// Opens and closes the section: PrimeVue's AccordionHeader, drawn as a button, or with as-child as the one element in
+// its slot (ours' Button). Enter and Space toggle it, as PrimeVue's header.
+import AccordionHeader from 'primevue/accordionheader'
 import { Primitive, type PrimitiveProps } from '../primitive'
-import { useCollapsible } from './context'
 
 withDefaults(defineProps<PrimitiveProps>(), { as: 'button' })
-const ctx = useCollapsible()
 </script>
 
 <template>
-  <Primitive
-    :as="as"
-    :as-child="asChild"
-    :type="as === 'button' && !asChild ? 'button' : undefined"
-    data-slot="collapsible-trigger"
-    :aria-controls="ctx.contentId"
-    :aria-expanded="ctx.open.value"
-    :data-state="ctx.open.value ? 'open' : 'closed'"
-    :data-disabled="ctx.disabled.value ? '' : undefined"
-    :disabled="ctx.disabled.value || undefined"
-    @click="ctx.toggle()"
-  >
-    <slot />
-  </Primitive>
+  <AccordionHeader unstyled as-child>
+    <template #default="{ active, a11yAttrs, onClick }">
+      <Primitive
+        :as="as"
+        :as-child="asChild"
+        v-bind="{ ...a11yAttrs, tabindex: undefined }"
+        :type="as === 'button' && !asChild ? 'button' : undefined"
+        data-slot="collapsible-trigger"
+        :data-state="active ? 'open' : 'closed'"
+        :data-disabled="a11yAttrs['data-p-disabled'] ? '' : undefined"
+        :disabled="a11yAttrs['data-p-disabled'] || undefined"
+        @click="onClick"
+      >
+        <slot />
+      </Primitive>
+    </template>
+  </AccordionHeader>
 </template>
