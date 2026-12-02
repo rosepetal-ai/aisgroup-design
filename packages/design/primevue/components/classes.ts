@@ -363,6 +363,46 @@ export const classes: Record<string, string[]> = {
     "flex size-4 items-center justify-center",
     "bg-ais-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
   ],
+  'range-calendar/RangeCalendar': [
+    "p-3",
+    "flex items-center gap-1",
+    "flex flex-col gap-y-4 mt-4 sm:flex-row sm:gap-x-4 sm:gap-y-0",
+    "mt-2 w-full"
+  ],
+  'range-calendar/RangeCalendarCell': [
+    "relative p-0 text-center text-sm focus-within:relative focus-within:z-20 [&:has([data-selected])]:bg-ais-accent first:[&:has([data-selected])]:rounded-l-md last:[&:has([data-selected])]:rounded-r-md [&:has([data-selected][data-selection-end])]:rounded-r-md [&:has([data-selected][data-selection-start])]:rounded-l-md"
+  ],
+  'range-calendar/RangeCalendarCellTrigger': [
+    "h-8 w-8 p-0 font-normal data-[selected]:opacity-100",
+    "[&[data-today]:not([data-selected])]:bg-ais-accent [&[data-today]:not([data-selected])]:text-ais-accent-foreground",
+    "data-[selection-start]:bg-ais-primary data-[selection-start]:text-ais-primary-foreground data-[selection-start]:hover:bg-ais-primary data-[selection-start]:hover:text-ais-primary-foreground data-[selection-start]:focus:bg-ais-primary data-[selection-start]:focus:text-ais-primary-foreground",
+    "data-[selection-end]:bg-ais-primary data-[selection-end]:text-ais-primary-foreground data-[selection-end]:hover:bg-ais-primary data-[selection-end]:hover:text-ais-primary-foreground data-[selection-end]:focus:bg-ais-primary data-[selection-end]:focus:text-ais-primary-foreground",
+    "data-[outside-view]:text-ais-muted-foreground",
+    "data-[disabled]:text-ais-muted-foreground data-[disabled]:opacity-50",
+    "data-[unavailable]:text-ais-muted-foreground data-[unavailable]:line-through"
+  ],
+  'range-calendar/RangeCalendarGrid': [
+    "w-full border-collapse space-x-1"
+  ],
+  'range-calendar/RangeCalendarHeadCell': [
+    "w-8 rounded-md text-sm font-normal text-ais-muted-foreground"
+  ],
+  'range-calendar/RangeCalendarHeader': [
+    "flex justify-center pt-1 relative items-center w-full"
+  ],
+  'range-calendar/RangeCalendarHeading': [
+    "text-sm font-medium"
+  ],
+  'range-calendar/RangeCalendarNextButton': [
+    "absolute right-1",
+    "size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+    "size-4"
+  ],
+  'range-calendar/RangeCalendarPrevButton': [
+    "absolute left-1",
+    "size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+    "size-4"
+  ],
   'scroll-area/ScrollArea': [
     "size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ais-ring/50 focus-visible:outline-1"
   ],
