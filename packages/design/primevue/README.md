@@ -57,7 +57,7 @@ import { AisButton, AisDialog, AisDialogContent, AisDialogTrigger, useConfirm, t
 </script>
 ```
 
-A component of ours whose markup needs no behaviour library is copied as it is, with the kit's colour utilities and Lucide icons (`components/<id>/`, generated). The others are the kit's own, on PrimeVue's components where one fits and on the kit's parts where PrimeVue's DOM cannot give ours: `listbox/` (Listbox and Combobox), `menu/` (DropdownMenu and ContextMenu), `calendar-primitives/`, `navigation-menu-primitives/` and `tabs-primitives/`, the last on `roving.ts` (reka-ui's roving focus: one tab stop, the arrows between the items).
+A component of ours whose markup needs no behaviour library is copied as it is, with the kit's colour utilities and Lucide icons (`components/<id>/`, generated). The others are the kit's own, on PrimeVue's components where one fits and on the kit's parts where PrimeVue's DOM cannot give ours: `calendar-primitives/` and `tabs-primitives/`, the last on `roving.ts` (reka-ui's roving focus: one tab stop, the arrows between the items). Where PrimeVue's component takes a model (a Select's options, a Menu's model), our parts inside it (SelectItem, DropdownMenuItem…) register through `collect.ts` and render nothing; PrimeVue draws each with our classes and the part's own slot.
 
 ### API map
 
@@ -69,8 +69,9 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | `ui/button`, `empty`, `field`, `item`, `kbd`, `spinner`, `table` | the same markup | generated |
 | `ui/carousel` (Embla), `chart` (Unovis), `data-table` (TanStack), `sidebar` | the same markup and data libraries | generated |
 | `ui/calendar`, `range-calendar`, `date-picker` | the same markup | generated on `calendar-primitives/`, the picker on `AisPopover` |
-| `ui/combobox`, `command`, `multi-select` | the same markup | generated on `listbox/`; Command's dialog on `AisDialog` |
-| `ui/navigation-menu` | the same markup | generated on `navigation-menu-primitives/` |
+| `ui/combobox`, `multi-select` | `AisCombobox…`, `AisMultiSelect` | PrimeVue `AutoComplete` (its root our input group), `AutoComplete multiple` (ours is typed in the field: PrimeVue's MultiSelect keeps its search in its panel) |
+| `ui/command` | `AisCommand…` | PrimeVue `Listbox` with `filter`; `AisCommandDialog` on `AisDialog` |
+| `ui/navigation-menu` | `AisNavigationMenu…` | PrimeVue `Menubar`: a trigger's content is its submenu (no shared viewport) |
 | `ui/tabs` | `AisTabs…` (`AisTabsList` `variant` default, a segmented track, line or nav) | PrimeVue `Tabs`, `TabList`, `Tab` and `TabPanel` |
 | `ui/input`, `textarea`, `badge`, `alert`, `card`, `separator`, `skeleton`, `input-group` | `AisInput`, `AisTextarea`, `AisBadge`, `AisAlert…`, `AisCard…`, `AisSeparator`, `AisSkeleton`, `AisInputGroup…` | PrimeVue `InputText`, `Textarea`, `Tag`, `Message`, `Card`, `Divider`, `Skeleton`, `InputGroup` and `InputGroupAddon`; the parts inside Alert, Card and InputGroup are our markup |
 | `ui/checkbox`, `radio-group`, `toggle-group`, `collapsible` | `AisCheckbox`, `AisRadioGroup…`, `AisToggleGroup…`, `AisCollapsible…` | PrimeVue `Checkbox`, `RadioButton` in a `RadioButtonGroup`, a `ToggleButton` per item (the group keeps our roving focus), `Accordion` with one panel |
@@ -80,8 +81,8 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | `ui/sheet` | `AisSheet…` (`side`) | PrimeVue `Drawer` (`position`) |
 | `ui/pagination` | `AisPagination…` (v-model:page from 1, `total`, `itemsPerPage`, `siblingCount`, `showEdges`) | PrimeVue `Paginator` |
 | `ui/switch`, `slider`, `progress`, `avatar`, `toggle` | `AisSwitch`, `AisSlider`, `AisProgress`, `AisAvatar…`, `AisToggle` | PrimeVue `ToggleSwitch`, `Slider`, `ProgressBar`, `Avatar`, `ToggleButton` |
-| `ui/select`, `popover`, `tooltip` | `AisSelect…`, `AisPopover…`, `AisTooltip…` | PrimeVue `Portal` and the kit's placement (`floating.ts`) |
-| `ui/dropdown-menu`, `context-menu` | `AisDropdownMenu…`, `AisContextMenu…` | `menu/` |
+| `ui/select`, `popover`, `tooltip` | `AisSelect…`, `AisPopover…`, `AisTooltip…` | PrimeVue `Select`, `Popover` (placed by PrimeVue: at the trigger's start edge), the `v-tooltip` directive on the trigger (TooltipContent's content as its value) |
+| `ui/dropdown-menu`, `context-menu` | `AisDropdownMenu…`, `AisContextMenu…` | PrimeVue `Menu` as a popup (`TieredMenu` with a submenu), `ContextMenu` |
 | `ui/label`, `tree` | `AisLabel`, `AisTree…` | the kit's own (reka-ui's DOM, keys and values) |
 | `ui/stepper` | `AisStepper…` | PrimeVue `Stepper`, a `Step` per item (its header our trigger); ours' arrow keys and reachable steps |
 | `ui/sonner`: `Toaster`, and `toast()` from `vue-sonner` | `AisToaster`, `toast()` from the kit | PrimeVue `Toast`; a PrimeVue `useToast().add()` shows the same |
