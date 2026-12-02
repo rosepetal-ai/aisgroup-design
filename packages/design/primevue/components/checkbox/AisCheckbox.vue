@@ -26,7 +26,8 @@ function update(value: boolean) {
   inner.value = value
   emit('update:modelValue', value)
 }
-const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([k]) => !/^aria-label/.test(k))))
+// the input takes the focus, so it takes the tab order too; an indeterminate box keeps its primary border when focused, as ours
+const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([k]) => !/^aria-label|^tabindex$/.test(k))))
 </script>
 
 <template>
@@ -48,11 +49,11 @@ const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter
         'data-state': state === 'indeterminate' ? 'indeterminate' : state ? 'checked' : 'unchecked',
         'data-disabled': disabled ? '' : undefined,
         class: cn(
-          'border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary data-[state=indeterminate]:bg-ais-primary dark:data-[state=indeterminate]:bg-ais-primary data-[state=indeterminate]:text-ais-primary-foreground data-[state=indeterminate]:border-ais-primary has-[input[aria-invalid=true]]:border-ais-destructive dark:has-[input[aria-invalid=true]]:border-ais-destructive/50 has-[input:focus-visible]:border-ais-ring has-[input:focus-visible]:ring-ais-ring/15 has-[input[aria-invalid=true]]:ring-ais-destructive/20 dark:has-[input[aria-invalid=true]]:ring-ais-destructive/40 flex size-4 items-center justify-center rounded-sm border shadow-xs transition-shadow group-has-disabled/field:opacity-50 has-[input:focus-visible]:ring-3 has-[input[aria-invalid=true]]:ring-3 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50',
+          'border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary data-[state=indeterminate]:bg-ais-primary dark:data-[state=indeterminate]:bg-ais-primary data-[state=indeterminate]:text-ais-primary-foreground data-[state=indeterminate]:border-ais-primary has-[input[aria-invalid=true]]:border-ais-destructive dark:has-[input[aria-invalid=true]]:border-ais-destructive/50 not-data-[state=indeterminate]:has-[input:focus-visible]:border-ais-ring has-[input:focus-visible]:ring-ais-ring/15 has-[input[aria-invalid=true]]:ring-ais-destructive/20 dark:has-[input[aria-invalid=true]]:ring-ais-destructive/40 flex size-4 items-center justify-center rounded-sm border shadow-xs transition-shadow group-has-disabled/field:opacity-50 has-[input:focus-visible]:ring-3 has-[input[aria-invalid=true]]:ring-3 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50',
           props.class,
         ),
       },
-      input: { role: 'checkbox', class: 'peer absolute inset-0 z-10 m-0 size-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed' },
+      input: { role: 'checkbox', tabindex: attrs.tabindex as string | undefined, class: 'peer absolute inset-0 z-10 m-0 size-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed' },
       box: { 'data-slot': 'checkbox-indicator', class: 'grid place-content-center text-current transition-none [&>:is(svg,.li)]:size-3.5' },
     }"
     @update:model-value="update"
