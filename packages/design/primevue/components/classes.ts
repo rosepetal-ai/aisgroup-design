@@ -21,6 +21,10 @@ export const classes: Record<string, string[]> = {
   'card/Card': [
     "border border-ais-border bg-ais-card text-ais-card-foreground gap-6 overflow-hidden rounded-xl py-6 text-sm shadow-xs has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl group/card flex flex-col"
   ],
+  'checkbox/Checkbox': [
+    "border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary data-[state=indeterminate]:bg-ais-primary dark:data-[state=indeterminate]:bg-ais-primary data-[state=indeterminate]:text-ais-primary-foreground data-[state=indeterminate]:border-ais-primary aria-invalid:aria-checked:border-ais-primary aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 flex size-4 items-center justify-center rounded-sm border shadow-xs transition-shadow group-has-disabled/field:opacity-50 focus-visible:ring-3 aria-invalid:ring-3 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
+    "[&>:is(svg,.li)]:size-3.5 grid place-content-center text-current transition-none"
+  ],
   'context-menu/ContextMenuCheckboxItem': [
     "focus:bg-ais-accent focus:text-ais-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm data-inset:pl-8 [&_:is(svg,.li):not([class*=size-])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
     "absolute right-2 pointer-events-none"
@@ -166,6 +170,14 @@ export const classes: Record<string, string[]> = {
   'progress/Progress': [
     "bg-ais-primary/15 h-1.5 rounded-full relative flex w-full items-center overflow-x-hidden"
   ],
+  'radio-group/RadioGroup': [
+    "grid gap-3 w-full"
+  ],
+  'radio-group/RadioGroupItem': [
+    "border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary aria-invalid:aria-checked:border-ais-primary aria-invalid:border-ais-destructive focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 dark:aria-invalid:border-ais-destructive/50 flex size-4 rounded-full focus-visible:ring-3 aria-invalid:ring-3 group/radio-group-item peer relative aspect-square shrink-0 border outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
+    "flex size-4 items-center justify-center",
+    "bg-ais-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+  ],
   'scroll-area/ScrollArea': [
     "size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ais-ring/50 focus-visible:outline-1"
   ],
@@ -293,6 +305,12 @@ export const classes: Record<string, string[]> = {
   ],
   'textarea/Textarea': [
     "border-ais-input dark:bg-ais-input/30 focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 rounded-md border bg-ais-background px-2.5 py-2 text-base shadow-xs transition-[color,box-shadow] focus-visible:ring-3 aria-invalid:ring-3 md:text-sm flex field-sizing-content min-h-16 w-full outline-none placeholder:text-ais-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+  ],
+  'toggle-group/ToggleGroup': [
+    "rounded-md data-[spacing=0]:data-[variant=outline]:shadow-xs group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-vertical:flex-col data-vertical:items-stretch"
+  ],
+  'toggle-group/ToggleGroupItem': [
+    "data-[state=on]:bg-ais-primary data-[state=on]:text-ais-primary-foreground data-[state=on]:border-ais-primary group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 group-data-[spacing=0]/toggle-group:shadow-none group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-md group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-md group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-md group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-md shrink-0 focus:z-10 focus-visible:z-10 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t"
   ],
   'tooltip/TooltipContent': [
     "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm bg-ais-foreground text-ais-background z-50 w-fit max-w-xs origin-(--reka-tooltip-content-transform-origin)",
