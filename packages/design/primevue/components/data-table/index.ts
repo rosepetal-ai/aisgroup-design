@@ -31,6 +31,7 @@ import {
 
 export { default as AisDataTable } from './AisDataTable.vue'
 export { default as AisDataTableColumnHeader } from './AisDataTableColumnHeader.vue'
+export { default as AisDataTableFacetedFilter } from './AisDataTableFacetedFilter.vue'
 export { default as AisDataTableViewOptions } from './AisDataTableViewOptions.vue'
 
 // What every DataTable can do (TanStack Table v9 registers features one by one). Columns pick their filter and sort

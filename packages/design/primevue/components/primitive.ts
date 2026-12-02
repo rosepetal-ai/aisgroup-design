@@ -1,6 +1,6 @@
 // The element a component renders: `as` a tag or component, or `asChild` to give its props to the one element in its
 // slot (a link styled as a Button). The kit's counterpart of reka-ui's Primitive, which the package's components use.
-import { cloneVNode, Comment, defineComponent, Fragment, getCurrentInstance, h, inject, provide, useId as vueUseId, type Component, type InjectionKey, type PropType, type VNode } from 'vue'
+import { cloneVNode, Comment, computed, defineComponent, Fragment, getCurrentInstance, h, inject, provide, useId as vueUseId, type Component, type InjectionKey, type PropType, type VNode } from 'vue'
 
 export interface PrimitiveProps {
   as?: string | Component
@@ -68,3 +68,33 @@ export function useId(deterministic?: string, prefix = 'ais'): string {
 /** reka-ui's useForwardProps: the props a part hands on to the element it renders. */
 // ponytail: the props as they are; reka-ui also drops the ones left at their defaults, which the kit's parts do not need
 export const useForwardProps = <T extends object>(props: T): T => props
+
+/** reka-ui's useForwardPropsEmits: the props, and a handler for each of the component's events that emits it again. */
+export function useForwardPropsEmits<T extends object>(props: T, emit?: (name: any, ...args: any[]) => void) {
+  const emits = (getCurrentInstance()?.type as { emits?: string[] | Record<string, unknown> } | undefined)?.emits ?? []
+  const names = Array.isArray(emits) ? emits : Object.keys(emits)
+  const handlers = Object.fromEntries(names.map((n) => [`on${n.charAt(0).toUpperCase()}${n.slice(1)}`, (...args: unknown[]) => emit?.(n, ...args)]))
+  return computed(() => ({ ...props, ...handlers }))
+}
+
+/** reka-ui's Separator: a line between parts, role separator (none when `decorative`). */
+export const Separator = defineComponent({
+  name: 'Separator',
+  props: {
+    orientation: { type: String as PropType<'horizontal' | 'vertical'>, default: 'horizontal' },
+    decorative: { type: Boolean, default: false },
+    as: { type: String, default: 'div' },
+  },
+  setup(props, { slots }) {
+    return () =>
+      h(
+        props.as,
+        {
+          role: props.decorative ? 'none' : 'separator',
+          'aria-orientation': props.decorative || props.orientation === 'horizontal' ? undefined : props.orientation,
+          'data-orientation': props.orientation,
+        },
+        slots.default?.(),
+      )
+  },
+})

@@ -2,7 +2,14 @@
 import type { Ref } from 'vue'
 import { createContext } from '../primitive'
 
+export { default as AisCommand } from './AisCommand.vue'
+export { default as AisCommandDialog } from './AisCommandDialog.vue'
 export { default as AisCommandEmpty } from './AisCommandEmpty.vue'
+export { default as AisCommandGroup } from './AisCommandGroup.vue'
+export { default as AisCommandInput } from './AisCommandInput.vue'
+export { default as AisCommandItem } from './AisCommandItem.vue'
+export { default as AisCommandList } from './AisCommandList.vue'
+export { default as AisCommandSeparator } from './AisCommandSeparator.vue'
 export { default as AisCommandShortcut } from './AisCommandShortcut.vue'
 
 export const [useCommand, provideCommandContext] = createContext<{

@@ -1,0 +1,39 @@
+<script setup lang="ts">
+// reka-ui's ListboxContent: the role listbox that takes the keys.
+import { ref } from 'vue'
+import { useListbox } from './context'
+
+withDefaults(defineProps<{ as?: string }>(), { as: 'div' })
+const ctx = useListbox()
+const clicked = ref(false)
+const press = () => {
+  clicked.value = true
+  setTimeout(() => (clicked.value = false), 10)
+}
+function onKey(e: KeyboardEvent) {
+  const arrows = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown']
+  if (arrows.includes(e.key)) {
+    const v = ctx.orientation.value === 'vertical'
+    if ((v && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) || (!v && (e.key === 'ArrowUp' || e.key === 'ArrowDown'))) return
+    e.preventDefault()
+    if (ctx.focusable.value) ctx.onKeyNav(e)
+  } else if (e.key === 'Enter') ctx.onKeyEnter(e)
+  else ctx.onTypeAhead(e)
+}
+</script>
+
+<template>
+  <component
+    :is="as"
+    role="listbox"
+    :tabindex="ctx.focusable.value ? (ctx.highlighted.value ? '-1' : '0') : '-1'"
+    :aria-orientation="ctx.orientation.value"
+    :aria-multiselectable="ctx.multiple.value"
+    :data-orientation="ctx.orientation.value"
+    @mousedown.left="press"
+    @focus="(e: FocusEvent) => !clicked && ctx.onEnter(e)"
+    @keydown="onKey"
+  >
+    <slot />
+  </component>
+</template>

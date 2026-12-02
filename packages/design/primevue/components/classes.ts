@@ -88,33 +88,6 @@ export const classes: Record<string, string[]> = {
   'combobox/ComboboxViewport': [
     "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto p-1 data-empty:p-0"
   ],
-  'command/Command': [
-    "bg-ais-popover text-ais-popover-foreground rounded-xl! p-1 flex size-full flex-col overflow-hidden"
-  ],
-  'command/CommandDialog': [
-    "overflow-hidden p-0",
-    "sr-only"
-  ],
-  'command/CommandGroup': [
-    "text-ais-foreground overflow-hidden p-1",
-    "text-ais-muted-foreground px-2 py-1.5 text-sm font-medium"
-  ],
-  'command/CommandInput': [
-    "p-1 pb-0",
-    "bg-ais-input/30 border-ais-input/30 h-8! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:pl-2!",
-    "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
-    "size-4 shrink-0 opacity-50"
-  ],
-  'command/CommandItem': [
-    "data-highlighted:bg-ais-muted data-highlighted:text-ais-foreground data-highlighted:**:[:is(svg,.li)]:text-ais-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! [&_:is(svg,.li):not([class*=size-])]:size-4 group/command-item data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
-    "ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[state=checked]/command-item:opacity-100"
-  ],
-  'command/CommandList': [
-    "no-scrollbar max-h-72 scroll-py-1 outline-none overflow-x-hidden overflow-y-auto"
-  ],
-  'command/CommandSeparator': [
-    "bg-ais-border -mx-1 h-px w-auto"
-  ],
   'context-menu/ContextMenuCheckboxItem': [
     "focus:bg-ais-accent focus:text-ais-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm data-inset:pl-8 [&_:is(svg,.li):not([class*=size-])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
     "absolute right-2 pointer-events-none"
@@ -144,17 +117,6 @@ export const classes: Record<string, string[]> = {
   ],
   'context-menu/ContextMenuTrigger': [
     "select-none"
-  ],
-  'data-table/DataTableFacetedFilter': [
-    "border-dashed bg-ais-card",
-    "mx-0.5 h-4 self-center",
-    "lg:hidden",
-    "hidden gap-1 lg:flex",
-    "w-auto min-w-56 max-w-80 p-0",
-    "text-ais-muted-foreground",
-    "flex-1 truncate",
-    "text-ais-muted-foreground tabular-nums",
-    "m-1 w-[calc(100%-0.5rem)]"
   ],
   'date-picker/DatePicker': [
     "w-60 justify-start font-normal",

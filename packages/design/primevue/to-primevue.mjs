@@ -152,7 +152,7 @@ export function toAisComponent(source, file) {
       // reka-ui's helpers have a kit or Vue counterpart: the kit's Primitive and createContext, Vue's useId, the kit's
       // TooltipProvider; a file that takes anything else from reka-ui is written by hand
       const list = names.split(',').map((n) => n.trim()).filter(Boolean)
-      const from = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', TooltipProvider: '../tooltip' }
+      const from = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['ListboxRoot', 'ListboxContent', 'ListboxItem', 'ListboxGroup', 'ListboxGroupLabel', 'ListboxFilter', 'useFilter'].map((n) => [n, '../listbox'])) }
       const name = (n) => n.replace(/^type\s+/, '')
       if (type || !list.every((n) => from[name(n)])) return list.every((n) => from[name(n)]) ? `import type { ${list.join(', ')} } from '../primitive'` : all
       return [...new Set(list.map((n) => from[name(n)]))]
@@ -167,7 +167,7 @@ export function toAisComponent(source, file) {
       return "import { lucide } from '../lucide'"
     })
     // another component of ours: its Ais counterpart under the same local name
-    .replace(/import\s*\{([^}]*)\}\s*from\s*(['"])\.\.\/(?!primitive\2|lucide\2)([\w-]+)\2/g, (_, names, q, id) => {
+    .replace(/import\s*\{([^}]*)\}\s*from\s*(['"])\.\.\/(?!primitive\2|lucide\2|listbox\2)([\w-]+)\2/g, (_, names, q, id) => {
       const list = names.split(',').map((n) => n.trim()).filter(Boolean).map((n) => {
         if (/^type\s/.test(n)) return n
         const [name, local = name] = n.split(/\s+as\s+/).map((x) => x.trim())
