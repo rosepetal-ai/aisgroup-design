@@ -146,7 +146,7 @@ defineExpose({ table })
     <Column v-for="id in columnIds" :key="id" :column-key="id" :pt="columnPt(id)">
       <template #header>
         <template v-if="headers[id] && !headers[id].isPlaceholder">
-          <DataTableColumnHeader v-if="typeof col(id).columnDef.header === 'string'" :column="col(id)" :title="col(id).columnDef.header" />
+          <DataTableColumnHeader v-if="typeof col(id).columnDef.header === 'string'" :column="col(id)" :title="col(id).columnDef.header as string" />
           <FlexRender v-else :header="headers[id]" />
         </template>
       </template>
