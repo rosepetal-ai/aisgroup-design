@@ -5,7 +5,7 @@ export const forbiddenSeparator = /(?<![lL])\u00b7|\u00b7(?![lL])/u;
 export function checkSeparators(roots) {
   const failures = [];
   function visit(p) {
-    if (!fs.existsSync(p)) return;
+    if (!fs.existsSync(p) || path.basename(p) === 'node_modules') return; // installed packages are not our text
     if (fs.statSync(p).isDirectory()) { for (const f of fs.readdirSync(p)) visit(path.join(p, f)); return; }
     if (!/\.(astro|mdx?|[cm]?js|ts|json|vue|html|txt)$/.test(p)) return;
     fs.readFileSync(p, 'utf8').split('\n').forEach((line, i) => { if (forbiddenSeparator.test(line.replace(/&middot;|&#183;|&#x0*b7;/gi, '\u00b7'))) failures.push(`${p}:${i + 1}`); });
