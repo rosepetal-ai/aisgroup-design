@@ -28,7 +28,8 @@ const shown = () => onShown(document.getElementById(ctx.contentId))
     :focus-on-show="false"
     block-scroll
     :pt="{
-      mask: { 'data-slot': 'alert-dialog-overlay', 'data-state': ctx.open.value ? 'open' : 'closed', class: C[0] },
+      // a press outside does nothing, and keeps the focus where it is, as reka-ui's alert dialog
+      mask: { 'data-slot': 'alert-dialog-overlay', 'data-state': ctx.open.value ? 'open' : 'closed', class: C[0], onMousedown: (e: MouseEvent) => e.target === e.currentTarget && e.preventDefault() },
       root: {
         ...attrs,
         id: ctx.contentId,
