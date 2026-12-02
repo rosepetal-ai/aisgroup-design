@@ -29,6 +29,15 @@
   [role='button']:not([aria-disabled='true']) {
     cursor: pointer;
   }
+  /* AisScrollArea draws its own bar: the browser's is hidden, as reka-ui does */
+  [data-ais-scroll-area-viewport] {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  [data-ais-scroll-area-viewport]::-webkit-scrollbar {
+    display: none;
+  }
 }
 body {
   font-family: var(--font-sans);
