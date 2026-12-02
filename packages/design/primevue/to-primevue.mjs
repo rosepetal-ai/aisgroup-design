@@ -111,6 +111,11 @@ export function toPrimeVue(source) {
   // tags: <Button …> → <AisButton …>, in the template only
   out = out.replace(/(<template>[\s\S]*<\/template>)/, (template) => {
     for (const [from, to] of renamed) template = template.replace(new RegExp(`(</?)${from}(?=[\\s/>.])`, 'g'), `$1${to}`)
+    // a component passed as a value in a bound attribute (componentToString(config, ChartTooltipContent)), not in its strings
+    if (renamed.size) {
+      const name = new RegExp(`'[^']*'|"[^"]*"|\`[^\`]*\`|\\b(${[...renamed.keys()].join('|')})\\b`, 'g')
+      template = template.replace(/(\s(?::|@|v-)[\w.:-]*=")([^"]*)"/g, (_, attr, value) => `${attr}${value.replace(name, (m, n) => (n ? renamed.get(n) : m))}"`)
+    }
     return template
   })
   // colour utilities, wherever a class list can be (attributes, :class, strings in the script)
@@ -182,6 +187,8 @@ export function toAisComponent(source, file) {
     .replace(/(from\s+['"]\.\/)([A-Z]\w*)\.vue(['"])/g, '$1Ais$2.vue$3')
     .replace(/(from\s+['"]\.\.\/[\w-]+\/)([A-Z]\w*)\.vue(['"])/g, '$1Ais$2.vue$3')
     .replace(/export\s*\{\s*default as (\w+)\s*\}\s*from\s*(['"])\.\/Ais(\w+)\.vue\2/g, 'export { default as Ais$1 } from $2./Ais$3.vue$2')
+    // a data library's component ours hands out under its own name (Unovis' VisTooltip as ChartTooltip): Ais in front
+    .replace(/export\s*\{([^}]*)\}\s*from\s*(['"]@unovis\/vue['"])/g, (_, names, spec) => `export {${names.replace(/\bas\s+([A-Z]\w*)/g, 'as Ais$1')}} from ${spec}`)
   // the icons after the last import: a generic <script setup> (DataTable's) takes only imports before its code
   if (icons.length) {
     const last = [...out.matchAll(/^import\s[\s\S]*?\sfrom\s+['"][^'"]+['"];?\n|^import\s+['"][^'"]+['"];?\n/gm)].pop()

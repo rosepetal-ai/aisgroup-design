@@ -264,5 +264,8 @@
   {"key": "ArrowRight", "wait": 700},
   {"key": "ArrowRight", "wait": 700},
   {"key": "ArrowLeft", "wait": 700}
+ ],
+ "chart/01-bar": [
+  {"hover": "[data-slot=chart]", "wait": 500}
  ]
 }
