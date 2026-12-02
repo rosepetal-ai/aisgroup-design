@@ -64,3 +64,7 @@ export function useId(deterministic?: string, prefix = 'ais'): string {
   if (deterministic) return deterministic
   return (getCurrentInstance() ? vueUseId() : undefined) ?? `${prefix}-${++count}`
 }
+
+/** reka-ui's useForwardProps: the props a part hands on to the element it renders. */
+// ponytail: the props as they are; reka-ui also drops the ones left at their defaults, which the kit's parts do not need
+export const useForwardProps = <T extends object>(props: T): T => props

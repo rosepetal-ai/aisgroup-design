@@ -294,9 +294,6 @@ export const classes: Record<string, string[]> = {
   'pin-input/PinInput': [
     "flex items-center gap-2 has-disabled:opacity-50 disabled:cursor-not-allowed"
   ],
-  'pin-input/PinInputGroup': [
-    "flex items-center"
-  ],
   'pin-input/PinInputSlot': [
     "border-ais-input focus:border-ais-ring focus:ring-ais-ring/15 focus:aria-invalid:ring-ais-destructive/20 bg-ais-background dark:bg-ais-input/30 dark:focus:aria-invalid:ring-ais-destructive/40 aria-invalid:border-ais-destructive focus:aria-invalid:border-ais-destructive relative flex h-9 w-9 items-center justify-center border-y border-r text-sm shadow-xs transition-all outline-none text-center first:rounded-l-md first:border-l last:rounded-r-md focus:z-10 focus:ring-3"
   ],
