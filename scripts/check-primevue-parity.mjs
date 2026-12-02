@@ -195,16 +195,19 @@ async function measureExample(browser, base, kit, ex, runs) {
   return { out, errors }
 }
 
+// Examples whose overlays open from a plain button: the toasts
+const OPENERS = { sonner: 'main [data-slot="button"]' }
 // Every overlay an example opens from a trigger: opened on a fresh page, measured in each run
 async function measureOverlays(browser, base, kit, ex, runs) {
   const out = {}
+  const sel = OPENERS[ex.split('/')[0]] ?? `main ${TRIGGER}`
   const errors = []
   const { p, context } = await page(browser, base, kit, { ex })
-  const n = Math.min(await p.locator(`main ${TRIGGER}`).count(), 4)
+  const n = Math.min(await p.locator(sel).count(), 4)
   await context.close()
   for (let i = 0; i < n; i++) {
     const { p, context, errors: errs } = await page(browser, base, kit, { ex })
-    const t = p.locator(`main ${TRIGGER}`).nth(i)
+    const t = p.locator(sel).nth(i)
     const slot = await t.getAttribute('data-slot')
     if (await t.isVisible()) {
       // force: an overlay the example opens by default may lie over its own trigger
@@ -223,6 +226,51 @@ async function measureOverlays(browser, base, kit, ex, runs) {
     errors.push(...errs)
     await context.close()
   }
+  return { out, errors }
+}
+
+// Behaviour: the same clicks and keys on an example in both kits (interactions.json), compared after each step on
+// what a user meets: the focus, the states of the parts (open, selected, checked, highlighted, current), the values
+// in the fields and the text on the page
+const INTERACTIONS = JSON.parse(fs.readFileSync(path.join(FIXTURE, 'interactions.json'), 'utf8'))
+function snapshot() {
+  const vis = (e) => {
+    const r = e.getBoundingClientRect()
+    return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'
+  }
+  const keys = ['data-state', 'aria-expanded', 'aria-selected', 'aria-checked', 'aria-current', 'aria-pressed', 'aria-valuenow', 'data-highlighted', 'data-selected', 'data-disabled', 'data-active', 'data-motion', 'tabindex']
+  const name = (e) => `${e.tagName.toLowerCase()}[${e.getAttribute('data-slot') ?? e.getAttribute('role') ?? ''}]`
+  const a = document.activeElement
+  return {
+    focus: !a || a === document.body ? 'body' : `${name(a)} ${(a.value ?? a.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40)}`,
+    states: [...document.querySelectorAll('[data-slot]')]
+      .filter(vis)
+      .map((e) => [e.getAttribute('data-slot'), ...keys.filter((k) => e.hasAttribute(k)).map((k) => `${k}=${e.getAttribute(k)}`)])
+      .filter((x) => x.length > 1)
+      .map((x) => x.join(' ')),
+    values: [...document.querySelectorAll('input:not([type=hidden]), textarea')].filter(vis).map((i) => i.value),
+    text: document.body.innerText.replace(/\s+/g, ' ').trim().slice(0, 800),
+  }
+}
+async function interact(browser, base, kit, ex, steps) {
+  const { p, context, errors } = await page(browser, base, kit, { ex })
+  await p.evaluate(`window.__snapshot = ${snapshot.toString()}`)
+  const out = []
+  for (const s of steps) {
+    try {
+      if (s.focus) await p.locator(s.focus).first().focus({ timeout: 2000 })
+      if (s.click) await p.locator(s.click).first().click({ force: true, timeout: 2000 })
+      if (s.hover) await p.locator(s.hover).first().hover({ force: true, timeout: 2000 })
+      if (s.type) await p.keyboard.type(s.type, { delay: 20 })
+      // `hold`: the key stays down that long, as a person's does (a radio checks itself only while its arrow is down)
+      if (s.key) await p.keyboard.press(s.key, { delay: s.hold ?? 0 })
+      await p.waitForTimeout(s.wait ?? 250)
+      out.push(await p.evaluate(() => window.__snapshot()))
+    } catch (e) {
+      out.push({ error: e.message.split('\n')[0] })
+    }
+  }
+  await context.close()
   return { out, errors }
 }
 
@@ -462,6 +510,23 @@ for (const ex of examples) {
     for (const state of ['hover', 'focus']) compareSlots(a.states[state], b.states[state], `${ex} ${key} ${state}`, rows)
     for (const [k, slots] of Object.entries(res.ours.overlays[key] ?? {})) compareSlots(slots, res.prime.overlays[key]?.[k], `${ex}${k} ${key} open`, rows)
   }
+}
+for (const [ex, steps] of Object.entries(INTERACTIONS)) {
+  if (!examples.includes(ex)) continue
+  const res = {}
+  for (const kit of ['ours', 'prime']) {
+    const m = await interact(browser, base, kit, ex, steps)
+    res[kit] = m.out
+    errors[kit].push(...m.errors.map((e) => `${ex} (interaction): ${e}`))
+  }
+  steps.forEach((step, i) => {
+    const a = res.ours[i] ?? {}, b = res.prime[i] ?? {}
+    for (const k of ['error', 'focus', 'states', 'values', 'text']) {
+      if (a[k] === undefined && b[k] === undefined) continue
+      const [x, y] = [JSON.stringify(a[k]), JSON.stringify(b[k])]
+      rows.push({ label: `${ex} step ${i + 1} ${JSON.stringify(step)}`, slot: k, d: x === y ? [] : [`${x} → ${y}`] })
+    }
+  })
 }
 if (!only || only.has('raw')) {
   const res = {}
