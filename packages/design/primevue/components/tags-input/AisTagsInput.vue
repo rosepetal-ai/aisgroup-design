@@ -1,12 +1,18 @@
 <script setup lang="ts">
-// The package's TagsInput: free values as tags in one box. Enter (or the delimiter, a comma by default) adds one,
-// Backspace or the cross removes it; Left and Right pick a tag. `max`, `duplicate`, `add-on-paste`, `add-on-blur` and
-// `add-on-tab` as ours; `convert-value` turns the text into an object tag.
-import { computed, ref, toRef, type HTMLAttributes } from 'vue'
+// The package's TagsInput on PrimeVue's AutoComplete (unstyled, `multiple` without suggestions, PrimeVue 4's
+// replacement for InputChips): its root is our box, its list lays out the tags (its items are display: contents), each chip is our
+// AisTagsInputItem (its slot: the text and the cross) and its input our AisTagsInputInput. PrimeVue's keys: Enter adds
+// what is typed, Backspace in the empty box removes the last tag, Left from there picks a tag and Backspace (or Delete, as ours) removes it.
+// As ours: the delimiter (a comma by default) adds too, and `max`, `duplicate`, `add-on-paste`, `add-on-blur`,
+// `add-on-tab`, `convert-value` and `display-value`.
+import AutoComplete from 'primevue/autocomplete'
+import { computed, defineComponent, h, provide, ref, type HTMLAttributes, type PropType } from 'vue'
 import { cn } from '../../../lib/utils'
 import { classes } from '../classes'
-import { provideTagsInput, same } from './context'
+import { provideParts, type Part } from '../collect'
+import { same, tagsInputItemKey } from './context'
 
+defineOptions({ inheritAttrs: false })
 const props = withDefaults(
   defineProps<{
     modelValue?: unknown[] | null
@@ -26,128 +32,102 @@ const props = withDefaults(
     displayValue?: (value: any) => string
     class?: HTMLAttributes['class']
   }>(),
-  { modelValue: undefined, defaultValue: () => [], delimiter: ',', max: 0, dir: 'ltr', displayValue: (v: any) => v.toString(), class: undefined },
+  { modelValue: undefined, defaultValue: () => [], delimiter: ',', max: 0, id: undefined, dir: 'ltr', name: undefined, convertValue: undefined, displayValue: (v: any) => v.toString(), class: undefined },
 )
 const emit = defineEmits<{ 'update:modelValue': [value: unknown[]]; addTag: [value: unknown]; removeTag: [value: unknown]; invalid: [value: unknown] }>()
 const inner = ref<unknown[]>([...props.defaultValue])
-const values = computed(() => (Array.isArray(props.modelValue) ? [...props.modelValue] : props.modelValue === undefined ? [...inner.value] : []))
-const set = (v: unknown[]) => {
-  inner.value = v
-  emit('update:modelValue', v)
-}
-const root = ref<HTMLElement>()
-const selected = ref<HTMLElement>()
-const invalid = ref(false)
-const focused = ref(false)
+const values = computed(() => (Array.isArray(props.modelValue) ? props.modelValue : props.modelValue === undefined ? inner.value : []))
+const parts = provideParts()
+const input = computed(() => parts.value.find((p) => p.kind === 'input'))
+const ac = ref<{ focused: boolean; focusedMultipleOptionIndex: number }>()
 
+function set(next: unknown[]) {
+  inner.value = next
+  emit('update:modelValue', next)
+}
+// AutoComplete's model change: a tag added (Enter) or removed (Backspace, the cross)
+function update(next: unknown[]) {
+  if (next.length < values.value.length) {
+    emit('removeTag', values.value.find((v) => !next.some((n) => same(n, v))))
+    return set(next)
+  }
+  add(String(next.at(-1)))
+}
 function add(text: string) {
-  const list = values.value
-  if ((typeof list[0] === 'object' || typeof props.defaultValue[0] === 'object') && list.length && typeof props.convertValue !== 'function')
-    throw new Error('You must provide a `convertValue` function when using objects as values.')
-  const value = props.convertValue ? props.convertValue(text) : text
-  if (props.max && list.length >= props.max) {
+  if (!text.trim()) return false
+  const value = props.convertValue ? props.convertValue(text.trim()) : text.trim()
+  if ((!props.duplicate && values.value.some((v) => same(v, value))) || (props.max > 0 && values.value.length >= props.max)) {
     emit('invalid', value)
     return false
   }
-  if (props.duplicate || !list.includes(value)) {
-    set([...list, value])
-    emit('addTag', value)
-    return true
-  }
-  invalid.value = true
-  emit('invalid', value)
-  return false
+  set([...values.value, value])
+  emit('addTag', value)
+  return true
 }
-function remove(index: number) {
-  if (index === -1) return
-  const value = values.value[index]
-  set(values.value.filter((_, i) => i !== index))
-  emit('removeTag', value)
+const take = (box: HTMLInputElement) => add(box.value) && (box.value = '')
+function onInput(e: InputEvent) {
+  const d = props.delimiter
+  if (e.data == null || (d !== e.data && !(d instanceof RegExp && d.test(e.data)))) return
+  const box = e.target as HTMLInputElement
+  box.value = box.value.replace(d, '')
+  take(box)
 }
-// the tags in the order they show, as reka-ui's collection
-const registry = new Map<HTMLElement, { value: unknown; disabled: () => boolean }>()
-const tags = () => [...registry.keys()].filter((t) => !registry.get(t)!.disabled()).sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
-function onInputKey(e: KeyboardEvent) {
-  if (e.isComposing) return
-  const t = e.target as HTMLInputElement
-  const list = tags()
-  if (!list.length) return
-  const last = list.at(-1)
-  const caretAtStart = t.selectionStart === 0 && t.selectionEnd === 0
-  switch (e.key) {
-    case 'Delete':
-    case 'Backspace':
-      if (!caretAtStart) break
-      if (selected.value) {
-        const at = list.indexOf(selected.value)
-        remove(values.value.findIndex((v) => same(v, registry.get(selected.value!)?.value)))
-        selected.value = selected.value === last ? list.at(at - 1) : list.at(at + 1)
-        e.preventDefault()
-      } else if (e.key === 'Backspace') {
-        selected.value = last
-        e.preventDefault()
-      }
-      break
-    case 'Home':
-    case 'End':
-    case 'ArrowRight':
-    case 'ArrowLeft': {
-      if (!caretAtStart) break
-      const right = (e.key === 'ArrowRight' && props.dir === 'ltr') || (e.key === 'ArrowLeft' && props.dir === 'rtl')
-      if (!right && !selected.value) {
-        selected.value = last
-        e.preventDefault()
-      } else if (right && last && selected.value === last) {
-        selected.value = undefined
-        e.preventDefault()
-      } else if (selected.value) {
-        const at = list.indexOf(selected.value)
-        const to = e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : Math.min(Math.max(at + (right ? 1 : -1), 0), list.length - 1)
-        selected.value = list[to]
-        e.preventDefault()
-      }
-      break
-    }
-    case 'ArrowUp':
-    case 'ArrowDown':
-      if (selected.value) e.preventDefault()
-      break
-    default:
-      selected.value = undefined
-  }
+function onPaste(e: ClipboardEvent) {
+  if (!props.addOnPaste) return
+  e.preventDefault()
+  e.clipboardData?.getData('text').split(props.delimiter).forEach(add)
 }
-provideTagsInput({
-  values,
-  add,
-  remove,
-  onInputKey,
-  root,
-  tags: registry,
-  selected,
-  invalid,
-  addOnPaste: computed(() => !!props.addOnPaste),
-  addOnBlur: computed(() => !!props.addOnBlur),
-  addOnTab: computed(() => !!props.addOnTab),
-  delimiter: toRef(props, 'delimiter'),
-  disabled: computed(() => !!props.disabled),
-  id: toRef(props, 'id'),
-  displayValue: props.displayValue,
+const onBlur = (e: FocusEvent) => props.addOnBlur && take(e.target as HTMLInputElement)
+const onKeydown = (e: KeyboardEvent) => e.key === 'Tab' && props.addOnTab && (e.target as HTMLInputElement).value && (take(e.target as HTMLInputElement), e.preventDefault())
+
+// Delete removes the picked tag too, as ours (AutoComplete takes Backspace only)
+function onListKeydown(e: KeyboardEvent) {
+  const i = ac.value?.focusedMultipleOptionIndex ?? -1
+  if (e.key !== 'Delete' || i < 0 || i >= values.value.length || props.disabled) return
+  emit('removeTag', values.value[i])
+  set(values.value.filter((_, j) => j !== i))
+}
+
+// One chip: the tag of this value (its part's class, data-state active while PrimeVue's Left and Right pick it), its
+// slot given the tag's value, text and remove
+let ids = 0
+const Tag = defineComponent({
+  props: { part: Object as PropType<Part>, value: null, index: Number, remove: Function as PropType<(e: Event) => void> },
+  setup(p) {
+    const textId = `ais-tags-input-item-text-${++ids}`
+    const selected = computed(() => !!ac.value?.focused && ac.value.focusedMultipleOptionIndex === p.index)
+    const disabled = computed(() => !!(props.disabled || p.part?.props.disabled))
+    provide(tagsInputItemKey, { value: p.value, text: props.displayValue(p.value), textId, selected, disabled, remove: (e) => !disabled.value && p.remove?.(e) })
+    return () =>
+      p.part &&
+      h('div', { 'aria-labelledby': textId, 'aria-current': selected.value, 'data-disabled': disabled.value ? '' : undefined, 'data-state': selected.value ? 'active' : 'inactive', class: cn(classes['tags-input/TagsInputItem'][0], p.part.props.class) }, p.part.slots.default?.())
+  },
 })
-const C = classes['tags-input/TagsInput']
+const tagOf = (value: unknown) => parts.value.find((p) => p.kind === 'item' && same(p.props.value, value))
 </script>
 
 <template>
-  <div
-    ref="root"
-    :dir="dir"
-    :data-invalid="invalid ? '' : undefined"
-    :data-disabled="disabled ? '' : undefined"
-    :data-focused="focused ? '' : undefined"
-    :class="cn(...C, props.class)"
-    @focusin="focused = true"
-    @focusout="focused = root?.contains($event.relatedTarget as Node) ?? false"
+  <AutoComplete
+    ref="ac"
+    unstyled
+    multiple
+    :typeahead="false"
+    :model-value="values"
+    :disabled="disabled"
+    :input-id="id"
+    :placeholder="input?.props.placeholder"
+    :pt="{
+      root: { ...$attrs, dir, 'data-disabled': disabled ? '' : undefined, class: cn(...classes['tags-input/TagsInput'], props.class) },
+      inputMultiple: { class: 'flex flex-1 flex-wrap items-center gap-2 outline-none', onKeydown: onListKeydown },
+      chipItem: { class: 'contents' },
+      inputChip: { class: 'contents' },
+      // a plain text box, as ours: no suggestions open from it
+      input: { role: undefined, 'aria-haspopup': undefined, 'aria-autocomplete': undefined, 'aria-expanded': undefined, 'aria-controls': undefined, maxlength: input?.props.maxLength, autocorrect: 'off', autocapitalize: 'off', class: cn(classes['tags-input/TagsInputInput'][0], input?.props.class), onInput, onPaste, onBlur, onKeydown },
+    }"
+    @update:model-value="update"
   >
-    <slot :model-value="values" />
-    <input v-if="name" type="hidden" :name="name" :value="values" :required="required" :disabled="disabled" />
-  </div>
+    <template #chip="{ value, index, removeCallback }"><Tag :part="tagOf(value)" :value="value" :index="index" :remove="removeCallback" /></template>
+  </AutoComplete>
+  <input v-if="name" type="hidden" :name="name" :value="values" :required="required" :disabled="disabled" />
+  <slot :model-value="values" />
 </template>

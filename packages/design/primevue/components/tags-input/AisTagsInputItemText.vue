@@ -1,15 +1,14 @@
 <script setup lang="ts">
 // The tag's text, which labels it.
-import type { HTMLAttributes } from 'vue'
+import { inject, type HTMLAttributes } from 'vue'
 import { cn } from '../../../lib/utils'
 import { classes } from '../classes'
-import { useTagsInputItem } from './context'
+import { tagsInputItemKey } from './context'
 
 const props = defineProps<{ class?: HTMLAttributes['class'] }>()
-const item = useTagsInputItem()
-const C = classes['tags-input/TagsInputItemText']
+const item = inject(tagsInputItemKey)!
 </script>
 
 <template>
-  <span :id="item.textId" :class="cn(C[0], props.class)"><slot>{{ item.displayValue.value }}</slot></span>
+  <span :id="item.textId" :class="cn(classes['tags-input/TagsInputItemText'][0], props.class)"><slot>{{ item.text }}</slot></span>
 </template>
