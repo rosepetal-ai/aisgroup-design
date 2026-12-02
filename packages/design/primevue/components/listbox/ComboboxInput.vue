@@ -6,7 +6,7 @@ import { useCombobox } from './combobox'
 import { useListbox } from './context'
 import ListboxFilter from './ListboxFilter.vue'
 
-const props = withDefaults(defineProps<{ modelValue?: string; displayValue?: (v: any) => string; autoFocus?: boolean; disabled?: boolean; as?: string }>(), { modelValue: undefined, displayValue: undefined, as: 'input' })
+const props = withDefaults(defineProps<{ modelValue?: string; displayValue?: (v: any) => string; autoFocus?: boolean; disabled?: boolean; as?: string; asChild?: boolean }>(), { modelValue: undefined, displayValue: undefined, as: 'input' })
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 const ctx = useCombobox()
 const listbox = useListbox()
@@ -55,6 +55,7 @@ watch(ctx.filtered, (_, old) => old?.count === 0 && listbox.highlightFirst())
     ref="filter"
     :model-value="text"
     :as="as"
+    :as-child="asChild"
     :auto-focus="autoFocus"
     :disabled="disabled"
     :aria-expanded="ctx.open.value"

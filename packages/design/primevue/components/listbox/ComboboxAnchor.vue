@@ -1,14 +1,15 @@
 <script setup lang="ts">
 // reka-ui's ComboboxAnchor: what the list is placed against (the input's box).
 import { ref, watch } from 'vue'
+import { Primitive } from '../primitive'
 import { useCombobox } from './combobox'
 
-withDefaults(defineProps<{ as?: string }>(), { as: 'div' })
+withDefaults(defineProps<{ as?: string; asChild?: boolean }>(), { as: 'div' })
 const ctx = useCombobox()
-const el = ref<HTMLElement>()
-watch(el, (v) => (ctx.anchor.value = v))
+const el = ref<{ $el: HTMLElement }>()
+watch(el, (v) => (ctx.anchor.value = v?.$el))
 </script>
 
 <template>
-  <component :is="as" ref="el"><slot /></component>
+  <Primitive ref="el" :as="as" :as-child="asChild"><slot /></Primitive>
 </template>
