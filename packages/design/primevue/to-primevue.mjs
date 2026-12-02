@@ -142,6 +142,9 @@ const svgSelectors = (code) =>
     // a PrimeVue control is a box around its input, so it shows disabled as data-disabled, not :disabled
     .replace(/(?<=[\s'"`])([\w-]*:)?peer-disabled:([^\s'"`]+)/g, (all, pre = '') => `${all} ${pre}peer-data-disabled:${all.slice(all.indexOf('peer-disabled:') + 14)}`)
 
+// reka-ui's helpers and parts that have a kit or Vue counterpart, and where it is
+const REKA = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['ListboxRoot', 'ListboxContent', 'ListboxItem', 'ListboxGroup', 'ListboxGroupLabel', 'ListboxFilter', 'useFilter', ...'Anchor Cancel Content Empty Group Input Item ItemIndicator Label Portal Root Separator Trigger Viewport'.split(' ').map((p) => `Combobox${p}`)].map((n) => [n, '../listbox'])) }
+
 export function toAisComponent(source, file) {
   const ts = file.endsWith('.ts')
   const icons = []
@@ -152,7 +155,7 @@ export function toAisComponent(source, file) {
       // reka-ui's helpers have a kit or Vue counterpart: the kit's Primitive and createContext, Vue's useId, the kit's
       // TooltipProvider; a file that takes anything else from reka-ui is written by hand
       const list = names.split(',').map((n) => n.trim()).filter(Boolean)
-      const from = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['ListboxRoot', 'ListboxContent', 'ListboxItem', 'ListboxGroup', 'ListboxGroupLabel', 'ListboxFilter', 'useFilter'].map((n) => [n, '../listbox'])) }
+      const from = REKA
       const name = (n) => n.replace(/^type\s+/, '')
       if (type || !list.every((n) => from[name(n)])) return list.every((n) => from[name(n)]) ? `import type { ${list.join(', ')} } from '../primitive'` : all
       return [...new Set(list.map((n) => from[name(n)]))]
@@ -257,7 +260,7 @@ export function generateComponents({ check = false } = {}) {
       })
       // a part ours takes straight from reka-ui (DropdownMenuPortal, ComboboxCancel): the kit's file of that name
       .replace(/^export\s*\{([^}]*)\}\s*from\s+['"]reka-ui['"]\n?/gm, (_, names) =>
-        names.split(',').map((n) => n.trim()).filter((n) => have.has(`${id}/Ais${n}.vue`)).map((n) => `export { default as Ais${n} } from './Ais${n}.vue'\n`).join(''))
+        names.split(',').map((n) => n.trim()).filter((n) => have.has(`${id}/Ais${n}.vue`) || REKA[n] === '../listbox').map((n) => (have.has(`${id}/Ais${n}.vue`) ? `export { default as Ais${n} } from './Ais${n}.vue'\n` : `export { ${n} as Ais${n} } from '../listbox'\n`)).join(''))
       .replace(/^export[^\n]*from\s+['"]\.\/([\w-]+)['"]\n?/gm, (all, file) => (have.has(`${id}/${file}.ts`) ? all : ''))
     if (check) {
       if (!fs.existsSync(indexDest) || fs.readFileSync(indexDest, 'utf8') !== index) stale.push(path.relative(HERE, indexDest))

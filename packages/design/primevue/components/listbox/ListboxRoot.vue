@@ -4,7 +4,7 @@ import { computed, nextTick, ref, toRef, watch } from 'vue'
 import { compare, provideListbox } from './context'
 
 const props = withDefaults(
-  defineProps<{ modelValue?: unknown; defaultValue?: unknown; multiple?: boolean; orientation?: 'vertical' | 'horizontal'; dir?: 'ltr' | 'rtl'; disabled?: boolean; highlightOnHover?: boolean; loop?: boolean; by?: string | ((a: any, b: any) => boolean); name?: string; required?: boolean; as?: string }>(),
+  defineProps<{ modelValue?: unknown; defaultValue?: unknown; multiple?: boolean; orientation?: 'vertical' | 'horizontal'; dir?: 'ltr' | 'rtl'; disabled?: boolean; highlightOnHover?: boolean; loop?: boolean; by?: string | ((a: any, b: any) => boolean); name?: string; required?: boolean; as?: string; rootRef?: (el: HTMLElement) => void }>(),
   { modelValue: undefined, defaultValue: undefined, orientation: 'vertical', dir: 'ltr', as: 'div', by: undefined },
 )
 const emit = defineEmits<{ 'update:modelValue': [value: unknown]; highlight: [payload: { ref: HTMLElement; value: unknown } | undefined]; entryFocus: [e: CustomEvent]; leave: [e: Event] }>()
@@ -116,13 +116,14 @@ watch(
   { immediate: true, deep: true },
 )
 const root = ref<HTMLElement>()
+watch(root, (el) => el && props.rootRef?.(el))
 async function onFocusOut(e: FocusEvent) {
   const target = (e.relatedTarget || e.target) as Node
   await nextTick()
   if (highlighted.value && root.value && !root.value.contains(target)) onLeave(e)
 }
 provideListbox({ model, select, multiple: computed(() => !!props.multiple), orientation: toRef(props, 'orientation'), dir: toRef(props, 'dir'), disabled: computed(() => !!props.disabled), highlightOnHover: computed(() => !!props.highlightOnHover), focusable, highlighted, items, by: props.by, highlight, onEnter, onLeave, onKeyNav, onKeyEnter, onTypeAhead, highlightFirst, composing })
-defineExpose({ highlightedElement: highlighted, highlightFirstItem: highlightFirst, highlightItem: (v: unknown) => highlight(ordered().find((el) => compare(items.get(el), v, props.by))) })
+defineExpose({ highlight, highlightedElement: highlighted, highlightFirstItem: highlightFirst, highlightItem: (v: unknown) => highlight(ordered().find((el) => compare(items.get(el), v, props.by))) })
 </script>
 
 <template>

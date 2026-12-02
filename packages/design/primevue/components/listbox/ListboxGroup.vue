@@ -3,11 +3,11 @@
 import { useId } from '../primitive'
 import { provideListboxGroup } from './context'
 
-withDefaults(defineProps<{ as?: string }>(), { as: 'div' })
-const id = useId(undefined, 'ais-listbox-group')
+const props = withDefaults(defineProps<{ as?: string; id?: string }>(), { as: 'div', id: undefined })
+const id = props.id ?? useId(undefined, 'ais-listbox-group')
 provideListboxGroup({ id })
 </script>
 
 <template>
-  <component :is="as" role="group" :aria-labelledby="id"><slot /></component>
+  <component :is="as" :id="props.id" role="group" :aria-labelledby="id"><slot /></component>
 </template>

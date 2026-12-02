@@ -60,34 +60,6 @@ export const classes: Record<string, string[]> = {
     "border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary data-[state=indeterminate]:bg-ais-primary dark:data-[state=indeterminate]:bg-ais-primary data-[state=indeterminate]:text-ais-primary-foreground data-[state=indeterminate]:border-ais-primary aria-invalid:aria-checked:border-ais-primary aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 flex size-4 items-center justify-center rounded-sm border shadow-xs transition-shadow group-has-disabled/field:opacity-50 focus-visible:ring-3 aria-invalid:ring-3 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
     "[&>:is(svg,.li)]:size-3.5 grid place-content-center text-current transition-none"
   ],
-  'combobox/ComboboxEmpty': [
-    "text-ais-muted-foreground hidden w-full justify-center py-2 text-center text-sm group-data-empty/combobox-content:flex"
-  ],
-  'combobox/ComboboxGroup': [
-    "overflow-hidden text-ais-foreground",
-    "text-ais-muted-foreground px-2 py-1.5 text-sm"
-  ],
-  'combobox/ComboboxInput': [
-    "h-full min-w-0 flex-1 bg-transparent px-2.5 py-1 text-base outline-none placeholder:text-ais-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-  ],
-  'combobox/ComboboxItem': [
-    "data-highlighted:bg-ais-accent data-highlighted:text-ais-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-ais-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm [&_:is(svg,.li):not([class*=size-])]:size-4 relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0"
-  ],
-  'combobox/ComboboxItemIndicator': [
-    "pointer-events-none absolute right-2 flex size-4 items-center justify-center"
-  ],
-  'combobox/ComboboxList': [
-    "bg-ais-popover text-ais-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-ais-foreground/10 max-h-72 min-w-36 overflow-hidden rounded-md shadow-md ring-1 duration-100 *:data-[slot=input-group]:m-2 *:data-[slot=input-group]:mb-1 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:w-auto data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 cn-menu-target cn-menu-translucent group/combobox-content z-50 w-(--reka-combobox-trigger-width)"
-  ],
-  'combobox/ComboboxSeparator': [
-    "bg-ais-border -mx-1 my-1 h-px"
-  ],
-  'combobox/ComboboxTrigger': [
-    "[&_:is(svg,.li):not([class*=size-])]:size-4"
-  ],
-  'combobox/ComboboxViewport': [
-    "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto p-1 data-empty:p-0"
-  ],
   'context-menu/ContextMenuCheckboxItem': [
     "focus:bg-ais-accent focus:text-ais-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm data-inset:pl-8 [&_:is(svg,.li):not([class*=size-])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
     "absolute right-2 pointer-events-none"
@@ -184,11 +156,6 @@ export const classes: Record<string, string[]> = {
   ],
   'label/Label': [
     "gap-2 text-sm leading-none font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 peer-data-disabled:opacity-50 flex items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed peer-data-disabled:cursor-not-allowed"
-  ],
-  'multi-select/MultiSelect': [
-    "w-full",
-    "min-h-9 w-full gap-1.5 px-1.5",
-    "min-w-24"
   ],
   'navigation-menu/NavigationMenu': [
     "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center"

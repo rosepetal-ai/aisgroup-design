@@ -65,16 +65,25 @@ export function useId(deterministic?: string, prefix = 'ais'): string {
   return (getCurrentInstance() ? vueUseId() : undefined) ?? `${prefix}-${++count}`
 }
 
-/** reka-ui's useForwardProps: the props a part hands on to the element it renders. */
-// ponytail: the props as they are; reka-ui also drops the ones left at their defaults, which the kit's parts do not need
-export const useForwardProps = <T extends object>(props: T): T => props
+/** reka-ui's useForwardProps: the props a part hands on to the element it renders, only those the parent set or that
+ * have a default, so a boolean left out does not reach the element as false. */
+export function useForwardProps<T extends Record<string, any>>(props: T) {
+  const vm = getCurrentInstance()
+  const declared = (vm?.type as { props?: Record<string, { default?: unknown }> } | undefined)?.props ?? {}
+  const defaults = Object.keys(declared).filter((k) => declared[k]?.default !== undefined)
+  return computed(() => {
+    const set = Object.keys(vm?.vnode.props ?? {}).map((k) => k.replace(/-(\w)/g, (_, c: string) => c.toUpperCase()))
+    return Object.fromEntries([...new Set([...defaults, ...set])].filter((k) => props[k] !== undefined).map((k) => [k, props[k]])) as Partial<T>
+  })
+}
 
 /** reka-ui's useForwardPropsEmits: the props, and a handler for each of the component's events that emits it again. */
-export function useForwardPropsEmits<T extends object>(props: T, emit?: (name: any, ...args: any[]) => void) {
+export function useForwardPropsEmits<T extends Record<string, any>>(props: T, emit?: (name: any, ...args: any[]) => void) {
+  const forwarded = useForwardProps(props)
   const emits = (getCurrentInstance()?.type as { emits?: string[] | Record<string, unknown> } | undefined)?.emits ?? []
   const names = Array.isArray(emits) ? emits : Object.keys(emits)
   const handlers = Object.fromEntries(names.map((n) => [`on${n.charAt(0).toUpperCase()}${n.slice(1)}`, (...args: unknown[]) => emit?.(n, ...args)]))
-  return computed(() => ({ ...props, ...handlers }))
+  return computed(() => ({ ...forwarded.value, ...handlers }))
 }
 
 /** reka-ui's Separator: a line between parts, role separator (none when `decorative`). */

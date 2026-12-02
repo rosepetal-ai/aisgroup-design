@@ -1,11 +1,13 @@
 <script setup lang="ts">
 // reka-ui's ListboxContent: the role listbox that takes the keys.
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useListbox } from './context'
 
-withDefaults(defineProps<{ as?: string }>(), { as: 'div' })
+const props = withDefaults(defineProps<{ as?: string; elRef?: (el: HTMLElement) => void }>(), { as: 'div', elRef: undefined })
 const ctx = useListbox()
 const clicked = ref(false)
+const el = ref<HTMLElement>()
+watch(el, (v) => v && props.elRef?.(v))
 const press = () => {
   clicked.value = true
   setTimeout(() => (clicked.value = false), 10)
@@ -25,6 +27,7 @@ function onKey(e: KeyboardEvent) {
 <template>
   <component
     :is="as"
+    ref="el"
     role="listbox"
     :tabindex="ctx.focusable.value ? (ctx.highlighted.value ? '-1' : '0') : '-1'"
     :aria-orientation="ctx.orientation.value"

@@ -3,7 +3,7 @@
 // selects it unless its `select` event is prevented.
 import { computed, onBeforeUnmount, onMounted, ref, useAttrs } from 'vue'
 import { useId } from '../primitive'
-import { isSelected, useListbox } from './context'
+import { isSelected, provideListboxItem, useListbox } from './context'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<{ value: unknown; disabled?: boolean; as?: string }>(), { as: 'div' })
@@ -14,6 +14,7 @@ const el = ref<HTMLElement>()
 const id = useId(undefined, 'ais-listbox-item')
 const selected = computed(() => isSelected(ctx.model.value, props.value, ctx.by))
 const highlighted = computed(() => !!el.value && ctx.highlighted.value === el.value)
+provideListboxItem({ selected })
 const off = computed(() => ctx.disabled.value || !!props.disabled)
 onMounted(() => ctx.items.set(el.value!, props.value))
 onBeforeUnmount(() => ctx.items.delete(el.value!))

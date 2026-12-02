@@ -25,6 +25,8 @@ export const [useListbox, provideListbox] = createContext<{
   composing: Ref<boolean>
 }>('AisListbox')
 
+export const [useListboxItem, provideListboxItem] = createContext<{ selected: import('vue').ComputedRef<boolean> }>('AisListboxItem')
+
 export const [useListboxGroup, provideListboxGroup] = createContext<{ id: string }>('AisListboxGroup')
 
 const equal = (a: unknown, b: unknown): boolean => a === b || (typeof a === 'object' && a !== null && typeof b === 'object' && b !== null && JSON.stringify(a) === JSON.stringify(b))
