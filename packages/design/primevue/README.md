@@ -67,7 +67,7 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | --- | --- | --- |
 | `ui/<id>` component `X` | `AisX` | |
 | `ui/button`, `empty`, `field`, `item`, `kbd`, `spinner`, `table` | the same markup | generated |
-| `ui/sidebar` | the same markup | generated |
+| `ui/sidebar` | the same markup | generated, on the kit's `AisSheet` (a phone's sidebar), `AisTooltip`, `AisButton`, `AisInput`, `AisSeparator` and `AisSkeleton` |
 | `ui/chart` | `AisChart…`, and Unovis' `VisTooltip` and `VisCrosshair` as `AisChartTooltip` and `AisChartCrosshair` | Unovis, as ours (generated): ours takes Unovis' components in its slots and PrimeVue's `Chart` is a Chart.js configuration, so the two cannot share an API |
 | `ui/carousel` | `AisCarousel…` (`opts.loop`, `slidesToScroll` and `startIndex`; `init-api` and the slot's `carouselApi` with Embla's `scrollPrev`, `scrollNext`, `scrollTo`, `canScrollPrev`, `canScrollNext`, `selectedScrollSnap`, `scrollSnapList`, `on` and `off`) | PrimeVue `Carousel`: our items are its value (`collect.ts`), Previous and Next its navigators; the slides shown come from the items' width; Embla's other options and its `plugins` have no PrimeVue counterpart |
 | `ui/data-table` (TanStack) | `AisDataTable` (TanStack's columns, state and slots as ours), `AisDataTableColumnHeader`, `AisDataTableFacetedFilter`, `AisDataTableViewOptions` | PrimeVue `DataTable`, a `Column` per visible column drawing ours' header and cells; TanStack keeps the state and hands it the page's rows; one header row (a column group's own headers are not drawn); the filter on `AisPopover` and `AisCommand`, the view options on `AisDropdownMenu` |
