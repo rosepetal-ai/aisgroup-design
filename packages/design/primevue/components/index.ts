@@ -1,5 +1,6 @@
 // The AIS Group components and blocks built on PrimeVue 4, the counterparts of the shadcn-vue ones in this package.
 // Each component of ours is here with the same props, slots, events and variants, under its name with Ais in front.
+export { default as AisBrandLogo } from './AisBrandLogo.vue'
 export { default as AisEmpty } from './AisEmpty.vue'
 export { default as AisFigureCard } from './AisFigureCard.vue'
 export { default as AisFigureCards } from './AisFigureCards.vue'
