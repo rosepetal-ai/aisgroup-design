@@ -1,7 +1,7 @@
 // Our compound API on a PrimeVue component driven by a model (Select's options, Menu's model, Listbox's options): the
 // root collects the parts declared inside it (SelectItem, DropdownMenuItem…), each with its props, attrs and slots, in
 // document order; a part renders nothing itself, and PrimeVue's item slot renders the part's slot.
-import { getCurrentInstance, inject, onBeforeUnmount, onMounted, provide, shallowRef, useAttrs, useSlots, type InjectionKey, type ShallowRef, type Slots, type VNode } from 'vue'
+import { computed, defineComponent, getCurrentInstance, inject, onBeforeUnmount, onMounted, provide, shallowRef, useAttrs, useSlots, type ComputedRef, type InjectionKey, type PropType, type ShallowRef, type Slots, type VNode } from 'vue'
 
 export interface Part<P = Record<string, any>> {
   kind: string
@@ -45,3 +45,16 @@ export function usePart<P extends object>(kind: string, props: P, { own = false,
 const text = (nodes: VNode[] | undefined): string => (nodes ?? []).map((n) => (typeof n.children === 'string' ? n.children : Array.isArray(n.children) ? text(n.children as VNode[]) : '')).join('')
 /** A part's text (its textValue, or the text of its default slot): PrimeVue's label for it. */
 export const partText = (part: Part) => (part.props as { textValue?: string }).textValue ?? text(part.slots.default?.()).replace(/\s+/g, ' ').trim()
+
+const STATE: InjectionKey<ComputedRef<Record<string, unknown>>> = Symbol('AisPartState')
+/** Renders a part's slot where PrimeVue draws it, giving what is inside (an item indicator) the item's state. */
+export const PartSlot = defineComponent({
+  name: 'PartSlot',
+  props: { part: { type: Object as PropType<Part>, required: true }, name: { type: String, default: 'default' }, state: { type: Object as PropType<Record<string, unknown>>, default: () => ({}) } },
+  setup(props) {
+    provide(STATE, computed(() => props.state))
+    return () => props.part.slots[props.name]?.()
+  },
+})
+/** The state PartSlot gives: { selected } for an item. */
+export const usePartState = () => inject(STATE, computed(() => ({})))
