@@ -34,6 +34,9 @@
     "primevue": {
       "import": "AisScrollArea",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "ScrollPanel"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/scroll-area"
     }
   }

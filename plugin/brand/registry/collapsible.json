@@ -36,6 +36,12 @@
     "primevue": {
       "import": "AisCollapsible",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Accordion",
+        "AccordionContent",
+        "AccordionHeader",
+        "AccordionPanel"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/collapsible"
     }
   }

@@ -28,6 +28,9 @@
     "primevue": {
       "import": "AisInput",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "InputText"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/input"
     }
   }

@@ -29,6 +29,9 @@
     "primevue": {
       "import": "AisSeparator",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Divider"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/separator"
     }
   }

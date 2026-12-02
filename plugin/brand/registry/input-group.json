@@ -56,6 +56,10 @@
     "primevue": {
       "import": "AisInputGroup",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "InputGroup",
+        "InputGroupAddon"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/input-group"
     }
   }

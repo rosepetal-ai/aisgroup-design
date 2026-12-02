@@ -66,6 +66,9 @@
     "primevue": {
       "import": "AisNavigationMenu",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Menubar"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/navigation-menu"
     }
   }

@@ -157,6 +157,9 @@
     "primevue": {
       "import": "AisSidebar",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Drawer"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/sidebar"
     }
   }

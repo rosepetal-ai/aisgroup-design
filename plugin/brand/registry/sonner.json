@@ -30,6 +30,10 @@
     "primevue": {
       "import": "AisToaster",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Toast",
+        "ToastEventBus"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/sonner"
     }
   }

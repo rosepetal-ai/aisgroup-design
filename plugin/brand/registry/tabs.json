@@ -45,6 +45,12 @@
     "primevue": {
       "import": "AisTabs",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Tab",
+        "TabList",
+        "TabPanel",
+        "Tabs"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/tabs"
     }
   }

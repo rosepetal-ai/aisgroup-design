@@ -38,6 +38,9 @@
     "primevue": {
       "import": "AisFileUpload",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "FileUpload"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/file-upload"
     }
   }

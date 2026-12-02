@@ -30,6 +30,9 @@
     "primevue": {
       "import": "AisCheckbox",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Checkbox"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/checkbox"
     }
   }

@@ -100,6 +100,11 @@
     "primevue": {
       "import": "AisContextMenu",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "ContextMenu",
+        "Menu",
+        "TieredMenu"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/context-menu"
     }
   }

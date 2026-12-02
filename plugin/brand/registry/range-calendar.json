@@ -86,6 +86,9 @@
     "primevue": {
       "import": "AisRangeCalendar",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "DatePicker"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/range-calendar"
     }
   }

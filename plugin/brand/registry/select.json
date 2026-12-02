@@ -80,6 +80,9 @@
     "primevue": {
       "import": "AisSelect",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Select"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/select"
     }
   }

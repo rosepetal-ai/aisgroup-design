@@ -29,6 +29,9 @@
     "primevue": {
       "import": "AisSwitch",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "ToggleSwitch"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/switch"
     }
   }

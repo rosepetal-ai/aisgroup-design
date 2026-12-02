@@ -59,6 +59,9 @@
     "primevue": {
       "import": "AisBreadcrumb",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Breadcrumb"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/breadcrumb"
     }
   }

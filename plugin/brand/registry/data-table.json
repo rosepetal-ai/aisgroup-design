@@ -55,6 +55,10 @@
     "primevue": {
       "import": "AisDataTable",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Column",
+        "DataTable"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/data-table"
     }
   }

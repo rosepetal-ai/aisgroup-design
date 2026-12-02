@@ -72,6 +72,9 @@
     "primevue": {
       "import": "AisCommand",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Listbox"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/command"
     }
   }

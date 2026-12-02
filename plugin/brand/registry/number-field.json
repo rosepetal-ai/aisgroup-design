@@ -50,6 +50,9 @@
     "primevue": {
       "import": "AisNumberField",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "InputNumber"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/number-field"
     }
   }

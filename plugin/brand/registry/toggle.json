@@ -30,6 +30,9 @@
     "primevue": {
       "import": "AisToggle",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "ToggleButton"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/toggle"
     }
   }

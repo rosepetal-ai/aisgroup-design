@@ -30,6 +30,9 @@
     "primevue": {
       "import": "AisBadge",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Tag"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/badge"
     }
   }

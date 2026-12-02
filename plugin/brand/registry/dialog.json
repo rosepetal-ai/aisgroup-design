@@ -81,6 +81,9 @@
     "primevue": {
       "import": "AisDialog",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Dialog"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/dialog"
     }
   }

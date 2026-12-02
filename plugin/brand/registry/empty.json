@@ -53,6 +53,7 @@
     "primevue": {
       "import": "AisEmpty",
       "from": "@aisgroup/design/primevue",
+      "base": [],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/empty"
     }
   }

@@ -31,6 +31,9 @@
     "primevue": {
       "import": "AisMultiSelect",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "AutoComplete"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/multi-select"
     }
   }

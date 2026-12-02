@@ -59,6 +59,10 @@
     "primevue": {
       "import": "AisStepper",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Step",
+        "Stepper"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/stepper"
     }
   }

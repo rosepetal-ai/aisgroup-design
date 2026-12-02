@@ -32,6 +32,9 @@
     "primevue": {
       "import": "AisTimeline",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Timeline"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/timeline"
     }
   }

@@ -35,6 +35,10 @@
     "primevue": {
       "import": "AisRadioGroup",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "RadioButton",
+        "RadioButtonGroup"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/radio-group"
     }
   }

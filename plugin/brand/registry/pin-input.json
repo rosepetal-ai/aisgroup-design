@@ -45,6 +45,10 @@
     "primevue": {
       "import": "AisPinInput",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "InputOtp",
+        "InputText"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/pin-input"
     }
   }

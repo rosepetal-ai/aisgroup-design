@@ -39,6 +39,14 @@
     "primevue": {
       "import": "AisLoginPage",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Button",
+        "Checkbox",
+        "InputGroup",
+        "InputGroupAddon",
+        "InputText",
+        "Message"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/AisLoginPage.vue"
     }
   }

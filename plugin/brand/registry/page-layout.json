@@ -19,6 +19,7 @@
     "primevue": {
       "import": "AisPageLayout",
       "from": "@aisgroup/design/primevue",
+      "base": [],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/AisPageLayout.vue"
     }
   }

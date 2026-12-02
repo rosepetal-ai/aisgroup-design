@@ -68,6 +68,7 @@
     "primevue": {
       "import": "AisTable",
       "from": "@aisgroup/design/primevue",
+      "base": [],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/table"
     }
   }

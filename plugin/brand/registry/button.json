@@ -29,6 +29,9 @@
     "primevue": {
       "import": "AisButton",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Button"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/button"
     }
   }

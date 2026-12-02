@@ -43,6 +43,9 @@
     "primevue": {
       "import": "AisAlert",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Message"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/alert"
     }
   }

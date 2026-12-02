@@ -44,6 +44,9 @@
     "primevue": {
       "import": "AisTooltip",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Tooltip"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/tooltip"
     }
   }

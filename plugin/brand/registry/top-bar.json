@@ -36,6 +36,9 @@
     "primevue": {
       "import": "AisTopBar",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Divider"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/AisTopBar.vue"
     }
   }

@@ -56,6 +56,9 @@
     "primevue": {
       "import": "AisCard",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Card"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/card"
     }
   }

@@ -28,6 +28,7 @@
     "primevue": {
       "import": "AisSpinner",
       "from": "@aisgroup/design/primevue",
+      "base": [],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/spinner"
     }
   }

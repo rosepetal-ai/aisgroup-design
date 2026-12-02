@@ -30,6 +30,9 @@
     "primevue": {
       "import": "AisProgress",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "ProgressBar"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/progress"
     }
   }

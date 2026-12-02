@@ -75,6 +75,9 @@
     "primevue": {
       "import": "AisAlertDialog",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Dialog"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/alert-dialog"
     }
   }

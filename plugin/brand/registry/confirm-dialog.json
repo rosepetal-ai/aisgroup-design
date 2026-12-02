@@ -28,6 +28,12 @@
     "primevue": {
       "import": "AisConfirmDialog",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Button",
+        "Dialog",
+        "InputText",
+        "Message"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/AisConfirmDialog.vue"
     }
   }

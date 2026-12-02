@@ -55,6 +55,9 @@
     "primevue": {
       "import": "AisAvatar",
       "from": "@aisgroup/design/primevue",
+      "base": [
+        "Avatar"
+      ],
       "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/avatar"
     }
   }
