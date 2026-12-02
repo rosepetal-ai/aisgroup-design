@@ -2,12 +2,6 @@
 // The class lists of the package's components that the kit writes on PrimeVue, in their order in each file, with the
 // kit's colours: the kit's component takes them from here, so a change in ours reaches it (and --check flags it).
 export const classes: Record<string, string[]> = {
-  'alert-dialog/AlertDialogAction': [
-    ""
-  ],
-  'alert-dialog/AlertDialogCancel': [
-    ""
-  ],
   'alert-dialog/AlertDialogContent': [
     "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-ais-overlay/10 duration-100 supports-backdrop-filter:backdrop-blur-xs fixed inset-0 z-50",
     "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 bg-ais-popover text-ais-popover-foreground ring-ais-foreground/10 gap-6 rounded-(--ais-radius-modal) p-6 ring-1 duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none"
@@ -34,11 +28,16 @@ export const classes: Record<string, string[]> = {
   'calendar/CalendarCell': [
     "relative p-0 text-center text-sm flex-1 focus-within:relative focus-within:z-20 [&:has([data-selected])]:rounded-md [&:has([data-selected])]:bg-ais-accent"
   ],
+  'calendar/CalendarCellTrigger': [
+    "size-8 p-0 font-normal aria-selected:opacity-100 cursor-default",
+    "[&[data-today]:not([data-selected])]:bg-ais-accent [&[data-today]:not([data-selected])]:text-ais-accent-foreground",
+    "data-[selected]:bg-ais-primary data-[selected]:text-ais-primary-foreground data-[selected]:opacity-100 data-[selected]:hover:bg-ais-primary data-[selected]:hover:text-ais-primary-foreground data-[selected]:focus:bg-ais-primary data-[selected]:focus:text-ais-primary-foreground",
+    "data-[disabled]:text-ais-muted-foreground data-[disabled]:opacity-50",
+    "data-[unavailable]:text-ais-muted-foreground data-[unavailable]:line-through",
+    "data-[outside-view]:text-ais-muted-foreground"
+  ],
   'calendar/CalendarGrid': [
     "w-full border-collapse space-x-1"
-  ],
-  'calendar/CalendarGridRow': [
-    "flex"
   ],
   'calendar/CalendarHeadCell': [
     "text-ais-muted-foreground rounded-md flex-1 font-normal text-sm"
@@ -50,37 +49,40 @@ export const classes: Record<string, string[]> = {
     "text-sm font-medium"
   ],
   'calendar/CalendarNextButton': [
+    "pointer-events-auto size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
     "cn-rtl-flip size-4"
   ],
   'calendar/CalendarPrevButton': [
+    "pointer-events-auto size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
     "cn-rtl-flip size-4"
-  ],
-  'carousel/Carousel': [
-    "relative"
   ],
   'carousel/CarouselContent': [
     "overflow-hidden",
-    "flex"
+    "-ml-4",
+    "-mt-4 flex-col"
   ],
   'carousel/CarouselItem': [
-    "min-w-0 shrink-0 grow-0 basis-full"
+    "min-w-0 shrink-0 grow-0 basis-full",
+    "pl-4",
+    "pt-4"
   ],
   'carousel/CarouselNext': [
     "rounded-full absolute touch-manipulation",
+    "top-1/2 -right-12 -translate-y-1/2",
+    "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
     "cn-rtl-flip",
     "sr-only"
   ],
   'carousel/CarouselPrevious': [
     "rounded-full absolute touch-manipulation",
+    "top-1/2 -left-12 -translate-y-1/2",
+    "-top-12 left-1/2 -translate-x-1/2 rotate-90",
     "cn-rtl-flip",
     "sr-only"
   ],
   'checkbox/Checkbox': [
     "border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary data-[state=indeterminate]:bg-ais-primary dark:data-[state=indeterminate]:bg-ais-primary data-[state=indeterminate]:text-ais-primary-foreground data-[state=indeterminate]:border-ais-primary aria-invalid:aria-checked:border-ais-primary aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 flex size-4 items-center justify-center rounded-sm border shadow-xs transition-shadow group-has-disabled/field:opacity-50 focus-visible:ring-3 aria-invalid:ring-3 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
     "[&>:is(svg,.li)]:size-3.5 grid place-content-center text-current transition-none"
-  ],
-  'combobox/ComboboxAnchor': [
-    ""
   ],
   'combobox/ComboboxEmpty': [
     "text-ais-muted-foreground hidden w-full justify-center py-2 text-center text-sm group-data-empty/combobox-content:flex"
@@ -168,6 +170,8 @@ export const classes: Record<string, string[]> = {
     "select-none"
   ],
   'data-table/DataTable': [
+    "text-right tabular-nums",
+    "w-full max-w-0",
     "@container flex w-full flex-col gap-4",
     "truncate",
     "hover:bg-transparent",
@@ -178,6 +182,8 @@ export const classes: Record<string, string[]> = {
     "mx-0 w-auto"
   ],
   'data-table/DataTableColumnHeader': [
+    "-mr-2.5",
+    "-ml-2.5",
     "text-ais-muted-foreground"
   ],
   'data-table/DataTableFacetedFilter': [
@@ -196,10 +202,12 @@ export const classes: Record<string, string[]> = {
   ],
   'date-picker/DatePicker': [
     "w-60 justify-start font-normal",
+    "text-ais-muted-foreground",
     "w-auto p-0"
   ],
   'date-picker/DateRangePicker': [
     "w-72 justify-start font-normal",
+    "text-ais-muted-foreground",
     "w-auto p-0"
   ],
   'dialog/DialogContent': [
@@ -277,9 +285,6 @@ export const classes: Record<string, string[]> = {
     "data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in top-full z-1 flex h-1.5 items-end justify-center overflow-hidden",
     "bg-ais-border rounded-tl-sm shadow-md relative top-[60%] h-2 w-2 rotate-45"
   ],
-  'navigation-menu/NavigationMenuItem': [
-    "relative"
-  ],
   'navigation-menu/NavigationMenuLink': [
     "data-active:focus:bg-ais-muted data-active:hover:bg-ais-muted data-active:bg-ais-muted/50 focus-visible:ring-ais-ring/15 hover:bg-ais-muted focus:bg-ais-muted flex items-center gap-1.5 rounded-md p-2 text-sm transition-all outline-none focus-visible:ring-3 focus-visible:outline-1 [&_:is(svg,.li):not([class*=size-])]:size-4 in-data-[slot=navigation-menu-content]:rounded-sm"
   ],
@@ -324,10 +329,12 @@ export const classes: Record<string, string[]> = {
     "hidden sm:block"
   ],
   'pagination/PaginationNext': [
+    "pr-2!",
     "hidden sm:block",
     "cn-rtl-flip"
   ],
   'pagination/PaginationPrevious': [
+    "pl-2!",
     "cn-rtl-flip",
     "hidden sm:block"
   ],
@@ -363,11 +370,17 @@ export const classes: Record<string, string[]> = {
   'range-calendar/RangeCalendarCell': [
     "relative p-0 text-center text-sm focus-within:relative focus-within:z-20 [&:has([data-selected])]:bg-ais-accent first:[&:has([data-selected])]:rounded-l-md last:[&:has([data-selected])]:rounded-r-md [&:has([data-selected][data-selection-end])]:rounded-r-md [&:has([data-selected][data-selection-start])]:rounded-l-md"
   ],
+  'range-calendar/RangeCalendarCellTrigger': [
+    "h-8 w-8 p-0 font-normal data-[selected]:opacity-100",
+    "[&[data-today]:not([data-selected])]:bg-ais-accent [&[data-today]:not([data-selected])]:text-ais-accent-foreground",
+    "data-[selection-start]:bg-ais-primary data-[selection-start]:text-ais-primary-foreground data-[selection-start]:hover:bg-ais-primary data-[selection-start]:hover:text-ais-primary-foreground data-[selection-start]:focus:bg-ais-primary data-[selection-start]:focus:text-ais-primary-foreground",
+    "data-[selection-end]:bg-ais-primary data-[selection-end]:text-ais-primary-foreground data-[selection-end]:hover:bg-ais-primary data-[selection-end]:hover:text-ais-primary-foreground data-[selection-end]:focus:bg-ais-primary data-[selection-end]:focus:text-ais-primary-foreground",
+    "data-[outside-view]:text-ais-muted-foreground",
+    "data-[disabled]:text-ais-muted-foreground data-[disabled]:opacity-50",
+    "data-[unavailable]:text-ais-muted-foreground data-[unavailable]:line-through"
+  ],
   'range-calendar/RangeCalendarGrid': [
     "w-full border-collapse space-x-1"
-  ],
-  'range-calendar/RangeCalendarGridRow': [
-    "flex"
   ],
   'range-calendar/RangeCalendarHeadCell': [
     "w-8 rounded-md text-sm font-normal text-ais-muted-foreground"
@@ -379,13 +392,16 @@ export const classes: Record<string, string[]> = {
     "text-sm font-medium"
   ],
   'range-calendar/RangeCalendarNextButton': [
+    "absolute right-1",
+    "size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
     "size-4"
   ],
   'range-calendar/RangeCalendarPrevButton': [
+    "absolute left-1",
+    "size-7 bg-transparent p-0 opacity-50 hover:opacity-100",
     "size-4"
   ],
   'scroll-area/ScrollArea': [
-    "relative",
     "size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ais-ring/50 focus-visible:outline-1"
   ],
   'scroll-area/ScrollBar': [
@@ -394,6 +410,7 @@ export const classes: Record<string, string[]> = {
   ],
   'select/SelectContent': [
     "bg-ais-popover text-ais-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-ais-foreground/10 min-w-36 rounded-md shadow-md ring-1 duration-100 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 cn-menu-translucent relative z-50 max-h-(--reka-select-content-available-height) origin-(--reka-select-content-transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
+    "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
     "data-[position=popper]:h-(--reka-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--reka-select-trigger-width)"
   ],
   'select/SelectGroup': [
@@ -421,7 +438,9 @@ export const classes: Record<string, string[]> = {
     "text-ais-muted-foreground size-4 pointer-events-none"
   ],
   'separator/Separator': [
-    "shrink-0 bg-ais-border"
+    "shrink-0 bg-ais-border",
+    "w-px self-stretch",
+    "h-px w-full"
   ],
   'sheet/SheetContent': [
     "bg-ais-popover text-ais-popover-foreground fixed z-50 flex flex-col gap-4 bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
@@ -466,13 +485,18 @@ export const classes: Record<string, string[]> = {
     "text-sm text-ais-muted-foreground"
   ],
   'stepper/StepperIndicator': [
-    "inline-flex items-center justify-center rounded-full border border-ais-input text-ais-muted-foreground w-8 h-8 [&_:is(svg,.li):not([class*=size-])]:size-4"
+    "inline-flex items-center justify-center rounded-full border border-ais-input text-ais-muted-foreground w-8 h-8 [&_:is(svg,.li):not([class*=size-])]:size-4",
+    "group-data-[disabled]:text-ais-muted-foreground group-data-[disabled]:opacity-50",
+    "group-data-[state=active]:border-ais-primary group-data-[state=active]:bg-ais-primary group-data-[state=active]:text-ais-primary-foreground",
+    "group-data-[state=completed]:border-ais-primary group-data-[state=completed]:bg-ais-primary group-data-[state=completed]:text-ais-primary-foreground"
   ],
   'stepper/StepperItem': [
     "flex items-center gap-2 group data-[disabled]:pointer-events-none"
   ],
   'stepper/StepperSeparator': [
-    "bg-ais-border"
+    "bg-ais-border",
+    "group-data-[disabled]:opacity-50",
+    "group-data-[state=completed]:bg-ais-primary"
   ],
   'stepper/StepperTitle': [
     "text-sm font-medium whitespace-nowrap"
@@ -491,10 +515,16 @@ export const classes: Record<string, string[]> = {
     "text-sm flex-1 outline-none"
   ],
   'tabs/TabsTrigger': [
-    "gap-1.5 rounded-md border border-transparent px-3 py-1 text-sm font-medium group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_:is(svg,.li):not([class*=size-])]:size-4 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-ais-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-ais-foreground focus-visible:border-ais-ring focus-visible:ring-3 focus-visible:ring-ais-ring/15 focus-visible:outline-1 focus-visible:outline-ais-ring disabled:pointer-events-none disabled:opacity-50 dark:text-ais-muted-foreground dark:hover:text-ais-foreground [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0"
+    "gap-1.5 rounded-md border border-transparent px-3 py-1 text-sm font-medium group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_:is(svg,.li):not([class*=size-])]:size-4 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-ais-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-ais-foreground focus-visible:border-ais-ring focus-visible:ring-3 focus-visible:ring-ais-ring/15 focus-visible:outline-1 focus-visible:outline-ais-ring disabled:pointer-events-none disabled:opacity-50 dark:text-ais-muted-foreground dark:hover:text-ais-foreground [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
+    "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
+    "data-active:bg-ais-background data-active:text-ais-foreground dark:data-active:border-ais-input dark:data-active:bg-ais-input/30 dark:data-active:text-ais-foreground",
+    "after:absolute after:bg-ais-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:-bottom-1.25 group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+    "group-data-[variant=nav]/tabs-list:h-auto group-data-[variant=nav]/tabs-list:flex-none group-data-[variant=nav]/tabs-list:gap-2.5 group-data-[variant=nav]/tabs-list:border-0 group-data-[variant=nav]/tabs-list:px-3 group-data-[variant=nav]/tabs-list:py-2.5 group-data-[variant=nav]/tabs-list:text-ais-foreground group-data-[variant=nav]/tabs-list:hover:bg-ais-muted group-data-[variant=nav]/tabs-list:after:hidden group-data-[variant=nav]/tabs-list:data-active:bg-ais-muted group-data-[variant=nav]/tabs-list:data-active:text-ais-brand dark:group-data-[variant=nav]/tabs-list:data-active:border-transparent dark:group-data-[variant=nav]/tabs-list:data-active:bg-ais-muted dark:group-data-[variant=nav]/tabs-list:data-active:text-ais-foreground max-lg:group-data-[variant=nav]/tabs-list:w-auto"
   ],
   'tags-input/TagsInput': [
-    "flex flex-wrap gap-2 items-center rounded-md border border-ais-input bg-ais-background dark:bg-ais-input/30 px-2 py-1 text-sm shadow-xs transition-[color,box-shadow] outline-none"
+    "flex flex-wrap gap-2 items-center rounded-md border border-ais-input bg-ais-background dark:bg-ais-input/30 px-2 py-1 text-sm shadow-xs transition-[color,box-shadow] outline-none",
+    "focus-within:border-ais-ring focus-within:ring-ais-ring/15 focus-within:ring-3",
+    "aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 aria-invalid:border-ais-destructive"
   ],
   'tags-input/TagsInputInput': [
     "text-sm min-h-5 focus:outline-none flex-1 bg-transparent px-1"
@@ -524,6 +554,7 @@ export const classes: Record<string, string[]> = {
   ],
   'tree/TreeItem': [
     "flex h-9 cursor-pointer items-center gap-2 rounded-md pr-2 outline-none transition-colors hover:bg-ais-muted focus-visible:ring-3 focus-visible:ring-ais-ring/15 data-[selected]:bg-ais-muted data-[selected]:font-medium data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li):not([class*=size-])]:size-4 [&_:is(svg,.li)]:shrink-0",
+    "data-[selected]:bg-transparent data-[selected]:font-normal hover:data-[selected]:bg-ais-muted",
     "text-ais-muted-foreground transition-transform",
     "size-4 shrink-0"
   ]

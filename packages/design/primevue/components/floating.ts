@@ -25,7 +25,6 @@ export function place(anchor: Anchor, el: HTMLElement, name: string, o: Placemen
   const vw = document.documentElement.clientWidth
   const vh = document.documentElement.clientHeight
   el.style.setProperty(`--reka-${name}-trigger-width`, `${a.width}px`)
-  el.style.setProperty(`--reka-${name}-trigger-height`, `${a.height}px`)
   const room = (s: Side) => (s === 'bottom' ? vh - a.bottom : s === 'top' ? a.top : s === 'left' ? a.left : vw - a.right) - sideOffset - collisionPadding
   const vertical = side === 'top' || side === 'bottom'
   // the available room first (the content may size to it), then the content's own size

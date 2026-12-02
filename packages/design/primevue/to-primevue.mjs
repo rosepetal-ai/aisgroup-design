@@ -270,7 +270,21 @@ export function generateComponents({ check = false } = {}) {
   const generated = new Set([...done].filter((k) => { const [id, f] = k.split('/'); const file = dest(id, f); return !flat.has(aisFile(f)) && !handWritten(file) }))
   for (const key of ids.flatMap((id) => fs.readdirSync(path.join(UI, id)).filter((f) => f.endsWith('.vue')).map((f) => `${id}/${f}`)).filter((k) => !generated.has(k))) {
     const code = fs.readFileSync(path.join(UI, key), 'utf8')
-    const found = [...code.matchAll(/cn\(\s*(['"])((?:(?!\1)[^\\]|\\.)*)\1|(?<![:\w-])class="([^"]*)"/g)].map((m) => m[2] ?? m[3])
+    // every string in each cn(…) call (a conditional class too) and every static class="…", in order
+    const found = []
+    for (const m of code.matchAll(/\bcn\(|(?<![:\w-])class="([^"]*)"/g)) {
+      if (m[1] !== undefined) {
+        found.push(m[1])
+        continue
+      }
+      let depth = 0
+      let i = m.index + 2
+      for (; i < code.length; i++) {
+        if (code[i] === '(') depth++
+        else if (code[i] === ')' && --depth === 0) break
+      }
+      for (const lit of code.slice(m.index, i).matchAll(/'([^'\n]*)'/g)) if (/[\s:-]/.test(lit[1])) found.push(lit[1])
+    }
     if (found.length) lists[key.replace(/\.vue$/, '')] = found.map((c) => svgSelectors(toAisClasses(c)))
   }
   const classesFile = path.join(OUT, 'classes.ts')
