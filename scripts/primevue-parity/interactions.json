@@ -253,5 +253,16 @@
   {"click": "[data-slot=pagination-previous]"},
   {"focus": "main input[placeholder]"},
   {"type": "cable"}
+ ],
+ "carousel/01-basic": [
+  {"click": "[data-slot=carousel-next]", "wait": 700},
+  {"click": "[data-slot=carousel-next]", "wait": 700},
+  {"click": "[data-slot=carousel-previous]", "wait": 700},
+  {"focus": "[data-slot=carousel]"},
+  {"key": "ArrowRight", "wait": 700},
+  {"key": "ArrowRight", "wait": 700},
+  {"key": "ArrowRight", "wait": 700},
+  {"key": "ArrowRight", "wait": 700},
+  {"key": "ArrowLeft", "wait": 700}
  ]
 }

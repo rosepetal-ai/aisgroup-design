@@ -69,6 +69,30 @@ export const classes: Record<string, string[]> = {
   'command/CommandDialog': [
     "overflow-hidden p-0",
     "sr-only"
+  'carousel/CarouselContent': [
+    "overflow-hidden",
+    "-ml-4",
+    "-mt-4 flex-col"
+  ],
+  'carousel/CarouselItem': [
+    "min-w-0 shrink-0 grow-0 basis-full",
+    "pl-4",
+    "pt-4"
+  ],
+  'carousel/CarouselNext': [
+    "rounded-full absolute touch-manipulation",
+    "top-1/2 -right-12 -translate-y-1/2",
+    "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
+    "cn-rtl-flip",
+    "sr-only"
+  ],
+  'carousel/CarouselPrevious': [
+    "rounded-full absolute touch-manipulation",
+    "top-1/2 -left-12 -translate-y-1/2",
+    "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+    "cn-rtl-flip",
+    "sr-only"
+  ],
   ],
   'command/CommandEmpty': [
     "py-6 text-center text-sm"
