@@ -161,6 +161,18 @@ export const classes: Record<string, string[]> = {
     "text-ais-muted-foreground px-2 py-1.5 text-sm font-medium data-inset:pl-8"
   ],
   'dropdown-menu/DropdownMenuRadioItem': [
+  'data-table/DataTable': [
+    "text-right tabular-nums",
+    "w-full max-w-0",
+    "@container flex w-full flex-col gap-4",
+    "truncate",
+    "hover:bg-transparent",
+    "p-0",
+    "p-10",
+    "flex items-center justify-between gap-4",
+    "text-ais-muted-foreground",
+    "mx-0 w-auto"
+  ],
     "focus:bg-ais-accent focus:text-ais-accent-foreground focus:**:text-ais-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm data-inset:pl-8 [&_:is(svg,.li):not([class*=size-])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
     "absolute right-2 flex items-center justify-center pointer-events-none"
   ],
@@ -434,6 +446,35 @@ export const classes: Record<string, string[]> = {
     "flex w-full flex-col"
   ],
   'timeline/TimelineItem': [
+  'table/Table': [
+    "relative w-full overflow-x-auto",
+    "w-full caption-bottom text-sm"
+  ],
+  'table/TableBody': [
+    "[&_tr:last-child]:border-0"
+  ],
+  'table/TableCaption': [
+    "text-ais-muted-foreground mt-4 text-sm"
+  ],
+  'table/TableCell': [
+    "p-2 align-middle whitespace-nowrap has-[[role=checkbox]]:pr-0"
+  ],
+  'table/TableEmpty': [
+    "p-4 whitespace-nowrap align-middle text-sm text-ais-foreground",
+    "flex items-center justify-center py-10"
+  ],
+  'table/TableFooter': [
+    "bg-ais-muted/50 border-t font-medium [&>tr]:last:border-b-0"
+  ],
+  'table/TableHead': [
+    "text-ais-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap has-[[role=checkbox]]:pr-0"
+  ],
+  'table/TableHeader': [
+    "[&_tr]:border-b"
+  ],
+  'table/TableRow': [
+    "hover:bg-ais-muted/50 data-[state=selected]:bg-ais-muted border-b transition-colors has-aria-expanded:bg-ais-muted/50"
+  ],
     "group/timeline-item flex gap-3",
     "flex flex-col items-center",
     "flex size-6 shrink-0 items-center justify-center rounded-full border bg-ais-background text-ais-muted-foreground [&_:is(svg,.li):not([class*=size-])]:size-3.5",

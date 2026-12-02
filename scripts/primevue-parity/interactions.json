@@ -243,5 +243,15 @@
   {"key": "End"},
   {"key": "Home"},
   {"key": "Enter"}
+ ],
+ "data-table/01-models": [
+  {"click": "[data-slot=data-table-column-header]"},
+  {"click": "[data-slot=data-table-column-header]"},
+  {"click": "[data-slot=table-body] [data-slot=table-row] [data-slot=checkbox]"},
+  {"click": "[data-slot=table-header] [data-slot=checkbox]"},
+  {"click": "[data-slot=pagination-next]"},
+  {"click": "[data-slot=pagination-previous]"},
+  {"focus": "main input[placeholder]"},
+  {"type": "cable"}
  ]
 }

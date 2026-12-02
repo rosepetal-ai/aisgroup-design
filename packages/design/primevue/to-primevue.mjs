@@ -285,9 +285,11 @@ export function generateComponents({ check = false } = {}) {
   if (check) {
     if (!fs.existsSync(barrelFile) || fs.readFileSync(barrelFile, 'utf8') !== barrel) stale.push(path.relative(HERE, barrelFile))
   } else fs.writeFileSync(barrelFile, barrel)
-  // the class lists of the components the kit writes itself, as ours has them, for those to use: classes['dialog/DialogContent'][0]
+  // the class lists of the components the kit writes itself, as ours has them, for those to use: classes['dialog/DialogContent'][0];
+  // the table's too, generated but also drawn by the kit's DataTable on PrimeVue's
   const lists = {}
-  const generated = new Set([...done].filter((k) => { const [id, f] = k.split('/'); const file = dest(id, f); return !flat.has(aisFile(f)) && !handWritten(file) }))
+  const drawnByKit = (k) => k.startsWith('table/')
+  const generated = new Set([...done].filter((k) => { const [id, f] = k.split('/'); const file = dest(id, f); return !flat.has(aisFile(f)) && !handWritten(file) && !drawnByKit(k) }))
   for (const key of ids.flatMap((id) => fs.readdirSync(path.join(UI, id)).filter((f) => f.endsWith('.vue')).map((f) => `${id}/${f}`)).filter((k) => !generated.has(k))) {
     const code = fs.readFileSync(path.join(UI, key), 'utf8')
     // every string in each cn(…) call (a conditional class too) and every static class="…", in order

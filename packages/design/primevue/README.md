@@ -67,7 +67,8 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | --- | --- | --- |
 | `ui/<id>` component `X` | `AisX` | |
 | `ui/button`, `empty`, `field`, `item`, `kbd`, `spinner`, `table` | the same markup | generated |
-| `ui/carousel` (Embla), `chart` (Unovis), `data-table` (TanStack), `sidebar` | the same markup and data libraries | generated |
+| `ui/carousel` (Embla), `chart` (Unovis), `sidebar` | the same markup and data libraries | generated |
+| `ui/data-table` (TanStack) | `AisDataTable` (TanStack's columns, state and slots as ours), `AisDataTableColumnHeader`, `AisDataTableFacetedFilter`, `AisDataTableViewOptions` | PrimeVue `DataTable`, a `Column` per visible column drawing ours' header and cells; TanStack keeps the state and hands it the page's rows; one header row (a column group's own headers are not drawn); the filter on `AisPopover` and `AisCommand`, the view options on `AisDropdownMenu` |
 | `ui/calendar`, `range-calendar`, `date-picker` | the same markup | generated on `calendar-primitives/`, the picker on `AisPopover` |
 | `ui/combobox`, `multi-select` | `AisCombobox…`, `AisMultiSelect` | PrimeVue `AutoComplete` (its root our input group), `AutoComplete multiple` (ours is typed in the field: PrimeVue's MultiSelect keeps its search in its panel) |
 | `ui/command` | `AisCommand…` | PrimeVue `Listbox` with `filter`; `AisCommandDialog` on `AisDialog` |
