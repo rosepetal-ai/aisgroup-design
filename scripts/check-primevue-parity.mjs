@@ -195,8 +195,9 @@ async function measureExample(browser, base, kit, ex, runs) {
   return { out, errors }
 }
 
-// Examples whose overlays open from a plain button: the toasts
-const OPENERS = { sonner: 'main [data-slot="button"]' }
+// Examples whose overlays open from something other than a «…-trigger»: the toasts from a button, the date pickers
+// from their field
+const OPENERS = { sonner: 'main [data-slot="button"]', 'date-picker': 'main [data-slot="date-picker"]' }
 // Every overlay an example opens from a trigger: opened on a fresh page, measured in each run
 async function measureOverlays(browser, base, kit, ex, runs) {
   const out = {}
