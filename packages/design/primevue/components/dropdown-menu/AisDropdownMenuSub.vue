@@ -1,8 +1,11 @@
 <script setup lang="ts">
-// The package's DropdownMenuSub, on the kit's shared menu (components/menu): the same props, events and slots.
-import MenuSub from '../menu/MenuSub.vue'
+// A submenu: its trigger is an item of the menu and its content PrimeVue's nested list next to it.
+import { usePart } from '../collect'
+
+const props = withDefaults(defineProps<{ open?: boolean; defaultOpen?: boolean }>(), { open: undefined, defaultOpen: false })
+usePart('sub', props, { own: true })
 </script>
 
 <template>
-  <MenuSub><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuSub>
+  <slot />
 </template>

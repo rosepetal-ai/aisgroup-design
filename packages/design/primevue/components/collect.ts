@@ -1,7 +1,7 @@
 // Our compound API on a PrimeVue component driven by a model (Select's options, Menu's model, Listbox's options): the
 // root collects the parts declared inside it (SelectItem, DropdownMenuItem…), each with its props, attrs and slots, in
 // document order; a part renders nothing itself, and PrimeVue's item slot renders the part's slot.
-import { getCurrentInstance, inject, onBeforeUnmount, onMounted, provide, shallowRef, useAttrs, useSlots, type InjectionKey, type ShallowRef, type Slots } from 'vue'
+import { getCurrentInstance, inject, onBeforeUnmount, onMounted, provide, shallowRef, useAttrs, useSlots, type InjectionKey, type ShallowRef, type Slots, type VNode } from 'vue'
 
 export interface Part<P = Record<string, any>> {
   kind: string
@@ -10,6 +10,9 @@ export interface Part<P = Record<string, any>> {
   slots: Slots
   /** the parts inside it, when it collects its own (a submenu) */
   parts?: ShallowRef<Part[]>
+  /** the part's own events (select, update:modelValue) and what else its collector needs (a radio item's group) */
+  emit?: (event: any, ...args: any[]) => void
+  context?: any
   node?: Node
 }
 
@@ -24,9 +27,9 @@ export function provideParts() {
 }
 
 /** Registers this component with the nearest collector as a part of `kind`; `own` collects the parts inside it. */
-export function usePart<P extends object>(kind: string, props: P, { own = false } = {}): Part<P> {
+export function usePart<P extends object>(kind: string, props: P, { own = false, emit = undefined as Part['emit'], context = undefined as unknown } = {}): Part<P> {
   const list = inject(KEY, null)
-  const part: Part<P> = { kind, props, attrs: useAttrs(), slots: useSlots() }
+  const part: Part<P> = { kind, props, attrs: useAttrs(), slots: useSlots(), emit, context }
   if (own) part.parts = provideParts()
   const instance = getCurrentInstance()
   onMounted(() => {
@@ -38,3 +41,7 @@ export function usePart<P extends object>(kind: string, props: P, { own = false 
   })
   return part
 }
+
+const text = (nodes: VNode[] | undefined): string => (nodes ?? []).map((n) => (typeof n.children === 'string' ? n.children : Array.isArray(n.children) ? text(n.children as VNode[]) : '')).join('')
+/** A part's text (its textValue, or the text of its default slot): PrimeVue's label for it. */
+export const partText = (part: Part) => (part.props as { textValue?: string }).textValue ?? text(part.slots.default?.()).replace(/\s+/g, ' ').trim()

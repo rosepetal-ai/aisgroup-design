@@ -1,8 +1,12 @@
 <script setup lang="ts">
-// The package's DropdownMenuSeparator, on the kit's shared menu (components/menu): the same props, events and slots.
-import MenuSeparator from '../menu/MenuSeparator.vue'
+// A line between groups of items.
+import type { HTMLAttributes } from 'vue'
+import { usePart } from '../collect'
+
+const props = defineProps<{ class?: HTMLAttributes['class'] }>()
+usePart('separator', props)
 </script>
 
 <template>
-  <MenuSeparator><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuSeparator>
+  <span v-if="false" />
 </template>

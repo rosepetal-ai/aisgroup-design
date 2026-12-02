@@ -1,8 +1,18 @@
 <script setup lang="ts">
-// The package's DropdownMenuCheckboxItem, on the kit's shared menu (components/menu): the same props, events and slots.
-import MenuCheckboxItem from '../menu/MenuCheckboxItem.vue'
+// A menu item that is on or off, with a check on the right when on. v-model is a boolean (or 'indeterminate').
+import type { HTMLAttributes } from 'vue'
+import { usePart } from '../collect'
+
+const props = withDefaults(defineProps<{ modelValue?: boolean | 'indeterminate'; disabled?: boolean; textValue?: string; class?: HTMLAttributes['class'] }>(), {
+  modelValue: false,
+  disabled: false,
+  textValue: undefined,
+  class: undefined,
+})
+const emit = defineEmits<{ 'update:modelValue': [value: boolean]; select: [e: Event] }>()
+usePart('checkbox', props, { emit })
 </script>
 
 <template>
-  <MenuCheckboxItem><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuCheckboxItem>
+  <span v-if="false" />
 </template>

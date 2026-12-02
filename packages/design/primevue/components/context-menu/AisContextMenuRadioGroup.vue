@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// The package's ContextMenuRadioGroup, on the kit's shared menu (components/menu): the same props, events and slots.
-import MenuRadioGroup from '../menu/MenuRadioGroup.vue'
+// The package's ContextMenuRadioGroup: the DropdownMenu's, on the same PrimeVue menus (props, events and slots pass through).
+import AisDropdownMenuRadioGroup from '../dropdown-menu/AisDropdownMenuRadioGroup.vue'
 </script>
 
 <template>
-  <MenuRadioGroup><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuRadioGroup>
+  <AisDropdownMenuRadioGroup><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></AisDropdownMenuRadioGroup>
 </template>

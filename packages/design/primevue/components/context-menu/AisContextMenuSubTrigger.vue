@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// The package's ContextMenuSubTrigger, on the kit's shared menu (components/menu): the same props, events and slots.
-import MenuSubTrigger from '../menu/MenuSubTrigger.vue'
+// The package's ContextMenuSubTrigger: the DropdownMenu's, on the same PrimeVue menus (props, events and slots pass through).
+import AisDropdownMenuSubTrigger from '../dropdown-menu/AisDropdownMenuSubTrigger.vue'
 </script>
 
 <template>
-  <MenuSubTrigger><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuSubTrigger>
+  <AisDropdownMenuSubTrigger><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></AisDropdownMenuSubTrigger>
 </template>

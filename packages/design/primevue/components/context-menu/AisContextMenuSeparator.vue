@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// The package's ContextMenuSeparator, on the kit's shared menu (components/menu): the same props, events and slots.
-import MenuSeparator from '../menu/MenuSeparator.vue'
+// The package's ContextMenuSeparator: the DropdownMenu's, on the same PrimeVue menus (props, events and slots pass through).
+import AisDropdownMenuSeparator from '../dropdown-menu/AisDropdownMenuSeparator.vue'
 </script>
 
 <template>
-  <MenuSeparator><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuSeparator>
+  <AisDropdownMenuSeparator><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></AisDropdownMenuSeparator>
 </template>

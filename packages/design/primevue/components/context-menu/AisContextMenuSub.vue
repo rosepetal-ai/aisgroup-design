@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// The package's ContextMenuSub, on the kit's shared menu (components/menu): the same props, events and slots.
-import MenuSub from '../menu/MenuSub.vue'
+// The package's ContextMenuSub: the DropdownMenu's, on the same PrimeVue menus (props, events and slots pass through).
+import AisDropdownMenuSub from '../dropdown-menu/AisDropdownMenuSub.vue'
 </script>
 
 <template>
-  <MenuSub><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuSub>
+  <AisDropdownMenuSub><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></AisDropdownMenuSub>
 </template>

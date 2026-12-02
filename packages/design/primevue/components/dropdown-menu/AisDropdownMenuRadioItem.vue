@@ -1,13 +1,14 @@
 <script setup lang="ts">
-// The package's DropdownMenuRadioItem, on the kit's shared menu (components/menu): the same props, events and slots.
-import { useAttrs } from 'vue'
-import MenuRadioItem from '../menu/MenuRadioItem.vue'
+// One choice of a radio group, with a check on the right when it is the group's value.
+import type { HTMLAttributes } from 'vue'
+import { usePart } from '../collect'
+import { useMenuRadio } from '../menus'
 
-defineOptions({ inheritAttrs: false })
-// its value and the rest arrive as attributes
-const attrs = useAttrs() as { value: unknown }
+const props = withDefaults(defineProps<{ value: unknown; disabled?: boolean; textValue?: string; class?: HTMLAttributes['class'] }>(), { disabled: false, textValue: undefined, class: undefined })
+const emit = defineEmits<{ select: [e: Event] }>()
+usePart('radio', props, { emit, context: useMenuRadio() })
 </script>
 
 <template>
-  <MenuRadioItem v-bind="attrs"><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuRadioItem>
+  <span v-if="false" />
 </template>

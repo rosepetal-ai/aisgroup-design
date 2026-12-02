@@ -1,13 +1,8 @@
 <script setup lang="ts">
-// The package's ContextMenuRadioItem, on the kit's shared menu (components/menu): the same props, events and slots.
-import { useAttrs } from 'vue'
-import MenuRadioItem from '../menu/MenuRadioItem.vue'
-
-defineOptions({ inheritAttrs: false })
-// its value and the rest arrive as attributes
-const attrs = useAttrs() as { value: unknown }
+// The package's ContextMenuRadioItem: the DropdownMenu's, on the same PrimeVue menus (props, events and slots pass through).
+import AisDropdownMenuRadioItem from '../dropdown-menu/AisDropdownMenuRadioItem.vue'
 </script>
 
 <template>
-  <MenuRadioItem v-bind="attrs"><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuRadioItem>
+  <AisDropdownMenuRadioItem><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></AisDropdownMenuRadioItem>
 </template>

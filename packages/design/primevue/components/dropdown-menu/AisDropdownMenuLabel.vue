@@ -1,8 +1,12 @@
 <script setup lang="ts">
-// The package's DropdownMenuLabel, on the kit's shared menu (components/menu): the same props, events and slots.
-import MenuLabel from '../menu/MenuLabel.vue'
+// The muted name of a group of items.
+import type { HTMLAttributes } from 'vue'
+import { usePart } from '../collect'
+
+const props = withDefaults(defineProps<{ inset?: boolean; class?: HTMLAttributes['class'] }>(), { inset: false, class: undefined })
+usePart('label', props)
 </script>
 
 <template>
-  <MenuLabel><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuLabel>
+  <span v-if="false" />
 </template>

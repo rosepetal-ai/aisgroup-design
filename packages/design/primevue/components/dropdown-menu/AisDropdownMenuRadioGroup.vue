@@ -1,8 +1,17 @@
 <script setup lang="ts">
-// The package's DropdownMenuRadioGroup, on the kit's shared menu (components/menu): the same props, events and slots.
-import MenuRadioGroup from '../menu/MenuRadioGroup.vue'
+// Radio items that share one value (v-model).
+import { computed, ref } from 'vue'
+import { provideMenuRadio } from '../menus'
+
+const props = withDefaults(defineProps<{ modelValue?: unknown }>(), { modelValue: undefined })
+const emit = defineEmits<{ 'update:modelValue': [value: unknown] }>()
+const inner = ref(props.modelValue)
+provideMenuRadio({
+  value: computed(() => props.modelValue ?? inner.value),
+  update: (v) => ((inner.value = v), emit('update:modelValue', v)),
+})
 </script>
 
 <template>
-  <MenuRadioGroup><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuRadioGroup>
+  <slot />
 </template>

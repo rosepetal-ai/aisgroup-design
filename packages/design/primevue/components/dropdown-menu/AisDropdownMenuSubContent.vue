@@ -1,8 +1,12 @@
 <script setup lang="ts">
-// The package's DropdownMenuSubContent, on the kit's shared menu (components/menu): the same props, events and slots.
-import MenuSubContent from '../menu/MenuSubContent.vue'
+// The items of a submenu (PrimeVue draws its panel).
+import type { HTMLAttributes } from 'vue'
+import { usePart } from '../collect'
+
+const props = defineProps<{ class?: HTMLAttributes['class'] }>()
+usePart('sub-content', props)
 </script>
 
 <template>
-  <MenuSubContent><template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope ?? {}" /></template></MenuSubContent>
+  <slot />
 </template>
