@@ -152,6 +152,8 @@ const PRESET_CSS = `
     :root .p-inputtext, :root .p-textarea { font-size: 1rem; line-height: 1.5rem; }
   }
   :root .p-textarea { min-height: 4rem; padding: 0.5rem 0.625rem; }
+  /* it grows with its content, as ours, unless the app sets its rows */
+  :root .p-textarea:not([rows]) { field-sizing: content; }
   :root .p-select, :root .p-multiselect { height: 2.25rem; padding: 0.5rem 0.5rem 0.5rem 0.625rem; }
   :root .p-multiselect:has(.p-chip) { height: auto; min-height: 2.25rem; padding: 0.25rem 0.375rem; }
   :root .p-multiselect:has(.p-chip) .p-multiselect-label-container { display: flex; align-items: center; overflow: hidden; }

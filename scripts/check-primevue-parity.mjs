@@ -403,14 +403,13 @@ const RAW_OVERLAYS = [
 // What plain PrimeVue cannot show as ours, with the reason; these measures are reported, not failed.
 // [pair name, the differences allowed (a pattern on each), why]
 const RAW_KNOWN = [
-  [/^radio/, /^icon missing$/, 'RadioButton draws its dot as a CSS circle (8 px, the same colour), not an icon'],
-  [/^status (success|warning)/, /^icon missing$/, 'the preset paints the StatusLabel icon (Lucide) with ::before on the Tag'],
+  [/^radio/, /^icon missing$/, "RadioButton has no slot for its dot: it is its .p-radiobutton-icon element, an 8 px circle in the primary foreground (ours' CircleIcon's size and colour), and the measure finds icons as svg or .li, which CSS cannot add"],
+  [/^status (success|warning)/, /^icon missing$/, "the preset paints StatusLabel's Lucide icon as the Tag's ::before (the Tag has no icon element unless the app passes `icon`), and the measure cannot see a pseudo-element"],
   [/^tooltip$/, /^icon missing$/, "PrimeVue's tooltip arrow is a CSS triangle, ours an SVG"],
   [/^select panel$/, /^icon missing$/, 'the chosen option\'s check is painted with ::after (PrimeVue draws one only with checkmark)'],
   [/^table (header|body) cell/, /^w /, "DataTable sizes its columns by content; ours gives the primary column the free width (a column's style sets it)"],
   [/^multiselect$/, /^(h |icon-colour )/, "MultiSelect keeps its chevron and lays chips in its own label; ours is a TagsInput in the box"],
-  [/^button disabled hover$/, /^bg /, 'a disabled PrimeVue Button has no hover; the measure of ours keeps the hover background under the pointer'],
-  [/^textarea$/, /^h 64→66$/, 'on phones (16 px text) a two-row Textarea is 2 px taller than ours, which grows with its content'],
+  [/^button disabled hover$/, /^bg /, "ours' Button keeps its hover background when disabled (only cursor-not-allowed and 50 % opacity mark it); PrimeVue styles hover on an enabled Button only, and the preset keeps that, so a disabled button never looks pressable"],
 ]
 const known = (name, d) => {
   const k = RAW_KNOWN.find(([n, allowed]) => n.test(name) && d.length && d.every((x) => allowed.test(x)))
