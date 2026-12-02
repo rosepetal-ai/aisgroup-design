@@ -57,7 +57,16 @@ import { AisButton, AisDialog, AisDialogContent, AisDialogTrigger, useConfirm, t
 </script>
 ```
 
-A component of ours whose markup needs no behaviour library is copied as it is, with the kit's colour utilities and Lucide icons (`components/<id>/`, generated). The others are the kit's own, on PrimeVue's components where one fits and on the kit's parts where PrimeVue's DOM cannot give ours: `calendar-primitives/` and `tabs-primitives/`, the last on `roving.ts` (reka-ui's roving focus: one tab stop, the arrows between the items). Where PrimeVue's component takes a model (a Select's options, a Menu's model), our parts inside it (SelectItem, DropdownMenuItem…) register through `collect.ts` and render nothing; PrimeVue draws each with our classes and the part's own slot.
+Each component is PrimeVue's: `AisCheckbox` is PrimeVue's `Checkbox`, `AisSelect…` PrimeVue's `Select`, `AisDialog…` PrimeVue's `Dialog`. Our look comes from its `pt` (our classes and `data-slot`s on its parts, `unstyled` where AisPreset's own styles would get in the way), AisPreset and `theme.css`; our API sits on top, mapped onto PrimeVue's props, models and events. Where PrimeVue's component takes a model (a Select's options, a Menu's model, a Breadcrumb's items), our parts inside it (SelectItem, DropdownMenuItem…) register through `collect.ts` and render nothing; PrimeVue draws each with our classes and the part's own slot. Only what PrimeVue has no counterpart for is our markup (Empty, Field, Item, Kbd, Label, Spinner, StatusLabel, Table, Sidebar), with the kit's colour utilities and Lucide icons (`components/<id>/`, generated from ours where it is markup alone).
+
+Where PrimeVue's DOM or behaviour cannot be ours (its keyboard model in menus and lists, its ARIA where ours has `data-state`, its overlays closing when a desktop window is resized), the kit keeps PrimeVue's way: `scripts/primevue-parity/known.mjs` lists each such difference with its reason, and the parity check fails on everything else.
+
+### reka-ui left
+
+None: no file of the kit imports reka-ui or a copy of its parts, and `scripts/check-primevue-kit.mjs` (run by `npm test`) fails when one does without a row here.
+
+| File | Why |
+| --- | --- |
 
 ### API map
 
@@ -66,7 +75,8 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | Ours | The kit | Built on |
 | --- | --- | --- |
 | `ui/<id>` component `X` | `AisX` | |
-| `ui/button`, `empty`, `field`, `item`, `kbd`, `spinner`, `table` | the same markup | generated |
+| `ui/button` | `AisButton` | PrimeVue `Button` (`as`, and `asChild` through PrimeVue's own) |
+| `ui/empty`, `field`, `item`, `kbd`, `label`, `spinner`, `status-label`, `table` | the same markup | our markup, generated (no PrimeVue counterpart; Spinner is a Lucide icon, ours' Table is markup where PrimeVue's DataTable is data) |
 | `ui/sidebar` | the same markup | generated, on the kit's `AisSheet` (a phone's sidebar), `AisTooltip`, `AisButton`, `AisInput`, `AisSeparator` and `AisSkeleton` |
 | `ui/chart` | `AisChart…`, and Unovis' `VisTooltip` and `VisCrosshair` as `AisChartTooltip` and `AisChartCrosshair` | Unovis, as ours (generated): ours takes Unovis' components in its slots and PrimeVue's `Chart` is a Chart.js configuration, so the two cannot share an API |
 | `ui/carousel` | `AisCarousel…` (`opts.loop`, `slidesToScroll` and `startIndex`; `init-api` and the slot's `carouselApi` with Embla's `scrollPrev`, `scrollNext`, `scrollTo`, `canScrollPrev`, `canScrollNext`, `selectedScrollSnap`, `scrollSnapList`, `on` and `off`) | PrimeVue `Carousel`: our items are its value (`collect.ts`), Previous and Next its navigators; the slides shown come from the items' width; Embla's other options and its `plugins` have no PrimeVue counterpart |
@@ -88,16 +98,15 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | `ui/switch`, `slider`, `progress`, `avatar`, `toggle` | `AisSwitch`, `AisSlider`, `AisProgress`, `AisAvatar…`, `AisToggle` | PrimeVue `ToggleSwitch`, `Slider`, `ProgressBar`, `Avatar`, `ToggleButton` |
 | `ui/select`, `popover`, `tooltip` | `AisSelect…`, `AisPopover…`, `AisTooltip…` | PrimeVue `Select`, `Popover` (placed by PrimeVue: at the trigger's start edge), the `v-tooltip` directive on the trigger (TooltipContent's content as its value) |
 | `ui/dropdown-menu`, `context-menu` | `AisDropdownMenu…`, `AisContextMenu…` | PrimeVue `Menu` as a popup (`TieredMenu` with a submenu), `ContextMenu` |
-| `ui/label` | `AisLabel` | the kit's own (reka-ui's DOM) |
 | `ui/tree` | `AisTree…` (the slot's `flattenItems` and `AisTreeItem` rows, as ours) | PrimeVue `Tree`: our items are its nodes, each row drawn by its part (`collect.ts`); checkbox selection with `multiple`, `propagate-select` and `bubble-select` |
 | `ui/stepper` | `AisStepper…` | PrimeVue `Stepper`, a `Step` per item (its header our trigger); ours' arrow keys and reachable steps |
 | `ui/sonner`: `Toaster`, and `toast()` from `vue-sonner` | `AisToaster`, `toast()` from the kit | PrimeVue `Toast`; a PrimeVue `useToast().add()` shows the same |
 | `blocks/X.vue` | `AisX` | generated from the block on the kit's components (`AisBrandLoader`, `AisBrandLogo`, `AisConfirmDialog`, `AisConfirmHost`, `AisInspectionGrid`, `AisLogTerminal`, `AisLoginPage`, `AisPageLayout`) |
 | `blocks/confirm.ts`: `useConfirm().ask()` | `useConfirm().ask()` from the kit | `AisConfirmHost` |
-| `blocks/TopBar.vue` | `AisTopBar` (also `#brand` and `#nav`, the kit's first names for `#logo` and the default slot) | |
-| `blocks/FigureCards.vue` | `AisFigureCards`, and `AisFigureCard` for one figure with `#label`, `#value` and content | the kit's `AisCard` |
-| the `PageLayout` header | `AisPageHeader` (`compact` for a header that sticks) | |
-| `StatusLabel` | `AisStatusLabel` | |
+| `blocks/TopBar.vue` | `AisTopBar` (also `#brand` and `#nav`, the kit's first names for `#logo` and the default slot) | our markup with the kit's `AisSeparator` (PrimeVue `Divider`) |
+| `blocks/FigureCards.vue` | `AisFigureCards`, and `AisFigureCard` for one figure with `#label`, `#value` and content | the kit's `AisCard` (PrimeVue `Card`) and `AisSkeleton` |
+| the `PageLayout` header | `AisPageHeader` (`compact` for a header that sticks) | our markup |
+| `StatusLabel` | `AisStatusLabel` | our markup |
 
 `node packages/design/primevue/to-primevue.mjs Example.vue` prints an example of ours written with the kit: the same file, its imports and tags renamed.
 
@@ -126,7 +135,7 @@ A screen that keeps PrimeVue's own components gets our look from AisPreset. What
 | `Tooltip` | `v-tooltip` |
 | `toast()` | `useToast().add()` |
 
-`packages/vue-themes/migration/primevue.json` maps the rest, prop by prop, both ways. A `Tag` with severity `success`, `warn` or `danger` is drawn as a StatusLabel; Message and Toast `secondary` and `contrast` are the default Alert and the one toast look. Notices and confirmations can also be PrimeVue's `ToastService` and `ConfirmationService`. What stays apart from ours, measured: a radio's dot and a tooltip's arrow are PrimeVue's elements, the select list marks the chosen option with a check drawn in CSS, and a table's columns size to PrimeVue's layout.
+`packages/vue-themes/migration/primevue.json` maps the rest, prop by prop, both ways. A `Tag` with severity `success`, `warn` or `danger` is drawn as a StatusLabel; Message and Toast `secondary` and `contrast` are the default Alert and the one toast look. Notices and confirmations can also be PrimeVue's `ToastService` and `ConfirmationService`. What stays apart from ours, measured (`RAW_KNOWN` in the parity check, with the reasons): a radio's dot and a tooltip's arrow are PrimeVue's elements, the select list marks the chosen option with a check drawn in CSS, a MultiSelect lays its chips in its own label, a disabled Button has no hover, and a table's columns size to PrimeVue's layout. The kit's components have none of these: they are PrimeVue's with our parts in their slots.
 
 ## Icons
 
