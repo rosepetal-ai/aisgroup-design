@@ -82,7 +82,8 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | `ui/switch`, `slider`, `progress`, `avatar`, `toggle` | `AisSwitch`, `AisSlider`, `AisProgress`, `AisAvatar…`, `AisToggle` | PrimeVue `ToggleSwitch`, `Slider`, `ProgressBar`, `Avatar`, `ToggleButton` |
 | `ui/select`, `popover`, `tooltip` | `AisSelect…`, `AisPopover…`, `AisTooltip…` | PrimeVue `Portal` and the kit's placement (`floating.ts`) |
 | `ui/dropdown-menu`, `context-menu` | `AisDropdownMenu…`, `AisContextMenu…` | `menu/` |
-| `ui/label`, `stepper`, `tree` | `AisLabel`, `AisStepper…`, `AisTree…` | the kit's own (reka-ui's DOM, keys and values) |
+| `ui/label`, `tree` | `AisLabel`, `AisTree…` | the kit's own (reka-ui's DOM, keys and values) |
+| `ui/stepper` | `AisStepper…` | PrimeVue `Stepper`, a `Step` per item (its header our trigger); ours' arrow keys and reachable steps |
 | `ui/sonner`: `Toaster`, and `toast()` from `vue-sonner` | `AisToaster`, `toast()` from the kit | PrimeVue `Toast`; a PrimeVue `useToast().add()` shows the same |
 | `blocks/X.vue` | `AisX` | generated from the block on the kit's components (`AisBrandLoader`, `AisBrandLogo`, `AisConfirmDialog`, `AisConfirmHost`, `AisInspectionGrid`, `AisLogTerminal`, `AisLoginPage`, `AisPageLayout`) |
 | `blocks/confirm.ts`: `useConfirm().ask()` | `useConfirm().ask()` from the kit | `AisConfirmHost` |

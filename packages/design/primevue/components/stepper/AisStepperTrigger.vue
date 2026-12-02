@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// The step's button: a press goes to it when it can be reached; Enter or Space too, and the arrows move between steps.
+// The step's button: PrimeVue's Step header (its id and aria-controls), our button. A press goes to the step through
+// PrimeVue's Step when it can be reached, Enter or Space too; the arrows move between steps, as ours.
 import { onBeforeUnmount, onMounted, ref, type HTMLAttributes } from 'vue'
 import { cn } from '../../../lib/utils'
 import { classes } from '../classes'
@@ -16,7 +17,7 @@ onMounted(() => {
 onBeforeUnmount(() => (root.triggers.value = root.triggers.value.filter((t) => t !== el.value)))
 function down(e: MouseEvent) {
   if (e.button !== 0 || item.disabled.value) return
-  if (item.reachable.value && !e.ctrlKey) return root.go(item.step.value)
+  if (item.reachable.value && !e.ctrlKey) return item.activate()
   e.preventDefault()
 }
 function key(e: KeyboardEvent) {
@@ -24,7 +25,7 @@ function key(e: KeyboardEvent) {
   if (!['Enter', ' ', ...arrows].includes(e.key)) return
   e.preventDefault()
   if (item.disabled.value) return
-  if ((e.key === 'Enter' || e.key === ' ') && !e.ctrlKey && !e.shiftKey) root.go(item.step.value)
+  if ((e.key === 'Enter' || e.key === ' ') && !e.ctrlKey && !e.shiftKey && item.reachable.value) item.activate()
   if (!arrows.includes(e.key)) return
   const vertical = root.orientation.value === 'vertical'
   if (vertical ? e.key === 'ArrowLeft' || e.key === 'ArrowRight' : e.key === 'ArrowUp' || e.key === 'ArrowDown') return
@@ -39,6 +40,8 @@ function key(e: KeyboardEvent) {
 <template>
   <button
     ref="el"
+    :id="item.header.value.id as string"
+    :aria-controls="item.header.value['aria-controls'] as string"
     type="button"
     :data-state="item.state.value"
     :disabled="item.disabled.value || !item.reachable.value || undefined"

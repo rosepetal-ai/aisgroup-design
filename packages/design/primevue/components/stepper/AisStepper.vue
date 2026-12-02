@@ -1,6 +1,9 @@
 <script setup lang="ts">
-// The package's Stepper: the steps of a task in order, v-model the current one (from 1). `linear` (by default) lets a
-// step be reached only once the one before it is. The slot gets reka-ui's helpers: nextStep, prevStep, goToStep…
+// The package's Stepper on PrimeVue's Stepper (unstyled): its root is ours (role group), v-model the current step
+// (from 1) as its value, and each AisStepperItem one of its Steps. `linear` (by default) lets a step be reached only
+// once the one before it is, as ours (PrimeVue's linear would close every step but the current one). The slot gets
+// reka-ui's helpers: nextStep, prevStep, goToStep…
+import Stepper from 'primevue/stepper'
 import { computed, ref, toRef, type HTMLAttributes } from 'vue'
 import { cn } from '../../../lib/utils'
 import { classes } from '../classes'
@@ -33,7 +36,7 @@ function goToStep(to: number) {
 }
 const next = computed(() => (step.value < total.value ? triggers.value[step.value] : null))
 const prev = computed(() => (step.value > 1 ? triggers.value[step.value - 2] : null))
-provideStepper({ step, go: (v) => (step.value = v), linear: toRef(props, 'linear'), orientation: toRef(props, 'orientation'), dir: toRef(props, 'dir'), triggers })
+provideStepper({ step, linear: toRef(props, 'linear'), orientation: toRef(props, 'orientation'), dir: toRef(props, 'dir'), triggers })
 const C = classes['stepper/Stepper']
 const helpers = computed(() => ({
   modelValue: step.value,
@@ -52,9 +55,14 @@ defineExpose({ goToStep, nextStep: () => goToStep(step.value + 1), prevStep: () 
 </script>
 
 <template>
-  <div role="group" aria-label="progress" :dir="dir" :data-linear="linear ? '' : undefined" :data-orientation="orientation" :class="cn(C[0], props.class)">
+  <Stepper
+    unstyled
+    :value="step"
+    :pt="{ root: { role: 'group', 'aria-label': 'progress', dir, 'data-linear': linear ? '' : undefined, 'data-orientation': orientation, class: cn(C[0], props.class) } }"
+    @update:value="(v: string | number) => (step = Number(v))"
+  >
     <slot v-bind="helpers" />
     <!-- reka-ui's announcement of the current step, for screen readers -->
     <div aria-live="polite" aria-atomic="true" role="status" style="transform: translateX(-100%); position: absolute; pointer-events: none; opacity: 0; margin: 0px">Step {{ step }} of {{ total }}</div>
-  </div>
+  </Stepper>
 </template>

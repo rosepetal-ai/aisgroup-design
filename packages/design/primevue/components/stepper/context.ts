@@ -5,7 +5,6 @@ import { createContext } from '../primitive'
 
 export const [useStepper, provideStepper] = createContext<{
   step: Ref<number>
-  go: (step: number) => void
   linear: Ref<boolean>
   orientation: Ref<'horizontal' | 'vertical'>
   dir: Ref<'ltr' | 'rtl'>
@@ -19,4 +18,7 @@ export const [useStepperItem, provideStepperItem] = createContext<{
   reachable: ComputedRef<boolean>
   titleId: string
   descriptionId: string
+  /** PrimeVue's Step: the attributes of its header (our trigger) and what goes to the step */
+  header: ComputedRef<Record<string, unknown>>
+  activate: () => void
 }>('AisStepperItem')
