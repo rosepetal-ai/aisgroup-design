@@ -83,7 +83,8 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 | `ui/switch`, `slider`, `progress`, `avatar`, `toggle` | `AisSwitch`, `AisSlider`, `AisProgress`, `AisAvatar…`, `AisToggle` | PrimeVue `ToggleSwitch`, `Slider`, `ProgressBar`, `Avatar`, `ToggleButton` |
 | `ui/select`, `popover`, `tooltip` | `AisSelect…`, `AisPopover…`, `AisTooltip…` | PrimeVue `Select`, `Popover` (placed by PrimeVue: at the trigger's start edge), the `v-tooltip` directive on the trigger (TooltipContent's content as its value) |
 | `ui/dropdown-menu`, `context-menu` | `AisDropdownMenu…`, `AisContextMenu…` | PrimeVue `Menu` as a popup (`TieredMenu` with a submenu), `ContextMenu` |
-| `ui/label`, `tree` | `AisLabel`, `AisTree…` | the kit's own (reka-ui's DOM, keys and values) |
+| `ui/label` | `AisLabel` | the kit's own (reka-ui's DOM) |
+| `ui/tree` | `AisTree…` (the slot's `flattenItems` and `AisTreeItem` rows, as ours) | PrimeVue `Tree`: our items are its nodes, each row drawn by its part (`collect.ts`); checkbox selection with `multiple`, `propagate-select` and `bubble-select` |
 | `ui/stepper` | `AisStepper…` | PrimeVue `Stepper`, a `Step` per item (its header our trigger); ours' arrow keys and reachable steps |
 | `ui/sonner`: `Toaster`, and `toast()` from `vue-sonner` | `AisToaster`, `toast()` from the kit | PrimeVue `Toast`; a PrimeVue `useToast().add()` shows the same |
 | `blocks/X.vue` | `AisX` | generated from the block on the kit's components (`AisBrandLoader`, `AisBrandLogo`, `AisConfirmDialog`, `AisConfirmHost`, `AisInspectionGrid`, `AisLogTerminal`, `AisLoginPage`, `AisPageLayout`) |
