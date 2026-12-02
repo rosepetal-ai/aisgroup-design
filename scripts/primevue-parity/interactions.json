@@ -1,6 +1,6 @@
 {
  "number-field/01-quantity": [
-  {"focus": "[data-slot=number-field-input]"},
+  {"focus": "main input"},
   {"key": "ArrowUp"},
   {"key": "ArrowUp"},
   {"key": "ArrowDown"},
@@ -10,12 +10,12 @@
   {"key": "Control+a"},
   {"type": "12"},
   {"key": "Tab"},
-  {"click": "[data-slot=number-field-increment]"},
-  {"click": "[data-slot=number-field-decrement]"},
-  {"click": "[data-slot=number-field-decrement]"}
+  {"click": "[data-slot=increment]"},
+  {"click": "[data-slot=decrement]"},
+  {"click": "[data-slot=decrement]"}
  ],
  "number-field/02-formats": [
-  {"focus": "[data-slot=number-field-input]"},
+  {"focus": "main input"},
   {"key": "Control+a"},
   {"type": "1234.5"},
   {"key": "Tab"},
@@ -60,7 +60,7 @@
   {"click": "[role=treeitem] >> nth=0"}
  ],
  "tags-input/01-keywords": [
-  {"click": "[data-slot=tags-input-input]"},
+  {"click": "main input"},
   {"type": "ripe"},
   {"key": "Enter"},
   {"type": "bruise,"},
@@ -72,7 +72,7 @@
   {"key": "ArrowRight"}
  ],
  "combobox/01-searchable": [
-  {"click": "[data-slot=combobox-input]"},
+  {"click": "[data-slot=combobox-anchor] input"},
   {"type": "re"},
   {"key": "ArrowDown"},
   {"key": "ArrowDown"},
@@ -106,9 +106,9 @@
  "pagination/01-numbered": [
   {"click": "[data-slot=pagination-next]"},
   {"click": "[data-slot=pagination-next]"},
-  {"click": "[data-slot=pagination-link] >> nth=-1"},
+  {"click": "[data-slot=pagination-item] >> nth=-1"},
   {"click": "[data-slot=pagination-previous]"},
-  {"click": "[data-slot=pagination-link] >> nth=0"}
+  {"click": "[data-slot=pagination-item] >> nth=0"}
  ],
  "stepper/01-wizard": [
   {"focus": "[data-slot=stepper-trigger]"},

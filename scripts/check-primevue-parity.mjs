@@ -242,7 +242,7 @@ function snapshot() {
   const name = (e) => `${e.tagName.toLowerCase()}[${e.getAttribute('data-slot') ?? e.getAttribute('role') ?? ''}]`
   const a = document.activeElement
   return {
-    focus: !a || a === document.body ? 'body' : `${name(a)} ${(a.value ?? a.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40)}`,
+    focus: !a || a === document.body ? 'body' : `${name(a)} ${(typeof a.value === 'string' ? a.value : a.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40)}`,
     states: [...document.querySelectorAll('[data-slot]')]
       .filter(vis)
       .map((e) => [e.getAttribute('data-slot'), ...keys.filter((k) => e.hasAttribute(k)).map((k) => `${k}=${e.getAttribute(k)}`)])
@@ -523,6 +523,11 @@ for (const [ex, steps] of Object.entries(INTERACTIONS)) {
     const a = res.ours[i] ?? {}, b = res.prime[i] ?? {}
     for (const k of ['error', 'focus', 'states', 'values', 'text']) {
       if (a[k] === undefined && b[k] === undefined) continue
+      // a step that fails in both kits proves nothing: it fails the check
+      if (k === 'error') {
+        rows.push({ label: `${ex} step ${i + 1} ${JSON.stringify(step)}`, slot: k, d: [`${a.error ?? 'ok'} → ${b.error ?? 'ok'}`] })
+        continue
+      }
       const [x, y] = [JSON.stringify(a[k]), JSON.stringify(b[k])]
       rows.push({ label: `${ex} step ${i + 1} ${JSON.stringify(step)}`, slot: k, d: x === y ? [] : [`${x} → ${y}`] })
     }
