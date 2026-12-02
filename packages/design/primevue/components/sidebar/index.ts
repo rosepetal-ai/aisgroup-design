@@ -14,6 +14,7 @@ export interface SidebarProps {
   mobileDescription?: string
 }
 
+export { default as AisSidebar } from './AisSidebar.vue'
 export { default as AisSidebarContent } from './AisSidebarContent.vue'
 export { default as AisSidebarFooter } from './AisSidebarFooter.vue'
 export { default as AisSidebarGroup } from './AisSidebarGroup.vue'
@@ -26,6 +27,7 @@ export { default as AisSidebarInset } from './AisSidebarInset.vue'
 export { default as AisSidebarMenu } from './AisSidebarMenu.vue'
 export { default as AisSidebarMenuAction } from './AisSidebarMenuAction.vue'
 export { default as AisSidebarMenuBadge } from './AisSidebarMenuBadge.vue'
+export { default as AisSidebarMenuButton } from './AisSidebarMenuButton.vue'
 export { default as AisSidebarMenuItem } from './AisSidebarMenuItem.vue'
 export { default as AisSidebarMenuSkeleton } from './AisSidebarMenuSkeleton.vue'
 export { default as AisSidebarMenuSub } from './AisSidebarMenuSub.vue'
@@ -43,7 +45,7 @@ export const sidebarMenuButtonVariants = cva(
     variants: {
       variant: {
         default: 'hover:bg-ais-sidebar-accent hover:text-ais-sidebar-accent-foreground',
-        outline: 'bg-ais-background hover:bg-ais-sidebar-accent hover:text-ais-sidebar-accent-foreground shadow-[0_0_0_1px_var(--sidebar-border)] hover:shadow-[0_0_0_1px_var(--sidebar-accent)]',
+        outline: 'bg-ais-background hover:bg-ais-sidebar-accent hover:text-ais-sidebar-accent-foreground shadow-[0_0_0_1px_var(--ais-sidebar-border)] hover:shadow-[0_0_0_1px_var(--ais-sidebar-accent)]',
       },
       size: {
         default: 'h-8 text-sm',
