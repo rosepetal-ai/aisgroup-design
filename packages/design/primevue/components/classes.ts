@@ -147,6 +147,12 @@ export const classes: Record<string, string[]> = {
   'empty/Empty': [
     "gap-4 p-12 flex w-full min-w-0 flex-1 flex-col items-center justify-center text-center text-balance"
   ],
+  'file-upload/FileUpload': [
+    "border p-8 transition-colors data-dragging:border-ais-ring data-dragging:bg-ais-muted data-disabled:opacity-50",
+    "size-6 text-ais-muted-foreground",
+    "text-base",
+    "sr-only"
+  ],
   'input/Input': [
     "dark:bg-ais-input/30 border-ais-input focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 h-9 rounded-md border bg-ais-background px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-ais-foreground placeholder:text-ais-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
   ],
