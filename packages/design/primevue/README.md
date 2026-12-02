@@ -1,6 +1,6 @@
 # The PrimeVue kit
 
-Our design for an app that stays on PrimeVue 4: a PrimeVue preset, the Tailwind theme, Lucide icons and our blocks built on PrimeVue components. An app on PrimeVue keeps PrimeVue; this kit is how it takes the AIS Group guide, never a step towards replacing it with the shadcn-vue components of this package.
+Our design for an app that stays on PrimeVue 4: a PrimeVue preset, the Tailwind theme, Lucide icons and every component and block of this package built on PrimeVue. An app on PrimeVue keeps PrimeVue; this kit is how it takes the AIS Group guide, never a step towards replacing it with the shadcn-vue components of this package.
 
 ```bash
 npm install @aisgroup/design primevue@^4 @primeuix/themes@^2 lucide-static
@@ -36,31 +36,85 @@ Put `.dark` on `<html>` in dark mode: PrimeVue, the roles and Tailwind's `dark:`
 
 | File | What it is |
 | --- | --- |
-| `theme/preset.ts` | `AisPreset`: Aura with the guide's official PrimeVue adapter (8 px controls, 12 px dialogs) and each component measured on its counterpart in this package |
+| `theme/preset.ts` | `AisPreset`: Aura with the guide's official PrimeVue adapter, each component measured on its counterpart in this package |
 | `theme.css` | The app's import: the roles, the `dark:` variant on `.dark`, the top bar buttons (`.ais-topbar`) and the separator between items on a line (`.ais-separator`) |
 | `theme/tokens.css` | Generated: the roles `--ais-*` in light and dark, their utilities (`bg-ais-card`, `text-ais-muted-foreground`, `border-ais-border`) and the brand scales (`bg-ais-blue-700`) |
 | `theme/palette.ts` | Generated: the blue and neutral scales the preset gives PrimeVue (`primary`, `surface`) |
 | `icons/ais-icons.mjs` | Writes the icon CSS the app uses and migrates PrimeIcons to Lucide |
 | `icons/primeicons-to-lucide.json` | Generated: the official PrimeIcons to Lucide map (`design_code kind=migration name=icons`) |
-| `components/` | Our blocks built on PrimeVue |
+| `components/` | Every component and block of this package as `Ais<Name>`, built on PrimeVue |
+| `to-primevue.mjs` | Writes the components and blocks that need no behaviour of their own from ours (`--components`), and turns an example of ours into the kit's (`node to-primevue.mjs Example.vue`) |
 
-The generated files come from `packages/design/styles.css` and the icon migration map: `node packages/vue-themes/generate.mjs` writes them and `--check` (run by the build) fails when they drift. Never edit them by hand.
+The generated files come from `packages/design/styles.css`, the icon migration map and this package's components: `node packages/vue-themes/generate.mjs` and `node packages/design/primevue/to-primevue.mjs --components` write them, and `--check` (run by `npm test`) fails when they drift. Never edit them by hand: a file the kit writes itself has no «Generated» header.
 
-## Blocks
+## Components and blocks
 
-They use only PrimeVue, Vue and the `*-ais-*` utilities.
+Each component and block of this package is in the kit under its name with `Ais` in front, from `@aisgroup/design/primevue`, with the same props, slots, events and variants. An app built with the kit is written as one built with ours, and looks the same: `npm test` runs `scripts/check-primevue-parity.mjs`, which renders every example of the guide with both and fails on any difference in size, colour, type, radius, border, shadow, focus ring or icon, in light and dark, at 1440 and 390 px, open states included.
 
-| Block | Counterpart in this package | What it does |
+```vue
+<script setup lang="ts">
+import { AisButton, AisDialog, AisDialogContent, AisDialogTrigger, useConfirm, toast } from '@aisgroup/design/primevue'
+</script>
+```
+
+A component of ours whose markup needs no behaviour library is copied as it is, with the kit's colour utilities and Lucide icons (`components/<id>/`, generated). The others are the kit's own, on PrimeVue's components where one fits and on the kit's parts where PrimeVue's DOM cannot give ours: `listbox/` (Listbox and Combobox), `menu/` (DropdownMenu and ContextMenu), `calendar-primitives/` and `navigation-menu-primitives/`.
+
+### API map
+
+Ours on the left, the kit on the right. Every prop, slot and event of ours keeps its name and type.
+
+| Ours | The kit | Built on |
 | --- | --- | --- |
-| `AisTopBar` | `TopBar` | The 52 px bar: `#brand`, `#nav`, `#actions`, with round text buttons |
-| `AisPageHeader` | the `PageLayout` header | 24 px title, `#status`, `#description`, `#actions`; `compact` for a sticky header |
-| `AisEmpty` | `Empty` | An empty state with no box: icon, title, description and actions |
-| `AisFigureCard`, `AisFigureCards` | `figure-cards` | The figures of a summary on PrimeVue's `Card` |
-| `AisStatusLabel` | `StatusLabel` | Status as an icon in the tone and a muted word |
-| `AisLoginPage` | `LoginPage` | Sign-in: brand panel (`#panel-art`, by default `AisInspectionGrid`), `#controls`, `#mark`, a default PrimeVue form or the app's own in `#form`, `#legal`, `#footer` |
-| `AisInspectionGrid` | `InspectionGrid` | The animated inspection grid of the login panel |
+| `ui/<id>` component `X` | `AisX` | |
+| `ui/alert`, `badge`, `breadcrumb`, `button`, `card`, `empty`, `field`, `input`, `input-group`, `item`, `kbd`, `skeleton`, `spinner`, `table`, `textarea`, `timeline` | the same markup | generated |
+| `ui/carousel` (Embla), `chart` (Unovis), `data-table` (TanStack), `sidebar`, `file-upload` | the same markup and data libraries | generated |
+| `ui/calendar`, `range-calendar`, `date-picker` | the same markup | generated on `calendar-primitives/`, the picker on `AisPopover` |
+| `ui/combobox`, `command`, `multi-select` | the same markup | generated on `listbox/`; Command's dialog on `AisDialog` |
+| `ui/navigation-menu` | the same markup | generated on `navigation-menu-primitives/` |
+| `ui/dialog`, `alert-dialog` | `AisDialog…`, `AisAlertDialog…` | PrimeVue `Dialog` |
+| `ui/sheet` | `AisSheet…` (`side`) | PrimeVue `Drawer` (`position`) |
+| `ui/pagination` | `AisPagination…` (v-model:page from 1, `total`, `itemsPerPage`, `siblingCount`, `showEdges`) | PrimeVue `Paginator` |
+| `ui/tabs` | `AisTabs…` (`TabsList` `variant` default, a segmented track, line or nav) | PrimeVue `Tabs`, `TabList`, `Tab`, `TabPanel` |
+| `ui/checkbox`, `radio-group`, `switch`, `slider`, `progress`, `avatar`, `toggle`, `toggle-group` | `AisCheckbox`, `AisRadioGroup…`, `AisSwitch`, `AisSlider`, `AisProgress`, `AisAvatar…`, `AisToggle`, `AisToggleGroup…` | PrimeVue `Checkbox`, `RadioButton`, `ToggleSwitch`, `Slider`, `ProgressBar`, `Avatar`, `ToggleButton` |
+| `ui/select`, `popover`, `tooltip` | `AisSelect…`, `AisPopover…`, `AisTooltip…` | PrimeVue `Portal` and the kit's placement (`floating.ts`) |
+| `ui/dropdown-menu`, `context-menu` | `AisDropdownMenu…`, `AisContextMenu…` | `menu/` |
+| `ui/collapsible`, `label`, `separator`, `number-field`, `pin-input`, `scroll-area`, `stepper`, `tags-input`, `tree` | `AisCollapsible…`, `AisLabel`, `AisSeparator`, `AisNumberField…`, `AisPinInput…`, `AisScrollArea`, `AisStepper…`, `AisTagsInput…`, `AisTree…` | the kit's own (reka-ui's DOM, keys and values) |
+| `ui/sonner`: `Toaster`, and `toast()` from `vue-sonner` | `AisToaster`, `toast()` from the kit | PrimeVue `Toast`; a PrimeVue `useToast().add()` shows the same |
+| `blocks/X.vue` | `AisX` | generated from the block on the kit's components (`AisBrandLoader`, `AisBrandLogo`, `AisConfirmDialog`, `AisConfirmHost`, `AisInspectionGrid`, `AisLogTerminal`, `AisLoginPage`, `AisPageLayout`) |
+| `blocks/confirm.ts`: `useConfirm().ask()` | `useConfirm().ask()` from the kit | `AisConfirmHost` |
+| `blocks/TopBar.vue` | `AisTopBar` (also `#brand` and `#nav`, the kit's first names for `#logo` and the default slot) | |
+| `blocks/FigureCards.vue` | `AisFigureCards`, and `AisFigureCard` for one figure with `#label`, `#value` and content | the kit's `AisCard` |
+| the `PageLayout` header | `AisPageHeader` (`compact` for a header that sticks) | |
+| `StatusLabel` | `AisStatusLabel` | |
 
-Everything else is a PrimeVue component, which AisPreset already gives our measures: 36 px controls, line Tabs, flat cards with a border, the dialog's grey header band and full-width footer, the toast and the tooltip. A `Tag` with severity `success`, `warn` or `danger` is drawn as a StatusLabel. Notices and confirmations are PrimeVue's `ToastService` and `ConfirmationService`. A block this kit lacks is composed from PrimeVue components and the `ais-*` utilities, following the block's example in the guide.
+`node packages/design/primevue/to-primevue.mjs Example.vue` prints an example of ours written with the kit: the same file, its imports and tags renamed.
+
+### Plain PrimeVue
+
+A screen that keeps PrimeVue's own components gets our look from AisPreset. What each takes, measured on the review's page (`scripts/primevue-parity/raw/`):
+
+| Ours | PrimeVue with AisPreset |
+| --- | --- |
+| `Button` (`variant` default, secondary, outline, ghost, destructive, link; `size` sm, lg, icon) | `Button` (no severity, `severity="secondary"`, `outlined`, `text`, `severity="danger"`, `link`; `size` small, large, `icon` only) |
+| `Button` with `Spinner` and `disabled` | `Button loading` |
+| `Input`, `Textarea`, `SelectTrigger` | `InputText`, `Textarea`, `Select` |
+| `MultiSelect` | `MultiSelect display="chip"` |
+| `Checkbox`, `RadioGroupItem`, `Switch` | `Checkbox binary`, `RadioButton`, `ToggleSwitch` |
+| `DatePicker` | `DatePicker show-icon` |
+| `Tabs` (line) | `Tabs`, `TabList`, `Tab` |
+| `Card`, `CardTitle` | `Card` with `#title` |
+| `Badge` (default, secondary, outline) | `Tag` (no severity, `severity="secondary"`, `severity="contrast"`) |
+| `StatusLabel` (success, warning) | `Tag severity="success"` and `"warn"` |
+| `Alert` (info, success, warning, destructive) with `AlertTitle` | `Message` (`severity` info, success, warn, error) with the title in `<b>` |
+| `Table` with `Pagination` | `DataTable paginator`, `Paginator` |
+| `Skeleton`, `Breadcrumb`, `Avatar`, `Progress` | `Skeleton`, `Breadcrumb`, `Avatar shape="circle"`, `ProgressBar` |
+| `Dialog` with its footer | `Dialog modal` with Cancel as a `text` Button and the action |
+| `Sheet` | `Drawer position="right"` |
+| `DropdownMenu` | `Menu popup` |
+| `Tooltip` | `v-tooltip` |
+| `toast()` | `useToast().add()` |
+
+`packages/vue-themes/migration/primevue.json` maps the rest, prop by prop, both ways. A `Tag` with severity `success`, `warn` or `danger` is drawn as a StatusLabel; Message and Toast `secondary` and `contrast` are the default Alert and the one toast look. Notices and confirmations can also be PrimeVue's `ToastService` and `ConfirmationService`. What stays apart from ours, measured: a radio's dot and a tooltip's arrow are PrimeVue's elements, the select list marks the chosen option with a check drawn in CSS, and a table's columns size to PrimeVue's layout.
 
 ## Icons
 
