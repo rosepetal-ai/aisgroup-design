@@ -33,11 +33,17 @@ useOutside(
     ;(ctx.trigger.value as HTMLElement | undefined)?.focus()
   },
 )
-watch(ctx.open, async (open) => {
+// as reka-ui's FocusScope: on open the focus goes in, unless it is there already (a calendar's initial-focus day); on
+// close it goes back to the trigger, unless it moved to something else outside
+watch(ctx.open, async (open, was) => {
   await nextTick()
+  if (!open && was === undefined) return
   const e = new Event(open ? 'openAutoFocus' : 'closeAutoFocus', { cancelable: true })
-  emit(open ? 'openAutoFocus' : 'closeAutoFocus', e)
-  if (open && !e.defaultPrevented) (firstTabbable(el.value) ?? el.value)?.focus({ preventScroll: true })
+  if (open) emit('openAutoFocus', e)
+  else emit('closeAutoFocus', e)
+  if (e.defaultPrevented) return
+  if (open && !el.value?.contains(document.activeElement)) (firstTabbable(el.value) ?? el.value)?.focus({ preventScroll: true })
+  if (!open && (!document.activeElement || document.activeElement === document.body)) (ctx.trigger.value as HTMLElement | undefined)?.focus({ preventScroll: true })
 }, { immediate: true })
 </script>
 
