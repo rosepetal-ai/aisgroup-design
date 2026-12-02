@@ -144,7 +144,7 @@ const svgSelectors = (code) =>
     .replace(/(?<=[\s'"`])([\w-]*:)?peer-disabled:([^\s'"`]+)/g, (all, pre = '') => `${all} ${pre}peer-data-disabled:${all.slice(all.indexOf('peer-disabled:') + 14)}`)
 
 // reka-ui's helpers and parts that have a kit or Vue counterpart, and where it is
-const REKA = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['ListboxRoot', 'ListboxContent', 'ListboxItem', 'ListboxGroup', 'ListboxGroupLabel', 'ListboxFilter', 'useFilter', ...'Anchor Cancel Content Empty Group Input Item ItemIndicator Label Portal Root Separator Trigger Viewport'.split(' ').map((p) => `Combobox${p}`)].map((n) => [n, '../listbox'])), ...Object.fromEntries(['Root', 'Header', 'Heading', 'Grid', 'GridHead', 'GridBody', 'GridRow', 'HeadCell', 'Cell', 'CellTrigger', 'Prev', 'Next'].flatMap((p) => [`Calendar${p}`, `RangeCalendar${p}`]).map((n) => [n, '../calendar-primitives'])), ...Object.fromEntries('Root List Item Trigger Content Link Viewport Indicator'.split(' ').map((p) => [`NavigationMenu${p}`, '../navigation-menu-primitives'])) }
+const REKA = { Primitive: '../primitive', PrimitiveProps: '../primitive', createContext: '../primitive', useId: '../primitive', useForwardProps: '../primitive', useForwardPropsEmits: '../primitive', Separator: '../primitive', TooltipProvider: '../tooltip', ...Object.fromEntries(['Root', 'Header', 'Heading', 'Grid', 'GridHead', 'GridBody', 'GridRow', 'HeadCell', 'Cell', 'CellTrigger', 'Prev', 'Next'].flatMap((p) => [`Calendar${p}`, `RangeCalendar${p}`]).map((n) => [n, '../calendar-primitives'])) }
 
 export function toAisComponent(source, file) {
   const ts = file.endsWith('.ts')
@@ -171,7 +171,7 @@ export function toAisComponent(source, file) {
       return "import { lucide } from '../lucide'"
     })
     // another component of ours, or one of its folder's index ('.'): its Ais counterpart under the same local name
-    .replace(/import\s*\{([^}]*)\}\s*from\s*(['"])(\.|\.\.\/(?!(?:primitive|lucide|listbox|[\w-]+-primitives)['"])[\w-]+)\2/g, (_, names, q, spec) => {
+    .replace(/import\s*\{([^}]*)\}\s*from\s*(['"])(\.|\.\.\/(?!(?:primitive|lucide|[\w-]+-primitives)['"])[\w-]+)\2/g, (_, names, q, spec) => {
       const list = names.split(',').map((n) => n.trim()).filter(Boolean).map((n) => {
         if (/^type\s/.test(n)) return n
         const [name, local = name] = n.split(/\s+as\s+/).map((x) => x.trim())
@@ -265,7 +265,7 @@ export function generateComponents({ check = false } = {}) {
       })
       // a part ours takes straight from reka-ui (DropdownMenuPortal, ComboboxCancel): the kit's file of that name
       .replace(/^export\s*\{([^}]*)\}\s*from\s+['"]reka-ui['"]\n?/gm, (_, names) =>
-        names.split(',').map((n) => n.trim()).filter((n) => have.has(`${id}/Ais${n}.vue`) || REKA[n] === '../listbox').map((n) => (have.has(`${id}/Ais${n}.vue`) ? `export { default as Ais${n} } from './Ais${n}.vue'\n` : `export { ${n} as Ais${n} } from '../listbox'\n`)).join(''))
+        names.split(',').map((n) => n.trim()).filter((n) => have.has(`${id}/Ais${n}.vue`)).map((n) => `export { default as Ais${n} } from './Ais${n}.vue'\n`).join(''))
       .replace(/^export[^\n]*from\s+['"]\.\/([\w-]+)['"]\n?/gm, (all, file) => (have.has(`${id}/${file}.ts`) ? all : ''))
     if (check) {
       if (!fs.existsSync(indexDest) || fs.readFileSync(indexDest, 'utf8') !== index) stale.push(path.relative(HERE, indexDest))
