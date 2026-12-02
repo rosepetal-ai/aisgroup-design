@@ -56,6 +56,31 @@ body {
   cursor: pointer;
 }
 
+/* AisTooltip's arrow, on the side of the tooltip that faces its trigger (PrimeVue's Tooltip sets data-p-position) */
+[data-ais-tooltip-arrow] {
+  position: absolute;
+}
+[data-p-position='top'] [data-ais-tooltip-arrow] {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+[data-p-position='bottom'] [data-ais-tooltip-arrow] {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -100%) rotate(180deg);
+}
+[data-p-position='left'] [data-ais-tooltip-arrow] {
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%) rotate(-90deg);
+}
+[data-p-position='right'] [data-ais-tooltip-arrow] {
+  top: 50%;
+  left: 0;
+  transform: translate(-100%, -50%) rotate(90deg);
+}
+
 /* Top bar buttons (the package Button's topbar variant): the muted light text that turns white on hover, no
    background, round (size icon-round), the one exception to «never pills». The focus ring is an inset ring in the
    bar's text at 40 %. */
