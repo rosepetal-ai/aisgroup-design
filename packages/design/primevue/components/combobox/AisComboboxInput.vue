@@ -15,7 +15,7 @@ defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<{ displayValue?: (v: any) => string; autoFocus?: boolean; disabled?: boolean; class?: HTMLAttributes['class'] }>(), { displayValue: undefined, autoFocus: false, disabled: false, class: undefined })
 const ctx = useCombobox()
 const attrs = useAttrs()
-const ac = ref<InstanceType<typeof AutoComplete> & { show: (f?: boolean) => void; hide: (f?: boolean) => void; overlayVisible: boolean }>()
+const ac = ref<InstanceType<typeof AutoComplete> & { show: (f?: boolean) => void; hide: (f?: boolean) => void; overlayVisible: boolean; $el: HTMLElement }>()
 const find = (kind: string) => ctx.parts.value.find((p) => p.kind === kind)
 const chosen = (p: Part) => (Array.isArray(ctx.value.value) ? (ctx.value.value as unknown[]).includes(p.props.value) : ctx.value.value === p.props.value)
 
@@ -109,6 +109,8 @@ const optionPt = ({ context }: { context: { option: Option; focused: boolean } }
     class: cn(classes['combobox/ComboboxItem'][0], p.props.class),
   }
 }
+// the cast on :tabindex: PrimeVue types AutoComplete's tabindex without null, which leaves its input without one (undefined
+// would give its default, 0)
 </script>
 
 <template>
@@ -129,7 +131,7 @@ const optionPt = ({ context }: { context: { option: Option; focused: boolean } }
     :placeholder="attrs.placeholder as string | undefined"
     :input-id="attrs.id as string | undefined"
     :aria-label="attrs['aria-label'] as string | undefined"
-    :tabindex="null"
+    :tabindex="null as unknown as number"
     :pt="{
       // the input group: its box, the search icon first (an addon) and the input
       root: { 'data-slot': 'input-group', role: 'group', class: classes['input-group/InputGroup'][0] },

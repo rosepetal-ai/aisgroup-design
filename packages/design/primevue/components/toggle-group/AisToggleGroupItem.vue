@@ -19,6 +19,7 @@ const pressed = computed(() => group.isOn(props.value))
 const disabled = computed(() => !!(group.disabled.value || props.disabled))
 const roving = computed(() => group.rovingFocus.value)
 const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([k]) => !/^aria-label/.test(k))))
+// the cast on :tabindex: PrimeVue types ToggleButton's tabindex as a string; it is a Number prop
 </script>
 
 <template>
@@ -26,7 +27,7 @@ const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter
     unstyled
     :model-value="pressed"
     :disabled="disabled"
-    :tabindex="roving ? (group.current.value === id ? 0 : -1) : undefined"
+    :tabindex="(roving ? (group.current.value === id ? 0 : -1) : undefined) as unknown as string | undefined"
     :aria-label="attrs['aria-label'] as string | undefined"
     :aria-labelledby="attrs['aria-labelledby'] as string | undefined"
     :pt="{

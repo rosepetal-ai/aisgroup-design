@@ -4,7 +4,7 @@
 // model. The range is ours (v-model { start, end } of @internationalized/date): reka-ui's picks (the first press the
 // start, the second the end, in either order; a press on a lone start clears it), the days between highlighted
 // while the pointer or the focus is on another day, Escape back to the last whole range.
-import type { HTMLAttributes } from 'vue'
+import type { HTMLAttributes, Ref } from 'vue'
 import { CalendarDate, getLocalTimeZone, isSameDay, today } from '@internationalized/date'
 import { computed, inject, nextTick, ref, watch } from 'vue'
 import { cn } from '../../../lib/utils'
@@ -43,18 +43,19 @@ const props = withDefaults(
 const emit = defineEmits<{ 'update:modelValue': [range: DateRange]; 'update:validModelValue': [range: DateRange]; 'update:placeholder': [date: DateValue]; 'update:startValue': [date: DateValue | undefined] }>()
 
 const none = (): DateRange => ({ start: undefined, end: undefined })
-const inner = ref<DateRange>(props.defaultValue ?? none())
+// Vue's ref type unwraps a class, dropping @internationalized/date's private fields: the refs of dates keep their type
+const inner = ref(props.defaultValue ?? none()) as Ref<DateRange>
 const model = computed<DateRange>(() => (props.modelValue === undefined ? inner.value : props.modelValue ?? none()))
 const setModel = (v: DateRange) => {
   inner.value = v
   emit('update:modelValue', v)
 }
 // reka-ui's editing state: the ends as picked, the last whole range, the day under the pointer or the focus
-const start = ref(model.value.start)
-const end = ref(model.value.end)
-const valid = ref<DateRange>({ ...model.value })
+const start = ref(model.value.start) as Ref<DateValue | undefined>
+const end = ref(model.value.end) as Ref<DateValue | undefined>
+const valid = ref({ ...model.value }) as Ref<DateRange>
 const editing = ref(false)
-const focused = ref<DateValue>()
+const focused = ref<DateValue>() as Ref<DateValue | undefined>
 const same = (a?: DateValue, b?: DateValue) => !!a && !!b && isSameDay(a, b)
 watch(model, (v) => {
   if (!(same(v.start, start.value) || (!v.start && !start.value))) start.value = v.start?.copy()
@@ -78,7 +79,7 @@ watch(start, (s) => emit('update:startValue', s))
 const dp = ref<{ currentMonth: number; currentYear: number; $el: HTMLElement; onPrevButtonClick: (e: Event) => void; onNextButtonClick: (e: Event) => void }>()
 const first = props.placeholder ?? props.defaultPlaceholder ?? model.value.start ?? today(getLocalTimeZone())
 // the table's tab stop, as reka-ui's placeholder: the start once picked, else the day the keyboard reached
-const stop = ref<DateValue>(first)
+const stop = ref(first) as Ref<DateValue>
 watch(start, (s) => s && (stop.value = s))
 const shown = computed(() => (dp.value ? new CalendarDate(dp.value.currentYear, dp.value.currentMonth + 1, 1) : new CalendarDate(first.year, first.month, 1)))
 const inView = (d: DateValue) => d.compare(shown.value) >= 0 && d.compare(shown.value.add({ months: props.numberOfMonths })) < 0
@@ -123,7 +124,7 @@ const rules = () => ({
 })
 
 // reka-ui's picks on a press, Enter or Space; PrimeVue's own range is left aside
-const last = ref<DateValue>()
+const last = ref<DateValue>() as Ref<DateValue | undefined>
 function pick(e: Event, date: CalendarDate) {
   if (props.readonly || isDisabled(date) || isUnavailable(date)) return
   if (start.value && highlighted.value === null) {

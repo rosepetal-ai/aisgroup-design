@@ -2,7 +2,7 @@
 // submenus declared inside the content become the model of PrimeVue's Menu (popup), TieredMenu (popup, when there is a
 // submenu) or ContextMenu, and each entry is drawn with our classes, data-slots and states and its own slot.
 // PrimeVue's keyboard model: the focus stays on the list and the item it highlights carries data-highlighted.
-import { h, mergeProps, type Ref } from 'vue'
+import { h, mergeProps, type HTMLAttributes, type Ref } from 'vue'
 import { cn } from '../../lib/utils'
 import { classes } from './classes'
 import { partText, type Part } from './collect'
@@ -118,7 +118,7 @@ export function renderEntry(kind: MenuKind, { item, props }: { item: Entry; prop
 }
 
 /** The pass-through of PrimeVue's menu: our content, list, separators and submenus. */
-export function menuPt(kind: MenuKind, content: { class?: unknown; attrs: Record<string, unknown>; triggerWidth?: number; sub: boolean }) {
+export function menuPt(kind: MenuKind, content: { class?: HTMLAttributes['class']; attrs: Record<string, unknown>; triggerWidth?: number; sub: boolean }) {
   const link = ({ context }: { context: { item: Entry; focused?: boolean; active?: boolean } }) => entryAttrs(kind, context)
   return {
     root: {

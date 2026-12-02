@@ -3,7 +3,7 @@
 // dates (@internationalized/date), PrimeVue's Date inside; `locale` sets its day and month names and its first day of
 // the week. Its sections are drawn as ours (prime.ts): one header with ours' heading and buttons, a table per month.
 // A press on the chosen day clears it unless preventDeselect, as ours; PrimeVue's keyboard model.
-import type { HTMLAttributes } from 'vue'
+import type { HTMLAttributes, Ref } from 'vue'
 import { CalendarDate, getLocalTimeZone, today } from '@internationalized/date'
 import { computed, inject, nextTick, ref, watch } from 'vue'
 import { cn } from '../../../lib/utils'
@@ -42,7 +42,8 @@ const props = withDefaults(
 )
 const emit = defineEmits<{ 'update:modelValue': [value: DateValue | DateValue[] | undefined]; 'update:placeholder': [value: DateValue] }>()
 
-const inner = ref(props.defaultValue)
+// Vue's ref type unwraps a class, dropping @internationalized/date's private fields: the refs of dates keep their type
+const inner = ref(props.defaultValue) as Ref<DateValue | DateValue[] | undefined>
 const model = computed(() => (props.modelValue === undefined ? inner.value : props.modelValue))
 function setModel(v: DateValue | DateValue[] | undefined) {
   inner.value = v
@@ -64,7 +65,7 @@ watch(dp, () => show(start), { once: true })
 watch(() => props.placeholder, (p) => p && show(p))
 watch(shown, (m, before) => before && m.compare(before) !== 0 && emit('update:placeholder', m))
 // the table's tab stop, as reka-ui's placeholder: the chosen day, else the day the keyboard reached
-const stop = ref<DateValue>(start)
+const stop = ref(start) as Ref<DateValue>
 watch(last, (v) => v && (stop.value = v))
 
 const lessThan = (a: DateValue, b?: DateValue) => !!b && a.compare(b) < 0

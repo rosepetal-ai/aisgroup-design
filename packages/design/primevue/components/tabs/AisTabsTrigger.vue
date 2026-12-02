@@ -3,7 +3,7 @@
 // PrimeVue's keyboard model: Left and Right move along the row (looping only with the list's `loop`), Home and End
 // to its ends, Enter or Space choose; the active tab is the row's tab stop.
 import Tab from 'primevue/tab'
-import { inject, ref, type HTMLAttributes, type Ref } from 'vue'
+import { inject, ref, type HTMLAttributes, type Ref, type VNode } from 'vue'
 import { cn } from '../../../lib/utils'
 import { classes } from '../classes'
 import { Primitive, type PrimitiveProps } from '../primitive'
@@ -13,6 +13,9 @@ const props = withDefaults(defineProps<PrimitiveProps & { value: string | number
 const tabs = inject<{ orientation?: string }>('$pcTabs')
 const loop = inject<Ref<boolean>>('aisTabsLoop', ref(true))
 const C = classes['tabs/TabsTrigger']
+// PrimeVue's Tab gives its as-child slot { active, a11yAttrs, onClick }; its types give that slot no scope
+type AsChildScope = { active: boolean; a11yAttrs: Record<string, any>; onClick: (e: Event) => void }
+const AsChildTab = Tab as unknown as new () => Omit<InstanceType<typeof Tab>, '$slots'> & { $slots: { default(scope: AsChildScope): VNode[] } }
 // without loop, an arrow at the end of the row stays there
 function keydown(e: KeyboardEvent, prime: (e: KeyboardEvent) => void) {
   const el = e.currentTarget as HTMLElement
@@ -24,7 +27,7 @@ function keydown(e: KeyboardEvent, prime: (e: KeyboardEvent) => void) {
 </script>
 
 <template>
-  <Tab unstyled as-child :value="value" :disabled="disabled">
+  <AsChildTab unstyled as-child :value="value" :disabled="disabled">
     <template #default="{ active, a11yAttrs, onClick }">
       <Primitive
         :as="as"
@@ -44,5 +47,5 @@ function keydown(e: KeyboardEvent, prime: (e: KeyboardEvent) => void) {
         <slot />
       </Primitive>
     </template>
-  </Tab>
+  </AsChildTab>
 </template>

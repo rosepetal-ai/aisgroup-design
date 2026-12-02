@@ -5,6 +5,7 @@
 // the wheel steps once, as ours. A percentage (`formatOptions.style: 'percent'`) is shown as PrimeVue's number with
 // the locale's percent sign, so the value 0.85 is shown as 85%.
 import InputNumber from 'primevue/inputnumber'
+import type { RoundingMode } from 'primevue/inputnumber'
 import { computed, inject, ref, type FunctionalComponent, type HTMLAttributes } from 'vue'
 import { cn } from '../../../lib/utils'
 import { classes } from '../classes'
@@ -21,7 +22,13 @@ const input = ref<{ spin: (e: Event, dir: number) => void }>()
 
 const o = computed(() => f.formatOptions ?? {})
 const k = computed(() => (o.value.style === 'percent' ? 100 : 1))
-const scale = (n: number | null | undefined, by: number) => (n == null ? n : Math.round(n * by * 1e9) / 1e9)
+// a number scaled, and no number left as it is
+function scale(n: number, by: number): number
+function scale(n: number | undefined, by: number): number | undefined
+function scale(n: number | null | undefined, by: number): number | null | undefined
+function scale(n: number | null | undefined, by: number) {
+  return n == null ? n : Math.round(n * by * 1e9) / 1e9
+}
 const affix = computed(() => {
   if (k.value === 1) return {}
   const s = new Intl.NumberFormat(f.locale, { style: 'percent' }).format(1)
@@ -46,6 +53,8 @@ function onWheel(e: WheelEvent) {
   e.preventDefault()
   input.value?.spin(e, e.deltaY > 0 !== !!f.invertWheelChange ? 1 : -1)
 }
+// Intl's roundingMode (ES2023), PrimeVue's RoundingMode
+type WithRounding = { roundingMode?: RoundingMode }
 </script>
 
 <template>
@@ -63,7 +72,7 @@ function onWheel(e: WheelEvent) {
     :use-grouping="(o.useGrouping ?? 'auto') as boolean"
     :min-fraction-digits="o.minimumFractionDigits"
     :max-fraction-digits="o.maximumFractionDigits ?? (k === 100 ? 0 : undefined)"
-    :rounding-mode="(o as { roundingMode?: string }).roundingMode"
+    :rounding-mode="(o as WithRounding).roundingMode"
     :prefix="affix.prefix"
     :suffix="affix.suffix"
     :disabled="f.disabled"

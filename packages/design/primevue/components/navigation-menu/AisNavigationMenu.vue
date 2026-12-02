@@ -65,6 +65,8 @@ const linkPt = ({ context }: { context: { item: Entry; active: boolean } }) => {
     }
   return {}
 }
+type ItemContext = { context: { item: Entry } }
+// PrimeVue's item slot types the model's items as MenuItem; ours are Entries
 </script>
 
 <template>
@@ -75,7 +77,7 @@ const linkPt = ({ context }: { context: { item: Entry; active: boolean } }) => {
     :pt="{
       root: { ...$attrs, 'data-slot': 'navigation-menu', 'data-viewport': viewport, 'data-orientation': orientation, class: cn(C('')[0], props.class) },
       rootList: { 'data-slot': 'navigation-menu-list', 'data-orientation': orientation, class: cn(C('List')[0], list?.props.class) },
-      item: ({ context }: { context: { item: Entry } }) => (context.item.item ? { 'data-slot': 'navigation-menu-item', class: cn('relative', context.item.item.props.class) } : { class: 'contents' }),
+      item: ({ context }: ItemContext) => (context.item.item ? { 'data-slot': 'navigation-menu-item', class: cn('relative', context.item.item.props.class) } : { class: 'contents' }),
       itemContent: { class: 'contents' },
       itemLink: linkPt,
       // PrimeVue shows a submenu with display flex
@@ -85,7 +87,7 @@ const linkPt = ({ context }: { context: { item: Entry; active: boolean } }) => {
   >
     <template #button><span hidden /></template>
     <template #item="{ item, props: p }">
-      <template v-if="item.content"><PartSlot v-if="open(item)" :part="item.content" :state="{ content: true }" /></template>
+      <template v-if="item.content"><PartSlot v-if="open(item as Entry)" :part="item.content" :state="{ content: true }" /></template>
       <button v-else-if="item.trigger" v-bind="p.action">
         <PartSlot :part="item.trigger" />
         <i :class="['li li-chevron-down', C('Trigger')[0]]" aria-hidden="true" />

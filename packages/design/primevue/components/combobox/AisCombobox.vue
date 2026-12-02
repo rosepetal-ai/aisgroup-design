@@ -26,7 +26,7 @@ const props = withDefaults(
   { modelValue: undefined, defaultValue: undefined, open: undefined, defaultOpen: false, by: undefined, name: undefined },
 )
 const emit = defineEmits<{ 'update:modelValue': [value: unknown]; 'update:open': [value: boolean] }>()
-const inner = ref(props.defaultValue ?? (props.multiple ? [] : undefined))
+const inner = ref<unknown>(props.defaultValue ?? (props.multiple ? [] : undefined))
 const value = computed(() => (props.modelValue === undefined ? inner.value : props.modelValue))
 const { open, setOpen } = useOpen(props, emit)
 provideCombobox({

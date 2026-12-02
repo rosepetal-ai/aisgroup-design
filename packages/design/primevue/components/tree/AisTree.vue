@@ -98,7 +98,9 @@ function select(keys: Record<string, boolean | { checked?: boolean }>) {
 const expandedKeys = computed(() => Object.fromEntries(expanded.value.map((k) => [String(k), true])))
 const setExpandedKeys = (keys: Record<string, boolean>) => setExpanded(all.value.map(props.getKey).filter((k) => keys[String(k)]))
 
-const event = (kind: string, node: Node, extra: Record<string, unknown>) => part(node.key)?.emit?.(kind, new CustomEvent(`tree.${kind}`, { detail: { value: node.data, ...extra } }))
+// what an event reports of a node: ours, or PrimeVue's TreeNode of it
+type Reported = { key: string; data?: any }
+const event = (kind: string, node: Reported, extra: Record<string, unknown>) => part(node.key)?.emit?.(kind, new CustomEvent(`tree.${kind}`, { detail: { value: node.data, ...extra } }))
 // a click on a row selects (PrimeVue) and opens or closes it (here); not a click on its checkbox, nor PrimeVue's own
 // click on the hidden toggle (Left on an open node)
 function rowClick(node: Node, e: MouseEvent) {
@@ -173,10 +175,10 @@ type At = { context: { node: Node; selected: boolean; checked: boolean; expanded
     }"
     @update:selection-keys="select"
     @update:expanded-keys="setExpandedKeys"
-    @node-select="(n: Node) => event('select', n, { isSelected: true })"
-    @node-unselect="(n: Node) => event('select', n, { isSelected: false })"
-    @node-expand="(n: Node) => event('toggle', n, { isExpanded: true })"
-    @node-collapse="(n: Node) => event('toggle', n, { isExpanded: false })"
+    @node-select="(n: Reported) => event('select', n, { isSelected: true })"
+    @node-unselect="(n: Reported) => event('select', n, { isSelected: false })"
+    @node-expand="(n: Reported) => event('toggle', n, { isExpanded: true })"
+    @node-collapse="(n: Reported) => event('toggle', n, { isExpanded: false })"
   >
     <!-- an element, so PrimeVue's hidden checkbox (checkbox selection) does not fall back to its own icon -->
     <template #checkboxicon><span /></template>

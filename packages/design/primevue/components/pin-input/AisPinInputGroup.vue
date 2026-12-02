@@ -37,6 +37,8 @@ function onKeydown(e: KeyboardEvent) {
   }
 }
 const select = (e: Event) => setTimeout(() => (e.target as HTMLInputElement).select(), 1)
+// PrimeVue types its slot's attrs as a function of the box's index; it gives the box's attrs
+type BoxAttrs = { value: string }
 </script>
 
 <template>
@@ -53,7 +55,7 @@ const select = (e: Event) => setTimeout(() => (e.target as HTMLInputElement).sel
     <template #default="{ events, attrs, index }">
       <InputText
         unstyled
-        :model-value="attrs.value"
+        :model-value="(attrs as unknown as BoxAttrs).value"
         :id="index === 1 && start === 0 ? pin.id.value : undefined"
         data-slot="pin-input-slot"
         :type="pin.mask.value ? 'password' : 'text'"

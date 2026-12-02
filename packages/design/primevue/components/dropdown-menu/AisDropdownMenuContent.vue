@@ -16,7 +16,8 @@ const menu = useMenu()
 const attrs = useAttrs()
 const parts = provideParts()
 const sub = computed(() => parts.value.some((p) => p.kind === 'sub'))
-const component = computed(() => (menu.kind === 'context-menu' ? ContextMenu : sub.value ? TieredMenu : Menu))
+// the three take the same model and slots; typed as Menu, whose slots include the submenu label that only Menu draws
+const component = computed(() => (menu.kind === 'context-menu' ? ContextMenu : sub.value ? TieredMenu : Menu) as typeof Menu)
 const model = computed(() => toModel(menu.kind, parts.value, component.value === Menu))
 const width = ref<number>()
 const pt = computed(() => menuPt(menu.kind, { class: props.class, attrs, triggerWidth: width.value, sub: sub.value }))
@@ -41,12 +42,14 @@ onMounted(() =>
 )
 const onShow = () => ((shown.value = true), menu.setOpen(true))
 const onHide = () => ((shown.value = false), menu.setOpen(false))
+// PrimeVue types its model's items as MenuItem; ours are Entries
+type EntryScope = Parameters<typeof renderEntry>[1]
 </script>
 
 <template>
   <slot />
   <component :is="component" ref="panel" unstyled v-bind="menu.kind === 'dropdown-menu' ? { popup: true } : {}" :model="model" :pt="pt" @show="onShow" @hide="onHide">
-    <template #item="scope"><component :is="() => renderEntry(menu.kind, scope)" /></template>
+    <template #item="scope"><component :is="() => renderEntry(menu.kind, scope as unknown as EntryScope)" /></template>
     <template #submenulabel="{ item }"><component :is="item.part.slots.default" /></template>
   </component>
 </template>

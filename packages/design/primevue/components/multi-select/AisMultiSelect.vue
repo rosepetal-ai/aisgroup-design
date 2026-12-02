@@ -33,6 +33,7 @@ const remove = (v: string) => (model.value = model.value.filter((x) => x !== v))
 const width = ref(0)
 const ac = ref<{ $el: HTMLElement }>()
 const measure = () => (width.value = ac.value?.$el.querySelector('[data-slot=combobox-anchor]')?.getBoundingClientRect().width ?? 0)
+type OptionContext = { context: { option?: MultiSelectOption; focused: boolean } }
 </script>
 
 <template>
@@ -60,7 +61,7 @@ const measure = () => (width.value = ac.value?.$el.querySelector('[data-slot=com
         input: { 'data-slot': 'tags-input-input', class: cn(T('Input')[0], 'min-w-24') },
         overlay: { 'data-slot': 'combobox-content', 'data-state': 'open', 'data-side': 'bottom', 'data-empty': suggestions.length ? undefined : '', tabindex: '-1', style: { '--reka-combobox-trigger-width': `${width}px` }, class: L('List')[0] },
         listContainer: { 'data-slot': 'combobox-viewport', 'data-empty': suggestions.length ? undefined : '', class: L('Viewport')[0] },
-        option: ({ context }: { context: { option?: MultiSelectOption; focused: boolean } }) => ({
+        option: ({ context }: OptionContext) => ({
           'data-slot': 'combobox-item',
           'data-state': context.option && model.includes(context.option.value) ? 'checked' : 'unchecked',
           'aria-selected': !!context.option && model.includes(context.option.value),

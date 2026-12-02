@@ -33,7 +33,8 @@ export function usePart<P extends object>(kind: string, props: P, { own = false,
   if (own) part.parts = provideParts()
   const instance = getCurrentInstance()
   onMounted(() => {
-    part.node = instance?.vnode.el ?? undefined
+    // Vue types an element of any renderer; the DOM renderer's is a Node
+    part.node = (instance?.vnode.el as Node | null | undefined) ?? undefined
     if (list) list.value = [...list.value, part].sort(inOrder)
   })
   onBeforeUnmount(() => {
@@ -57,4 +58,4 @@ export const PartSlot = defineComponent({
   },
 })
 /** The state PartSlot gives: { selected } for an item. */
-export const usePartState = () => inject(STATE, computed(() => ({})))
+export const usePartState = () => inject(STATE, computed((): Record<string, unknown> => ({})))

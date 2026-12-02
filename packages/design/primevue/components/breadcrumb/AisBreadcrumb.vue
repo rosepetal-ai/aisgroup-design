@@ -4,6 +4,7 @@
 // (AisBreadcrumbLink, AisBreadcrumbPage, AisBreadcrumbEllipsis). PrimeVue puts the separator between the items: ours'
 // AisBreadcrumbSeparator (its class and slot) or the chevron.
 import Breadcrumb from 'primevue/breadcrumb'
+import type { MenuItem } from 'primevue/menuitem'
 import { computed, type HTMLAttributes } from 'vue'
 import { cn } from '../../../lib/utils'
 import { classes } from '../classes'
@@ -17,7 +18,9 @@ const list = computed(() => parts.value.find((p) => p.kind === 'list'))
 const inList = computed(() => list.value?.parts?.value ?? [])
 const items = computed(() => inList.value.filter((p) => p.kind === 'item'))
 const separator = computed(() => inList.value.find((p) => p.kind === 'separator'))
-const Render = (p: { part: Part }) => p.part.slots.default?.()
+// PrimeVue types its model's items as MenuItem; ours are the parts
+const Render = (p: { part: Part | MenuItem }) => (p.part as Part).slots.default?.()
+type ItemContext = { context: { item: Part } }
 </script>
 
 <template>
@@ -29,7 +32,7 @@ const Render = (p: { part: Part }) => p.part.slots.default?.()
     :class="cn('', props.class)"
     :pt="{
       list: { 'data-slot': 'breadcrumb-list', class: cn(classes['breadcrumb/BreadcrumbList'][0], list?.props.class) },
-      item: ({ context }: { context: { item: Part } }) => ({ 'data-slot': 'breadcrumb-item', class: cn(classes['breadcrumb/BreadcrumbItem'][0], context.item.props.class) }),
+      item: ({ context }: ItemContext) => ({ 'data-slot': 'breadcrumb-item', class: cn(classes['breadcrumb/BreadcrumbItem'][0], context.item.props.class) }),
       separator: { 'data-slot': 'breadcrumb-separator', role: 'presentation', 'aria-hidden': 'true', class: cn(classes['breadcrumb/BreadcrumbSeparator'][0], separator?.props.class) },
     }"
   >

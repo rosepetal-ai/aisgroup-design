@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<{ modelValue?: unknown; defaultValue?: un
 const emit = defineEmits<{ 'update:modelValue': [value: unknown] }>()
 const attrs = useAttrs()
 const parts = provideParts()
-const inner = ref(props.defaultValue ?? (props.multiple ? [] : ''))
+const inner = ref<unknown>(props.defaultValue ?? (props.multiple ? [] : ''))
 const value = computed(() => (props.modelValue === undefined ? inner.value : props.modelValue))
 const lb = ref<InstanceType<typeof Listbox> & { filterValue: string | null; focusedOptionIndex: number; $el: HTMLElement }>()
 const C = (name: string) => classes[`command/Command${name}`] ?? []

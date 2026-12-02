@@ -3,7 +3,7 @@
 // the labels of ours, and ours' look on its sections.
 import { CalendarDate, DateFormatter, getDayOfWeek, getLocalTimeZone, isToday, ZonedDateTime, type DateValue } from '@internationalized/date'
 import DatePicker from 'primevue/datepicker'
-import { defineComponent, nextTick, type InjectionKey, type PropType, type Ref, type VNode } from 'vue'
+import { defineComponent, nextTick, type ComponentOptions, type InjectionKey, type PropType, type Ref, type VNode } from 'vue'
 import { cn } from '../../../lib/utils'
 import { buttonVariants } from '../button'
 import { classes } from '../classes'
@@ -79,7 +79,8 @@ type Self = { overlay?: HTMLElement; aisTarget?: string; navigationState: { back
 
 export const LocalDatePicker = defineComponent({
   name: 'DatePicker',
-  extends: DatePicker,
+  // PrimeVue types its components as constructors; DatePicker is an options object, which `extends` takes
+  extends: DatePicker as unknown as ComponentOptions,
   props: {
     aisLocale: { type: Object as PropType<Record<string, unknown>>, default: undefined },
     /** the day (its data-value) that is the table's tab stop, as ours' focused day */
