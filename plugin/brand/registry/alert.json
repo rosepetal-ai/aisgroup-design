@@ -39,6 +39,11 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/alert/Alert.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/alert/Alert.vue",
+    "primevue": {
+      "import": "AisAlert",
+      "from": "@aisgroup/design/primevue",
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/alert"
+    }
   }
 }

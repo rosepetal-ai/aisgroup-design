@@ -55,6 +55,11 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/breadcrumb/Breadcrumb.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/breadcrumb/Breadcrumb.vue",
+    "primevue": {
+      "import": "AisBreadcrumb",
+      "from": "@aisgroup/design/primevue",
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/breadcrumb"
+    }
   }
 }

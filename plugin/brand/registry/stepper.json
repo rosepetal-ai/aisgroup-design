@@ -55,6 +55,11 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/stepper/Stepper.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/stepper/Stepper.vue",
+    "primevue": {
+      "import": "AisStepper",
+      "from": "@aisgroup/design/primevue",
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/stepper"
+    }
   }
 }

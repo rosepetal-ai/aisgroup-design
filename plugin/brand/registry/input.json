@@ -24,6 +24,11 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/input/Input.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/input/Input.vue",
+    "primevue": {
+      "import": "AisInput",
+      "from": "@aisgroup/design/primevue",
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/input"
+    }
   }
 }

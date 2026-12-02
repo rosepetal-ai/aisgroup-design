@@ -31,6 +31,11 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/radio-group/RadioGroup.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/radio-group/RadioGroup.vue",
+    "primevue": {
+      "import": "AisRadioGroup",
+      "from": "@aisgroup/design/primevue",
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/radio-group"
+    }
   }
 }

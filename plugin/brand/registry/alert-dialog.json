@@ -71,6 +71,11 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/alert-dialog/AlertDialog.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/alert-dialog/AlertDialog.vue",
+    "primevue": {
+      "import": "AisAlertDialog",
+      "from": "@aisgroup/design/primevue",
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/alert-dialog"
+    }
   }
 }

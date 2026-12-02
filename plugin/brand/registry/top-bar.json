@@ -32,6 +32,11 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/blocks/TopBar.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/blocks/TopBar.vue",
+    "primevue": {
+      "import": "AisTopBar",
+      "from": "@aisgroup/design/primevue",
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/AisTopBar.vue"
+    }
   }
 }

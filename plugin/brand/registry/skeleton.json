@@ -22,6 +22,11 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/skeleton/Skeleton.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/skeleton/Skeleton.vue",
+    "primevue": {
+      "import": "AisSkeleton",
+      "from": "@aisgroup/design/primevue",
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/skeleton"
+    }
   }
 }

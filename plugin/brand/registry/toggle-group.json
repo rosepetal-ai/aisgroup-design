@@ -32,6 +32,11 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/toggle-group/ToggleGroup.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/toggle-group/ToggleGroup.vue",
+    "primevue": {
+      "import": "AisToggleGroup",
+      "from": "@aisgroup/design/primevue",
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/toggle-group"
+    }
   }
 }

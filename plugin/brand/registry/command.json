@@ -68,6 +68,11 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/command/Command.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/command/Command.vue",
+    "primevue": {
+      "import": "AisCommand",
+      "from": "@aisgroup/design/primevue",
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/command"
+    }
   }
 }
