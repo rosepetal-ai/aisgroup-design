@@ -195,6 +195,34 @@ export const classes: Record<string, string[]> = {
   'label/Label': [
     "gap-2 text-sm leading-none font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 peer-data-disabled:opacity-50 flex items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed peer-data-disabled:cursor-not-allowed"
   ],
+  'multi-select/MultiSelect': [
+    "w-full",
+    "min-h-9 w-full gap-1.5 px-1.5",
+    "min-w-24"
+  ],
+  'navigation-menu/NavigationMenu': [
+    "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center"
+  ],
+  'navigation-menu/NavigationMenuContent': [
+    "data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 group-data-[viewport=false]/navigation-menu:bg-ais-popover group-data-[viewport=false]/navigation-menu:text-ais-popover-foreground group-data-[viewport=false]/navigation-menu:data-open:animate-in group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95 group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:ring-ais-foreground/10 p-2 pr-2.5 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[viewport=false]/navigation-menu:rounded-md group-data-[viewport=false]/navigation-menu:shadow group-data-[viewport=false]/navigation-menu:ring-1 group-data-[viewport=false]/navigation-menu:duration-300 top-0 left-0 w-full group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-1.5 group-data-[viewport=false]/navigation-menu:overflow-hidden **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none md:absolute md:w-auto"
+  ],
+  'navigation-menu/NavigationMenuIndicator': [
+    "data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in top-full z-1 flex h-1.5 items-end justify-center overflow-hidden",
+    "bg-ais-border rounded-tl-sm shadow-md relative top-[60%] h-2 w-2 rotate-45"
+  ],
+  'navigation-menu/NavigationMenuLink': [
+    "data-active:focus:bg-ais-muted data-active:hover:bg-ais-muted data-active:bg-ais-muted/50 focus-visible:ring-ais-ring/15 hover:bg-ais-muted focus:bg-ais-muted flex items-center gap-1.5 rounded-md p-2 text-sm transition-all outline-none focus-visible:ring-3 focus-visible:outline-1 [&_:is(svg,.li):not([class*=size-])]:size-4 in-data-[slot=navigation-menu-content]:rounded-sm"
+  ],
+  'navigation-menu/NavigationMenuList': [
+    "gap-0 group flex flex-1 list-none items-center justify-center"
+  ],
+  'navigation-menu/NavigationMenuTrigger': [
+    "relative top-px ml-1 size-3 transition duration-300 group-data-open/navigation-menu-trigger:rotate-180 group-data-popup-open/navigation-menu-trigger:rotate-180"
+  ],
+  'navigation-menu/NavigationMenuViewport': [
+    "absolute top-full left-0 isolate z-50 flex justify-center",
+    "bg-ais-popover text-ais-popover-foreground data-open:animate-in data-closed:animate-out data-closed:zoom-out-90 data-open:zoom-in-90 ring-ais-foreground/10 rounded-lg shadow ring-1 duration-100 origin-top-center relative mt-1.5 h-(--reka-navigation-menu-viewport-height) w-full overflow-hidden md:w-(--reka-navigation-menu-viewport-width)"
+  ],
   'number-field/NumberField': [
     "grid gap-1.5"
   ],
