@@ -74,6 +74,17 @@ const alert = (tone: string, color = v(tone), bg = 10, border = 30) => ({
   simple: { color },
 })
 
+/** The default Alert: the card with its border and the main text. */
+const defaultAlert = {
+  background: v('card'),
+  borderColor: v('border'),
+  color: v('foreground'),
+  shadow: 'none',
+  closeButton: { hoverBackground: v('muted'), focusRing: { color: v('ring'), shadow: 'none' } },
+  outlined: { color: v('foreground'), borderColor: v('border') },
+  simple: { color: v('muted-foreground') },
+}
+
 /** A Sonner toast as ours shows it (vue-sonner's default): the popover surface, its border, the main text. */
 const sonner = () => ({
   background: v('popover'),
@@ -622,9 +633,9 @@ const COMPONENTS: Record<string, Record<string, unknown>> = {
       primary: { background: v('primary'), color: v('primary-foreground') },
       secondary: { background: v('secondary'), color: v('secondary-foreground') },
       success: { background: v('success-solid'), color: v('success-foreground') },
-      info: { background: v('info'), color: v('primary-foreground') },
+      info: { background: v('primary'), color: v('primary-foreground') },
       warn: { background: v('warning-solid'), color: v('warning-solid-foreground') },
-      danger: { background: v('destructive'), color: v('destructive-foreground') },
+      danger: { background: v('danger-solid'), color: v('danger-solid-foreground') },
       contrast: { background: v('foreground'), color: v('background') },
     }),
   },
@@ -646,24 +657,9 @@ const COMPONENTS: Record<string, Record<string, unknown>> = {
       success: alert('success'),
       warn: alert('warning', v('foreground'), 10, 40),
       error: alert('destructive'),
-      secondary: {
-        background: v('card'),
-        borderColor: v('border'),
-        color: v('foreground'),
-        shadow: 'none',
-        closeButton: { hoverBackground: v('muted'), focusRing: { color: v('ring'), shadow: 'none' } },
-        outlined: { color: v('foreground'), borderColor: v('border') },
-        simple: { color: v('muted-foreground') },
-      },
-      contrast: {
-        background: v('foreground'),
-        borderColor: v('foreground'),
-        color: v('background'),
-        shadow: 'none',
-        closeButton: { hoverBackground: tint('background', 15), focusRing: { color: v('ring'), shadow: 'none' } },
-        outlined: { color: v('foreground'), borderColor: v('foreground') },
-        simple: { color: v('foreground') },
-      },
+      // Ours has no inverted alert: secondary and contrast are both the default Alert.
+      secondary: defaultAlert,
+      contrast: defaultAlert,
     }),
   },
   toast: {
@@ -679,22 +675,9 @@ const COMPONENTS: Record<string, Record<string, unknown>> = {
       success: sonner(),
       warn: sonner(),
       error: sonner(),
-      secondary: {
-        background: v('card'),
-        borderColor: v('border'),
-        color: v('foreground'),
-        detailColor: v('foreground'),
-        shadow: v('shadow-lg'),
-        closeButton: { hoverBackground: tint('foreground', 8), focusRing: { color: v('ring'), shadow: 'none' } },
-      },
-      contrast: {
-        background: v('foreground'),
-        borderColor: v('foreground'),
-        color: v('background'),
-        detailColor: v('background'),
-        shadow: v('shadow-lg'),
-        closeButton: { hoverBackground: tint('background', 15), focusRing: { color: v('ring'), shadow: 'none' } },
-      },
+      // Sonner has one look: secondary and contrast are the same toast.
+      secondary: sonner(),
+      contrast: sonner(),
     }),
   },
   tooltip: {

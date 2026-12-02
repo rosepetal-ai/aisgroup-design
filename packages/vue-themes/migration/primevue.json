@@ -23,7 +23,7 @@
     "icon=\"pi pi-x\"": "Lucide icon from @lucide/vue as the first child, with data-icon=\"inline-start\" (icons.json maps every pi- class)",
     "iconPos=\"right\"": "the icon as the last child with data-icon=\"inline-end\"",
     "severity=\"primary\" or none": "variant=\"default\" (the one primary action of a page, section or dialog)",
-    "severity=\"secondary\"": "variant=\"outline\" for secondary actions and toolbars; variant=\"secondary\" only for Cancel in a dialog footer",
+    "severity=\"secondary\"": "variant=\"secondary\" (AisPreset draws it so): Cancel in a dialog footer; secondary actions and toolbars are outlined, variant=\"outline\"",
     "severity=\"danger\"": "variant=\"destructive\", after a confirmation that names the target",
     "severity=\"success|info|warn|help|contrast\"": "no AIS variant: use variant=\"default\" or \"outline\"; status is an icon and a word, never a button colour",
     "outlined": "variant=\"outline\"; with severity=\"danger\", variant=\"outline-destructive\"",
@@ -661,7 +661,7 @@
     "severity=\"info\"": "Alert variant=\"info\" with InfoIcon",
     "severity=\"warn\"": "Alert variant=\"warning\" with TriangleAlertIcon",
     "severity=\"error\"": "Alert variant=\"destructive\" with CircleAlertIcon",
-    "severity=\"secondary|contrast\"": "Alert (default)",
+    "severity=\"secondary|contrast\"": "Alert (default): AisPreset draws both as the default Alert",
     "summary or first line": "AlertTitle",
     "detail or body": "AlertDescription",
     "closable": "an AlertAction with a ghost size=\"icon-sm\" Button, XIcon, aria-label and Tooltip",
@@ -669,7 +669,7 @@
     "size=\"small\" variant=\"simple\" under a field": "FieldError",
     "icon": "the Lucide icon as the Alert first child"
    },
-   "notes": "A status message inside a section: icon and text take the tone, the surface stays the card."
+   "notes": "A status message inside a section, tinted by its tone as the Alert variants are; secondary and contrast are the default Alert on the card."
   },
   {
    "from": "InlineMessage",
@@ -692,7 +692,8 @@
     "<Toast /> in App": "<Toaster /> from @aisgroup/design/ui/sonner, once in App",
     "position": "Toaster position",
     "group": "remove: one Toaster; use toast ids to update or dismiss",
-    "template slots": "remove: title and description only"
+    "template slots": "remove: title and description only",
+    "severity=\"secondary|contrast\"": "toast(summary): AisPreset draws every severity as the one Sonner look"
    },
    "notes": "Short feedback after an action. Errors that need a decision go in the section (Alert) or a dialog."
   },
@@ -1639,12 +1640,15 @@
    "status": "direct",
    "props": {
     "value": "default slot",
+    "severity=\"primary\" or none": "Badge (variant=\"default\")",
+    "severity=\"secondary\"": "Badge variant=\"secondary\"",
+    "severity=\"contrast\"": "Badge variant=\"outline\"",
+    "severity=\"info\"": "Badge variant=\"info\"",
     "severity on a status (Finished, Failed)": "not a tag: a toned icon (CircleCheckIcon, TriangleAlertIcon, CircleXIcon) and the word, in muted text",
-    "severity=\"secondary\" on a neutral label": "Badge variant=\"secondary\" or \"outline\"",
     "rounded": "remove",
     "icon": "a Lucide icon in the Badge with data-icon=\"inline-start\""
    },
-   "notes": "Badges are counts and short neutral labels. Never tinted status pills."
+   "notes": "Badges are counts and short neutral labels. AisPreset draws Tag as these Badges, and severity success, warn and danger as the status (a toned icon and the word): never tinted status pills."
   },
   {
    "from": "Chip",
@@ -1690,8 +1694,10 @@
    "props": {
     "value": "default slot text (a count)",
     "severity=\"secondary\"": "variant=\"secondary\"",
-    "severity=\"danger\" (a count of errors)": "variant=\"destructive\"",
-    "severity=\"success|info|warn\"": "remove: a count is neutral; status is an icon and a word",
+    "severity=\"danger\" (a count of errors)": "variant=\"danger\"",
+    "severity=\"success\"": "variant=\"success\" (AisPreset draws it so); a count is neutral, status is an icon and a word",
+    "severity=\"info\"": "variant=\"default\"",
+    "severity=\"warn\"": "variant=\"warning\"",
     "size": "remove"
    },
    "notes": "Counts and short neutral labels."
