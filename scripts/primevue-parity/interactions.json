@@ -111,13 +111,13 @@
   {"click": "[data-slot=pagination-item] >> nth=0"}
  ],
  "stepper/01-wizard": [
-  {"focus": "[data-slot=stepper-trigger]"},
+  {"focus": "main [role=group] button >> nth=0"},
   {"key": "ArrowRight"},
   {"key": "Enter"},
   {"key": "ArrowLeft"},
   {"key": "End"},
   {"key": "Home"},
-  {"click": "[data-slot=stepper-trigger] >> nth=1"}
+  {"click": "main [role=group] button >> nth=1"}
  ],
  "navigation-menu/01-basic": [
   {"click": "[data-slot=navigation-menu-trigger]"},
