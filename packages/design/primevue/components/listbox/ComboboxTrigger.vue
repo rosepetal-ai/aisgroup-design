@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 // reka-ui's ComboboxTrigger: the button that opens and closes the list.
 import { computed, ref, watch } from 'vue'
 import { useCombobox } from './combobox'
 
-const props = withDefaults(defineProps<{ disabled?: boolean; as?: string }>(), { as: 'button' })
+const props = withDefaults(defineProps<{ disabled?: boolean; as?: string | Component }>(), { as: 'button' })
 const ctx = useCombobox()
 const el = ref<HTMLElement>()
 watch(el, (v) => (ctx.trigger.value = v))

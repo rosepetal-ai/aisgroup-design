@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 // reka-ui's ComboboxItem: an option that hides when the search does not match it; choosing it sets the value and
 // closes the list (one value) or keeps it open (`multiple`).
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
@@ -6,7 +7,7 @@ import { useId } from '../primitive'
 import { useCombobox, useComboboxGroup } from './combobox'
 import ListboxItem from './ListboxItem.vue'
 
-const props = withDefaults(defineProps<{ value: unknown; disabled?: boolean; textValue?: string; as?: string }>(), { textValue: undefined, as: 'div' })
+const props = withDefaults(defineProps<{ value?: unknown; disabled?: boolean; textValue?: string; as?: string | Component }>(), { textValue: undefined, as: 'div' })
 const emit = defineEmits<{ select: [e: CustomEvent] }>()
 if (props.value === '') throw new Error('A <ComboboxItem /> must have a value prop that is not an empty string.')
 const ctx = useCombobox()

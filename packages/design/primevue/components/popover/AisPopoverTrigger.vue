@@ -5,7 +5,7 @@ import { onMounted, ref } from 'vue'
 import { Primitive, type PrimitiveProps } from '../primitive'
 import { usePopover } from './context'
 
-const props = withDefaults(defineProps<PrimitiveProps>(), { as: 'button' })
+withDefaults(defineProps<PrimitiveProps>(), { as: 'button' })
 const ctx = usePopover()
 const el = ref()
 onMounted(() => (ctx.trigger.value = unrefElement(el) as Element))

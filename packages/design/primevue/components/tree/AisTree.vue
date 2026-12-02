@@ -28,7 +28,7 @@ const props = withDefaults(
   { items: () => [], getChildren: (item: any) => item.children, modelValue: undefined, defaultValue: undefined, expanded: undefined, defaultExpanded: () => [], dir: 'ltr', class: undefined },
 )
 const emit = defineEmits<{ 'update:modelValue': [value: unknown]; 'update:expanded': [value: Key[]] }>()
-const innerModel = ref(props.defaultValue ?? (props.multiple ? [] : undefined))
+const innerModel = ref<unknown>(props.defaultValue ?? (props.multiple ? [] : undefined))
 const model = computed({
   get: () => (props.modelValue === undefined ? innerModel.value : props.modelValue),
   set: (v) => {

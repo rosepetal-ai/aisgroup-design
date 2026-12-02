@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 // reka-ui's ComboboxItemIndicator: shown on the chosen option.
 import { useListboxItem } from './context'
 
-withDefaults(defineProps<{ as?: string; forceMount?: boolean }>(), { as: 'span' })
+withDefaults(defineProps<{ as?: string | Component; forceMount?: boolean }>(), { as: 'span' })
 const item = useListboxItem()
 </script>
 

@@ -12,38 +12,40 @@ export interface Placement {
   sideOffset?: number
   alignOffset?: number
   avoidCollisions?: boolean
-  collisionPadding?: number
+  collisionPadding?: number | Partial<Record<Side, number>>
 }
 type Anchor = Element | { getBoundingClientRect(): DOMRect }
 
 const OPPOSITE: Record<Side, Side> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }
 
 export function place(anchor: Anchor, el: HTMLElement, name: string, o: Placement = {}) {
-  const { align = 'center', sideOffset = 0, alignOffset = 0, avoidCollisions = true, collisionPadding = 0 } = o
+  const { align = 'center', sideOffset = 0, alignOffset = 0, avoidCollisions = true } = o
+  // one padding for every side, or one per side as reka-ui takes it
+  const pad = (s: Side) => (typeof o.collisionPadding === 'object' ? (o.collisionPadding[s] ?? 0) : (o.collisionPadding ?? 0))
   let side = o.side ?? 'bottom'
   const a = anchor.getBoundingClientRect()
   const vw = document.documentElement.clientWidth
   const vh = document.documentElement.clientHeight
   el.style.setProperty(`--reka-${name}-trigger-width`, `${a.width}px`)
-  const room = (s: Side) => (s === 'bottom' ? vh - a.bottom : s === 'top' ? a.top : s === 'left' ? a.left : vw - a.right) - sideOffset - collisionPadding
+  const room = (s: Side) => (s === 'bottom' ? vh - a.bottom : s === 'top' ? a.top : s === 'left' ? a.left : vw - a.right) - sideOffset - pad(s)
   const vertical = side === 'top' || side === 'bottom'
   // the available room first (the content may size to it), then the content's own size
   const size = () => ({ w: el.offsetWidth, h: el.offsetHeight })
   let { w, h } = size()
   if (avoidCollisions && room(side) < (vertical ? h : w) && room(OPPOSITE[side]) > room(side)) side = OPPOSITE[side]
-  el.style.setProperty(`--reka-${name}-content-available-height`, `${Math.max(0, vertical ? room(side) : vh - 2 * collisionPadding)}px`)
-  el.style.setProperty(`--reka-${name}-content-available-width`, `${Math.max(0, vertical ? vw - 2 * collisionPadding : room(side))}px`)
+  el.style.setProperty(`--reka-${name}-content-available-height`, `${Math.max(0, vertical ? room(side) : vh - pad('top') - pad('bottom'))}px`)
+  el.style.setProperty(`--reka-${name}-content-available-width`, `${Math.max(0, vertical ? vw - pad('left') - pad('right') : room(side))}px`)
   ;({ w, h } = size())
   let x: number
   let y: number
   if (vertical) {
     y = side === 'bottom' ? a.bottom + sideOffset : a.top - sideOffset - h
     x = align === 'start' ? a.left + alignOffset : align === 'end' ? a.right - w - alignOffset : a.left + a.width / 2 - w / 2
-    if (avoidCollisions) x = Math.min(Math.max(x, collisionPadding), vw - w - collisionPadding)
+    if (avoidCollisions) x = Math.min(Math.max(x, pad('left')), vw - w - pad('right'))
   } else {
     x = side === 'right' ? a.right + sideOffset : a.left - sideOffset - w
     y = align === 'start' ? a.top + alignOffset : align === 'end' ? a.bottom - h - alignOffset : a.top + a.height / 2 - h / 2
-    if (avoidCollisions) y = Math.min(Math.max(y, collisionPadding), vh - h - collisionPadding)
+    if (avoidCollisions) y = Math.min(Math.max(y, pad('top')), vh - h - pad('bottom'))
   }
   const origin = { bottom: `${a.left + a.width / 2 - x}px 0px`, top: `${a.left + a.width / 2 - x}px ${h}px`, right: `0px ${a.top + a.height / 2 - y}px`, left: `${w}px ${a.top + a.height / 2 - y}px` }[side]
   el.style.setProperty(`--reka-${name}-content-transform-origin`, origin)

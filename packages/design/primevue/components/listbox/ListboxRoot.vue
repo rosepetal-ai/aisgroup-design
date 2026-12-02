@@ -1,14 +1,15 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 // reka-ui's ListboxRoot on the kit: the selection (toggle behaviour), the highlighted option and the keys.
 import { computed, nextTick, ref, toRef, watch } from 'vue'
 import { compare, provideListbox } from './context'
 
 const props = withDefaults(
-  defineProps<{ modelValue?: unknown; defaultValue?: unknown; multiple?: boolean; orientation?: 'vertical' | 'horizontal'; dir?: 'ltr' | 'rtl'; disabled?: boolean; highlightOnHover?: boolean; loop?: boolean; by?: string | ((a: any, b: any) => boolean); name?: string; required?: boolean; as?: string; rootRef?: (el: HTMLElement) => void }>(),
+  defineProps<{ modelValue?: unknown; defaultValue?: unknown; multiple?: boolean; orientation?: 'vertical' | 'horizontal'; dir?: 'ltr' | 'rtl'; disabled?: boolean; highlightOnHover?: boolean; loop?: boolean; by?: string | ((a: any, b: any) => boolean); name?: string; required?: boolean; as?: string | Component; rootRef?: (el: HTMLElement) => void }>(),
   { modelValue: undefined, defaultValue: undefined, orientation: 'vertical', dir: 'ltr', as: 'div', by: undefined },
 )
 const emit = defineEmits<{ 'update:modelValue': [value: unknown]; highlight: [payload: { ref: HTMLElement; value: unknown } | undefined]; entryFocus: [e: CustomEvent]; leave: [e: Event] }>()
-const inner = ref(props.defaultValue ?? (props.multiple ? [] : undefined))
+const inner = ref<unknown>(props.defaultValue ?? (props.multiple ? [] : undefined))
 const model = computed({
   get: () => (props.modelValue === undefined ? inner.value : props.modelValue),
   set: (v) => {

@@ -8,7 +8,7 @@ import ListboxContent from './ListboxContent.vue'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(
-  defineProps<{ position?: 'inline' | 'popper'; side?: Side; align?: Align; sideOffset?: number; alignOffset?: number; avoidCollisions?: boolean; collisionPadding?: number; hideWhenEmpty?: boolean; forceMount?: boolean }>(),
+  defineProps<{ position?: 'inline' | 'popper'; side?: Side; align?: Align; sideOffset?: number; alignOffset?: number; avoidCollisions?: boolean; collisionPadding?: number | Partial<Record<Side, number>>; hideWhenEmpty?: boolean; forceMount?: boolean }>(),
   { position: 'inline', side: 'bottom', align: 'start', sideOffset: 0, alignOffset: 0, avoidCollisions: true, collisionPadding: 0 },
 )
 const emit = defineEmits<{ escapeKeyDown: [e: KeyboardEvent]; pointerDownOutside: [e: Event]; interactOutside: [e: Event]; focusOutside: [e: Event] }>()

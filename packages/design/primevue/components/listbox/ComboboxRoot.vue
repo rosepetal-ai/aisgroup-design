@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 // reka-ui's ComboboxRoot on the kit: the value, the open list and the search that filters its options.
 import { computed, nextTick, ref, toRef } from 'vue'
 import { useId } from '../primitive'
@@ -27,12 +28,12 @@ const props = withDefaults(
     dir?: 'ltr' | 'rtl'
     name?: string
     required?: boolean
-    as?: string
+    as?: string | Component
   }>(),
   { modelValue: undefined, defaultValue: undefined, open: undefined, resetSearchTermOnBlur: true, resetSearchTermOnSelect: true, highlightOnHover: true, by: undefined, dir: 'ltr', as: 'div' },
 )
 const emit = defineEmits<{ 'update:modelValue': [value: unknown]; 'update:open': [value: boolean]; highlight: [payload: unknown] }>()
-const innerModel = ref(props.defaultValue ?? (props.multiple ? [] : undefined))
+const innerModel = ref<unknown>(props.defaultValue ?? (props.multiple ? [] : undefined))
 const model = computed({
   get: () => (props.modelValue === undefined ? innerModel.value : props.modelValue),
   set: (v) => {

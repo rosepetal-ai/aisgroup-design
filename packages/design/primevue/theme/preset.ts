@@ -25,9 +25,6 @@ const v = (name: string): string => `var(--ais-${name})`
 /** A role mixed with transparent, like Tailwind's `bg-x/10`. */
 const tint = (name: string, percent: number | string): string =>
   `color-mix(in srgb, var(--ais-${name}) ${typeof percent === 'number' ? `${percent}%` : percent}, transparent)`
-/** A soft tone over the popover surface (Sonner). */
-const onCard = (name: string, percent: number): string =>
-  `color-mix(in oklab, var(--ais-${name}) ${percent}%, var(--ais-card))`
 /** The colours read variables that already switch with `.dark`: the same tokens in both schemes. */
 function both<T>(tokens: T): { light: T; dark: T } {
   return { light: tokens, dark: tokens }

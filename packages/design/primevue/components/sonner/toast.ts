@@ -1,6 +1,7 @@
 // The package's toast(), from vue-sonner, on PrimeVue's ToastService: toast('Copied'), toast.success(title,
 // { description }), toast.error, toast.warning, toast.info, toast.loading, toast.dismiss(id). AisToaster shows them;
 // a PrimeVue useToast().add() in the same app shows the same way.
+// @ts-expect-error PrimeVue ships no types for its toast bus
 import ToastEventBus from 'primevue/toasteventbus'
 
 export type AisToastType = 'default' | 'success' | 'error' | 'warning' | 'info' | 'loading'

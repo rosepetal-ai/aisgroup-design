@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 // reka-ui's ListboxContent: the role listbox that takes the keys.
 import { ref, watch } from 'vue'
 import { useListbox } from './context'
 
-const props = withDefaults(defineProps<{ as?: string; elRef?: (el: HTMLElement) => void }>(), { as: 'div', elRef: undefined })
+const props = withDefaults(defineProps<{ as?: string | Component; elRef?: (el: HTMLElement) => void }>(), { as: 'div', elRef: undefined })
 const ctx = useListbox()
 const clicked = ref(false)
 const el = ref<HTMLElement>()

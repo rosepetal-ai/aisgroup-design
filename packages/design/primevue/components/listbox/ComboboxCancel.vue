@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 // reka-ui's ComboboxCancel: clears the search (and the value with reset-model-value-on-clear).
 import { useCombobox } from './combobox'
 
-withDefaults(defineProps<{ as?: string }>(), { as: 'button' })
+withDefaults(defineProps<{ as?: string | Component }>(), { as: 'button' })
 const ctx = useCombobox()
 function clear() {
   if (ctx.input.value) {

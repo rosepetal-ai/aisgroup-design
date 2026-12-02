@@ -23,11 +23,11 @@ const emit = defineEmits<{ 'update:modelValue': [value: unknown] }>()
 const inner = ref(props.defaultValue ?? (props.type === 'multiple' ? [] : undefined))
 const value = computed(() => (props.modelValue === undefined ? inner.value : props.modelValue))
 function toggle(item: unknown, on: boolean) {
-  let next: unknown
+  let next: typeof inner.value
   if (props.type === 'multiple') {
     const list = Array.isArray(value.value) ? (value.value as unknown[]) : []
     next = on ? [...list, item] : list.filter((v) => v !== item)
-  } else next = on ? item : undefined
+  } else next = on ? (item as typeof next) : undefined
   inner.value = next
   emit('update:modelValue', next)
 }

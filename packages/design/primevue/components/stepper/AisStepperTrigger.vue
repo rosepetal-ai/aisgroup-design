@@ -41,7 +41,7 @@ function key(e: KeyboardEvent) {
     ref="el"
     type="button"
     :data-state="item.state.value"
-    :disabled="item.disabled.value || !item.reachable.value ? '' : undefined"
+    :disabled="item.disabled.value || !item.reachable.value || undefined"
     :data-disabled="item.disabled.value || !item.reachable.value ? '' : undefined"
     :data-orientation="root.orientation.value"
     :tabindex="item.reachable.value ? 0 : -1"

@@ -32,7 +32,7 @@ providePagination({ page, pageCount, items, disabled: toRef(props, 'disabled'), 
     :total-records="total"
     :first="(page - 1) * itemsPerPage"
     :pt="{ paginatorContainer: { 'data-slot': 'pagination', 'aria-label': 'pagination', class: cn('mx-auto flex w-full justify-center', props.class) }, root: { class: 'contents' } }"
-    @page="(e: { page: number }) => go(e.page + 1)"
+    @page="(e) => go(e.page + 1)"
   >
     <template #container>
       <slot :page="page" :page-count="pageCount" />

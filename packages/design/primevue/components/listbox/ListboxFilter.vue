@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 // reka-ui's ListboxFilter: a text box over the list that keeps the focus; the arrows and Enter act on the list and
 // typing highlights the first option left.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Primitive } from '../primitive'
 import { useListbox } from './context'
 
-const props = withDefaults(defineProps<{ modelValue?: string; autoFocus?: boolean; disabled?: boolean; as?: string; asChild?: boolean }>(), { modelValue: undefined, as: 'input' })
+const props = withDefaults(defineProps<{ modelValue?: string; autoFocus?: boolean; disabled?: boolean; as?: string | Component; asChild?: boolean }>(), { modelValue: undefined, as: 'input' })
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 const ctx = useListbox()
 const inner = ref('')

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 // reka-ui's ComboboxInput: role combobox; typing opens the list and filters it, the arrows open it, and the text
 // goes back to the chosen value when the list closes.
 import { nextTick, onMounted, ref, watch } from 'vue'
@@ -6,7 +7,7 @@ import { useCombobox } from './combobox'
 import { useListbox } from './context'
 import ListboxFilter from './ListboxFilter.vue'
 
-const props = withDefaults(defineProps<{ modelValue?: string; displayValue?: (v: any) => string; autoFocus?: boolean; disabled?: boolean; as?: string; asChild?: boolean }>(), { modelValue: undefined, displayValue: undefined, as: 'input' })
+const props = withDefaults(defineProps<{ modelValue?: string; displayValue?: (v: any) => string; autoFocus?: boolean; disabled?: boolean; as?: string | Component; asChild?: boolean }>(), { modelValue: undefined, displayValue: undefined, as: 'input' })
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 const ctx = useCombobox()
 const listbox = useListbox()

@@ -92,7 +92,7 @@ export const Separator = defineComponent({
   props: {
     orientation: { type: String as PropType<'horizontal' | 'vertical'>, default: 'horizontal' },
     decorative: { type: Boolean, default: false },
-    as: { type: String, default: 'div' },
+    as: { type: [String, Object, Function] as PropType<string | Component>, default: 'div' },
   },
   setup(props, { slots }) {
     return () =>

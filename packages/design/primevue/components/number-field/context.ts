@@ -105,7 +105,7 @@ export function useNumberField(props: NumberFieldProps, value: Ref<number | null
     value.value = isNaN(n) ? undefined : fix(n)
     if (input.value) input.value.value = raw.length ? text.value : raw
   }
-  const inputMode = computed(() => (formatter.value.resolvedOptions().maximumFractionDigits > 0 ? 'decimal' : 'numeric'))
+  const inputMode = computed(() => ((formatter.value.resolvedOptions().maximumFractionDigits ?? 0) > 0 ? 'decimal' : 'numeric'))
   return { input, text, inputMode, decreaseDisabled, increaseDisabled, change, edge, apply, value }
 }
 

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 // The picture of AisAvatar, shown once it has loaded.
-import { onMounted, watch } from 'vue'
+import { onMounted, watch, type ImgHTMLAttributes } from 'vue'
 import { useAvatar } from './context'
 
-const props = defineProps<{ src: string; alt?: string; referrerPolicy?: string; crossOrigin?: string }>()
+const props = defineProps<{ src: string; alt?: string; referrerPolicy?: ImgHTMLAttributes['referrerpolicy']; crossOrigin?: ImgHTMLAttributes['crossorigin'] }>()
 const { status } = useAvatar()
 function load() {
   if (!props.src) return (status.value = 'error')
