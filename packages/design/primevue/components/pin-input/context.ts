@@ -1,9 +1,8 @@
-// What AisPinInput's slots share, as reka-ui's PinInputRoot: the values, one per box, and the boxes in order.
-import type { Ref } from 'vue'
-import { createContext } from '../primitive'
+// What AisPinInput hands its groups: the characters, one per box, and how the boxes take them.
+import type { InjectionKey, Ref } from 'vue'
 
 export type PinValue = (string | number | undefined)[]
-export const [usePinInput, providePinInput] = createContext<{
+export const pinInputKey: InjectionKey<{
   values: Ref<PinValue>
   set: (values: PinValue) => void
   numeric: Ref<boolean>
@@ -11,6 +10,5 @@ export const [usePinInput, providePinInput] = createContext<{
   mask: Ref<boolean>
   placeholder: Ref<string>
   disabled: Ref<boolean>
-  complete: Ref<boolean>
-  inputs: Ref<HTMLInputElement[]>
-}>('AisPinInput')
+  id: Ref<string | undefined>
+}> = Symbol('AisPinInput')

@@ -112,6 +112,9 @@ export const classes: Record<string, string[]> = {
   'input/Input': [
     "dark:bg-ais-input/30 border-ais-input focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 h-9 rounded-md border bg-ais-background px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] file:h-7 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent file:text-ais-foreground placeholder:text-ais-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
   ],
+  'input-group/InputGroup': [
+    "border-ais-input bg-ais-background dark:bg-ais-input/30 has-[[data-slot=input-group-control]:focus-visible]:border-ais-ring has-[[data-slot=input-group-control]:focus-visible]:ring-ais-ring/15 has-[[data-slot][aria-invalid=true]]:ring-ais-destructive/20 has-[[data-slot][aria-invalid=true]]:border-ais-destructive dark:has-[[data-slot][aria-invalid=true]]:ring-ais-destructive/40 h-9 rounded-md border shadow-xs transition-[color,box-shadow] has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 group/input-group relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto"
+  ],
   'item/ItemSeparator': [
     "my-2"
   ],
@@ -120,6 +123,9 @@ export const classes: Record<string, string[]> = {
   ],
   'number-field/NumberField': [
     "grid gap-1.5"
+  ],
+  'number-field/NumberFieldContent': [
+    "relative [&>[data-slot=input]]:has-[[data-slot=increment]]:pr-5 [&>[data-slot=input]]:has-[[data-slot=decrement]]:pl-5"
   ],
   'number-field/NumberFieldDecrement': [
     "absolute inset-y-0 left-0 flex items-center px-3 disabled:cursor-not-allowed disabled:opacity-20",
@@ -160,6 +166,9 @@ export const classes: Record<string, string[]> = {
   ],
   'pin-input/PinInput': [
     "flex items-center gap-2 has-disabled:opacity-50 disabled:cursor-not-allowed"
+  ],
+  'pin-input/PinInputGroup': [
+    "flex items-center"
   ],
   'pin-input/PinInputSlot': [
     "border-ais-input focus:border-ais-ring focus:ring-ais-ring/15 focus:aria-invalid:ring-ais-destructive/20 bg-ais-background dark:bg-ais-input/30 dark:focus:aria-invalid:ring-ais-destructive/40 aria-invalid:border-ais-destructive focus:aria-invalid:border-ais-destructive relative flex h-9 w-9 items-center justify-center border-y border-r text-sm shadow-xs transition-all outline-none text-center first:rounded-l-md first:border-l last:rounded-r-md focus:z-10 focus:ring-3"
