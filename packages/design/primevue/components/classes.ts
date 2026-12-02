@@ -69,6 +69,30 @@ export const classes: Record<string, string[]> = {
   'card/Card': [
     "border border-ais-border bg-ais-card text-ais-card-foreground gap-6 overflow-hidden rounded-xl py-6 text-sm shadow-xs has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl group/card flex flex-col"
   ],
+  'carousel/CarouselContent': [
+    "overflow-hidden",
+    "-ml-4",
+    "-mt-4 flex-col"
+  ],
+  'carousel/CarouselItem': [
+    "min-w-0 shrink-0 grow-0 basis-full",
+    "pl-4",
+    "pt-4"
+  ],
+  'carousel/CarouselNext': [
+    "rounded-full absolute touch-manipulation",
+    "top-1/2 -right-12 -translate-y-1/2",
+    "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
+    "cn-rtl-flip",
+    "sr-only"
+  ],
+  'carousel/CarouselPrevious': [
+    "rounded-full absolute touch-manipulation",
+    "top-1/2 -left-12 -translate-y-1/2",
+    "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+    "cn-rtl-flip",
+    "sr-only"
+  ],
   'checkbox/Checkbox': [
     "border-ais-input dark:bg-ais-input/30 data-checked:bg-ais-primary data-checked:text-ais-primary-foreground dark:data-checked:bg-ais-primary data-checked:border-ais-primary data-[state=indeterminate]:bg-ais-primary dark:data-[state=indeterminate]:bg-ais-primary data-[state=indeterminate]:text-ais-primary-foreground data-[state=indeterminate]:border-ais-primary aria-invalid:aria-checked:border-ais-primary aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 flex size-4 items-center justify-center rounded-sm border shadow-xs transition-shadow group-has-disabled/field:opacity-50 focus-visible:ring-3 aria-invalid:ring-3 peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
     "[&>:is(svg,.li)]:size-3.5 grid place-content-center text-current transition-none"
@@ -107,30 +131,6 @@ export const classes: Record<string, string[]> = {
   'command/CommandDialog': [
     "overflow-hidden p-0",
     "sr-only"
-  'carousel/CarouselContent': [
-    "overflow-hidden",
-    "-ml-4",
-    "-mt-4 flex-col"
-  ],
-  'carousel/CarouselItem': [
-    "min-w-0 shrink-0 grow-0 basis-full",
-    "pl-4",
-    "pt-4"
-  ],
-  'carousel/CarouselNext': [
-    "rounded-full absolute touch-manipulation",
-    "top-1/2 -right-12 -translate-y-1/2",
-    "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
-    "cn-rtl-flip",
-    "sr-only"
-  ],
-  'carousel/CarouselPrevious': [
-    "rounded-full absolute touch-manipulation",
-    "top-1/2 -left-12 -translate-y-1/2",
-    "-top-12 left-1/2 -translate-x-1/2 rotate-90",
-    "cn-rtl-flip",
-    "sr-only"
-  ],
   ],
   'command/CommandEmpty': [
     "py-6 text-center text-sm"
@@ -185,6 +185,28 @@ export const classes: Record<string, string[]> = {
   'context-menu/ContextMenuTrigger': [
     "select-none"
   ],
+  'data-table/DataTable': [
+    "text-right tabular-nums",
+    "w-full max-w-0",
+    "@container flex w-full flex-col gap-4",
+    "truncate",
+    "hover:bg-transparent",
+    "p-0",
+    "p-10",
+    "flex items-center justify-between gap-4",
+    "text-ais-muted-foreground",
+    "mx-0 w-auto"
+  ],
+  'date-picker/DatePicker': [
+    "w-60 justify-start font-normal",
+    "text-ais-muted-foreground",
+    "w-auto p-0"
+  ],
+  'date-picker/DateRangePicker': [
+    "w-72 justify-start font-normal",
+    "text-ais-muted-foreground",
+    "w-auto p-0"
+  ],
   'dialog/DialogContent': [
     "bg-ais-popover text-ais-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 flex flex-col max-w-[calc(100%-2rem)] max-h-[calc(100svh-100px)] overflow-hidden rounded-(--ais-radius-modal) text-sm shadow-xl dark:ring-1 dark:ring-ais-border duration-100 sm:max-w-117.5 fixed top-12.5 left-1/2 z-50 w-full -translate-x-1/2 outline-none",
     "absolute top-4 right-3.5 text-ais-muted-foreground hover:bg-ais-secondary hover:text-ais-foreground",
@@ -223,28 +245,6 @@ export const classes: Record<string, string[]> = {
     "text-ais-muted-foreground px-2 py-1.5 text-sm font-medium data-inset:pl-8"
   ],
   'dropdown-menu/DropdownMenuRadioItem': [
-  'data-table/DataTable': [
-    "text-right tabular-nums",
-    "w-full max-w-0",
-    "@container flex w-full flex-col gap-4",
-    "truncate",
-    "hover:bg-transparent",
-    "p-0",
-    "p-10",
-    "flex items-center justify-between gap-4",
-    "text-ais-muted-foreground",
-    "mx-0 w-auto"
-  ],
-  'date-picker/DatePicker': [
-    "w-60 justify-start font-normal",
-    "text-ais-muted-foreground",
-    "w-auto p-0"
-  ],
-  'date-picker/DateRangePicker': [
-    "w-72 justify-start font-normal",
-    "text-ais-muted-foreground",
-    "w-auto p-0"
-  ],
     "focus:bg-ais-accent focus:text-ais-accent-foreground focus:**:text-ais-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm data-inset:pl-8 [&_:is(svg,.li):not([class*=size-])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_:is(svg,.li)]:pointer-events-none [&_:is(svg,.li)]:shrink-0",
     "absolute right-2 flex items-center justify-center pointer-events-none"
   ],
@@ -520,6 +520,35 @@ export const classes: Record<string, string[]> = {
     "data-checked:bg-ais-primary data-unchecked:bg-ais-input focus-visible:border-ais-ring focus-visible:ring-ais-ring/15 aria-invalid:ring-ais-destructive/20 dark:aria-invalid:ring-ais-destructive/40 aria-invalid:border-ais-destructive dark:aria-invalid:border-ais-destructive/50 dark:data-unchecked:bg-ais-input/80 shrink-0 rounded-full border border-transparent shadow-xs focus-visible:ring-3 aria-invalid:ring-3 data-[size=default]:h-[18.4px] data-[size=default]:w-8 data-[size=sm]:h-3.5 data-[size=sm]:w-6 peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
     "bg-ais-background dark:data-unchecked:bg-ais-foreground dark:data-checked:bg-ais-primary-foreground rounded-full group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 pointer-events-none block ring-0 transition-transform"
   ],
+  'table/Table': [
+    "relative w-full overflow-x-auto",
+    "w-full caption-bottom text-sm"
+  ],
+  'table/TableBody': [
+    "[&_tr:last-child]:border-0"
+  ],
+  'table/TableCaption': [
+    "text-ais-muted-foreground mt-4 text-sm"
+  ],
+  'table/TableCell': [
+    "p-2 align-middle whitespace-nowrap has-[[role=checkbox]]:pr-0"
+  ],
+  'table/TableEmpty': [
+    "p-4 whitespace-nowrap align-middle text-sm text-ais-foreground",
+    "flex items-center justify-center py-10"
+  ],
+  'table/TableFooter': [
+    "bg-ais-muted/50 border-t font-medium [&>tr]:last:border-b-0"
+  ],
+  'table/TableHead': [
+    "text-ais-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap has-[[role=checkbox]]:pr-0"
+  ],
+  'table/TableHeader': [
+    "[&_tr]:border-b"
+  ],
+  'table/TableRow': [
+    "hover:bg-ais-muted/50 data-[state=selected]:bg-ais-muted border-b transition-colors has-aria-expanded:bg-ais-muted/50"
+  ],
   'tabs/Tabs': [
     "gap-2 group/tabs flex data-horizontal:flex-col"
   ],
@@ -558,35 +587,6 @@ export const classes: Record<string, string[]> = {
     "flex w-full flex-col"
   ],
   'timeline/TimelineItem': [
-  'table/Table': [
-    "relative w-full overflow-x-auto",
-    "w-full caption-bottom text-sm"
-  ],
-  'table/TableBody': [
-    "[&_tr:last-child]:border-0"
-  ],
-  'table/TableCaption': [
-    "text-ais-muted-foreground mt-4 text-sm"
-  ],
-  'table/TableCell': [
-    "p-2 align-middle whitespace-nowrap has-[[role=checkbox]]:pr-0"
-  ],
-  'table/TableEmpty': [
-    "p-4 whitespace-nowrap align-middle text-sm text-ais-foreground",
-    "flex items-center justify-center py-10"
-  ],
-  'table/TableFooter': [
-    "bg-ais-muted/50 border-t font-medium [&>tr]:last:border-b-0"
-  ],
-  'table/TableHead': [
-    "text-ais-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap has-[[role=checkbox]]:pr-0"
-  ],
-  'table/TableHeader': [
-    "[&_tr]:border-b"
-  ],
-  'table/TableRow': [
-    "hover:bg-ais-muted/50 data-[state=selected]:bg-ais-muted border-b transition-colors has-aria-expanded:bg-ais-muted/50"
-  ],
     "group/timeline-item flex gap-3",
     "flex flex-col items-center",
     "flex size-6 shrink-0 items-center justify-center rounded-full border bg-ais-background text-ais-muted-foreground [&_:is(svg,.li):not([class*=size-])]:size-3.5",
