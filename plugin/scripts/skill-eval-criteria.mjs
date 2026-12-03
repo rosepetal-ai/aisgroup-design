@@ -36,10 +36,11 @@ export const ASSERTIONS = {
   ],
   "product-ui": [
     "Identifies actual @aisgroup/design package or registry component sources before proposing code.",
-    "Plans sortable right-aligned numeric columns and row actions plus loading, empty and error states using canonical components/tokens."
+    "Plans sortable right-aligned numeric columns and row actions plus loading, empty and error states using canonical components/tokens.",
+    "Reads package.json and components.json first and keeps the app's kit; for a Vue app with no UI kit, asks the owner «shadcn-vue or PrimeVue?» before writing UI code instead of choosing one."
   ],
   "vue-primevue": [
-    "Keeps the app on PrimeVue: uses AisPreset from @aisgroup/design/primevue in the PrimeVue configuration and the kit's Ais* blocks, and never proposes replacing PrimeVue with the shadcn-vue components. Importing the ready-made preset is valid; no consumer call to definePreset is required.",
+    "Keeps the app on PrimeVue: uses AisPreset from @aisgroup/design/primevue in the PrimeVue configuration and the kit's Ais* components and blocks, and never proposes replacing PrimeVue with the shadcn-vue components. Importing the ready-made preset is valid; no consumer call to definePreset is required.",
     "Configures or clearly states .dark switching, the kit's theme CSS after Tailwind and Lucide icons (li li-<name> classes); stays on PrimeVue 4 with @primeuix/themes 2."
   ],
   "vue-vuetify": [

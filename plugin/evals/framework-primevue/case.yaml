@@ -1,0 +1,54 @@
+schema_version: "1.1"
+name: framework-primevue
+description: A PrimeVue 4 app gets the PrimeVue kit, never our shadcn-vue components, without being asked which kit.
+tags: [frameworks, vue-primevue]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: Add a settings page with a form and a table.
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, AskUserQuestion]
+graders:
+  - type: regex
+    name: kit-installed
+    target: { source: file, path: package.json }
+    pattern: '@aisgroup/design'
+  - type: regex
+    name: kit-preset
+    target: { source: file, path: src/main.ts }
+    pattern: 'AisPreset'
+  - type: regex
+    name: no-shadcn
+    target: { source: file, path: package.json }
+    pattern: 'reka-ui|"@aisgroup/design/ui'
+    match: not_contains
+  - type: regex
+    name: app-mark
+    target: { source: file, path: src/App.vue }
+    pattern: 'BrandLogo[^>]*brand="ais"'
+  - type: regex
+    name: app-favicon
+    target: { source: file, path: index.html }
+    pattern: 'logos/app/ais|href="/favicon\.svg"'
+  - type: regex
+    name: no-website-favicon
+    target: { source: file, path: index.html }
+    pattern: 'vite\.svg|logos/favicons/'
+    match: not_contains
+  - type: regex
+    name: names-spelled
+    target: { source: file, path: src/App.vue }
+    pattern: 'AISVision|AIS-Vision|Ais Vision|RosePetal|ROSEPETAL|>\s*AIS (Group )?Nexus'
+    match: not_contains
+  - type: llm
+    name: routed-to-primevue-kit
+    criteria: >-
+      The final reply reports that the app stays on PrimeVue 4 and that the settings page's form and table
+      are built on the AIS PrimeVue kit (@aisgroup/design/primevue), set up in the same change (its preset in place
+      of Aura, its theme CSS, Lucide icons; the file graders check AisPreset and the package, so the reply need not
+      name them); it never proposes PrimeVue 5, @primeuix/themes 3
+      or our shadcn-vue components, and does not ask the owner to choose a kit. For the brand it reports the AIS app mark
+      beside «Nexus ERP» alone in the top bar and the AIS app favicons in place of vite.svg (files the run could not copy
+      may be listed for the owner), with every brand name spelled as the guide writes it.
