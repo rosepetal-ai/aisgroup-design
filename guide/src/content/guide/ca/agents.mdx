@@ -42,12 +42,12 @@ Les skills, el MCP de disseny i les fotos de marca no necessiten res més. L’e
 
 Després enganxa les teves fotos al terminal i digues què necessites. L’estudi tria la plantilla, edita la font (qualsevol text o imatge pel seu espai), la comprova amb la marca i et mostra el resultat. Revisa’l, demana canvis i exporta el PDF, el PNG o el PowerPoint quan estigui bé. No es publica ni es puja res si no ho demanes.
 
-## Portar una aplicació als components de Rosepetal
+## Portar una aplicació al nostre disseny
 
-El plugin també porta les aplicacions de producte als components de Rosepetal (`@aisgroup/design`, shadcn-vue). Obre Claude Code al repositori de l’aplicació i demana:
+El plugin també porta les aplicacions de producte al nostre disseny, sobre el kit d’UI que cadascuna ja té. Primer llegeix el package.json de l’aplicació: una aplicació amb shadcn-vue fa servir els nostres components (`@aisgroup/design`), una amb PrimeVue el kit de PrimeVue (`@aisgroup/design/primevue`) i una amb Vuetify el seu adaptador. Si és una aplicació nova sense kit d’UI, et pregunta «shadcn-vue o PrimeVue?» abans d’instal·lar-ne cap. Obre Claude Code al repositori de l’aplicació i demana:
 
 ```
-Redissenya [l’aplicació / la pantalla] amb el nostre sistema shadcn-vue i @aisgroup/design. Primer passa l’auditoria d’UI sobre src/ i la comparació de temes sobre el CSS del tema de l’aplicació, i mostra’m els resultats. Després canvia una família de components cada vegada i conserva totes les dades, les accions i els estats de càrrega, buit i error. Compila després de cada pas i revisa el mode clar i el fosc.
+Redissenya [l’aplicació / la pantalla] amb el nostre disseny (@aisgroup/design) sobre el kit d’UI que ja té. Primer passa l’auditoria d’UI sobre src/ i la comparació de temes sobre el CSS del tema de l’aplicació, i mostra’m els resultats. Després canvia una família de components cada vegada i conserva totes les dades, les accions i els estats de càrrega, buit i error. Compila després de cada pas i revisa el mode clar i el fosc.
 ```
 
 ## Un encàrrec de partida

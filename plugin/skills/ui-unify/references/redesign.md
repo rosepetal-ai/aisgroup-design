@@ -1,6 +1,6 @@
 # Redesign an existing app
 
-Brings a Vue app onto our design, blocks, Lucide icons and brand, on the UI framework it already has, keeping every behaviour ([the app's UI framework](../../_shared/references/frameworks.md)). A PrimeVue app stays on PrimeVue with the kit of `@aisgroup/design/primevue` (vue-primevue); a Vuetify app stays on Vuetify with its adapter (vue-vuetify); an app on another framework keeps it, with our tokens in its theming; only an app on its own styles, with no UI framework, moves onto our components. Never add a second UI kit and never remove the app's own: moving to another framework is the owner's decision, asked for explicitly, never a step of this procedure.
+Brings a Vue app onto our design, blocks, Lucide icons and brand, on the UI framework it already has, keeping every behaviour ([the app's UI framework](../../_shared/references/frameworks.md)). A PrimeVue app stays on PrimeVue with the kit of `@aisgroup/design/primevue` (vue-primevue); a Vuetify app stays on Vuetify with its adapter (vue-vuetify); an app on another framework keeps it, with our tokens in its theming; an app on its own styles, with no UI kit, gets the one its owner picks when asked «shadcn-vue or PrimeVue?». Never add a second UI kit and never remove the app's own: moving to another framework is the owner's decision, asked for explicitly, never a step of this procedure.
 
 ## 1. Read before changing
 
@@ -10,16 +10,16 @@ Brings a Vue app onto our design, blocks, Lucide icons and brand, on the UI fram
 
 ## 2. Set up
 
-- **On PrimeVue:** install `@aisgroup/design` and set up its PrimeVue kit (vue-primevue, adapter.md): AisPreset, the theme CSS and the Lucide classes. Skip the shadcn-vue steps below.
+- **On PrimeVue:** install and set up the PrimeVue kit as [frameworks.md, PrimeVue](../../_shared/references/frameworks.md#primevue) says (vue-primevue). Skip the shadcn-vue steps below.
 - **On Vuetify:** set up the Vuetify adapter and the app adapter (vue-vuetify, adapter.md). Skip the shadcn-vue steps below.
 - **On another framework:** put our tokens (`design_code kind=tailwind`) in its own theming. Skip the shadcn-vue steps below.
-- **On our components, or on the app's own styles:** install `@aisgroup/design` from npm, never by copying files: `npm install @aisgroup/design`. An app that cannot take the package uses the shadcn-vue registry instead: `npx shadcn-vue@latest add https://design.aisgroup.ai/r/theme.json`, then each component and block it needs (`https://design.aisgroup.ai/r/<name>.json`; `design_code kind=components query=…` finds the names).
-- (Our components.) `components.json` aliases: `components` `@/components`, `ui` `@/components/ui`, `utils` `@/lib/utils`. Import `src/assets/theme.css` after Tailwind.
-- (Our components.) A Vite app with project references (`tsconfig.app.json`) also needs `compilerOptions.paths` (`"@/*": ["./src/*"]`) in the root `tsconfig.json`, or the CLI stops with «resolvedPaths: Required».
-- (Our components.) In a pnpm workspace, run the CLI with `npm_config_ignore_workspace_root_check=true`, or pnpm refuses with `ERR_PNPM_ADDING_TO_ROOT`.
+- **On our components, or on the app's own styles once the owner picked shadcn-vue:** install as [frameworks.md, shadcn-vue](../../_shared/references/frameworks.md#shadcn-vue) says: `@aisgroup/design` from npm, or the registry for an app that copies components in. Without the root `paths`, the CLI stops with «resolvedPaths: Required»; without the pnpm flag, pnpm refuses with `ERR_PNPM_ADDING_TO_ROOT`.
 - Install `@aisgroup/design-lint` (`npm install -D @aisgroup/design-lint`) and run `npx design-lint init` (it only lists what it would write), then `npx design-lint init --write`. The app gets the rules in ESLint, `lint:ui` with a baseline of today's findings, `check:ui`, a CI workflow and the UI section of `AGENTS.md`. The baseline is written once, before the redesign starts; every view you finish leaves its own findings at zero. Every framework takes this step. On our components, then bring the app's copies of the package's components to its current version with `npx design-lint sync --write` (without `--write` it lists them): an older copy brings back bugs the package has fixed.
 
 ## 3. Brand surfaces first
+
+The rules, the same in every kit, are in [brand in the app](../../product-ui/references/brand-in-the-app.md).
+
 
 - **Favicons and app icons:** download the official set (`design_assets kind=app-icon` and `kind=favicon`; software takes its brand's app set, the white mark on the blue tile) and replace the app's. Never redraw, recolour or generate a logo or icon; a script that draws one goes.
 - **Logos:** the official files (`design_assets kind=logo`). Software the whole group uses is signed by AIS Group alone, once per screen; no row of company logos.

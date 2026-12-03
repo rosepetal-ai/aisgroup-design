@@ -11,7 +11,8 @@ export function load(dir) {
   data.software = JSON.parse(fs.readFileSync(path.join(dir, 'examples/software.json'), 'utf8'));
   data.web = JSON.parse(fs.readFileSync(path.join(dir, 'downloads/aisgroup-web/index.json'), 'utf8'));
   data.webSource = f => fs.readFileSync(path.join(dir, 'downloads/aisgroup-web', f), 'utf8');
-  data.themes = Object.fromEntries(['primevue.mjs', 'vuetify.mjs', 'base.css', 'README.md', 'tokens.json'].map(f => [f, fs.readFileSync(path.join(dir, 'downloads/vue-themes', f), 'utf8')]));
+  data.themes = Object.fromEntries(['vuetify.mjs', 'base.css', 'README.md', 'tokens.json'].map(f => [f, fs.readFileSync(path.join(dir, 'downloads/vue-themes', f), 'utf8')]));
+  data.kit = JSON.parse(fs.readFileSync(path.join(dir, 'primevue-kit.json'), 'utf8'));
   data.componentExamples = JSON.parse(fs.readFileSync(path.join(dir, 'component-examples.json'), 'utf8'));
   data.migration = Object.fromEntries(fs.readdirSync(path.join(dir, 'migration')).filter(f => f.endsWith('.json')).sort().map(f => [path.basename(f, '.json'), JSON.parse(fs.readFileSync(path.join(dir, 'migration', f), 'utf8'))]));
   return data;
@@ -38,9 +39,25 @@ export function search(items, query, fields) {
   }).filter(r => r.n).sort((a, b) => b.n - a.n || b.top - a.top).map(r => r.item);
 }
 
-// The PrimeVue and Vuetify adapters: the preset and the files around it, by name or by file name ("base", "base.css").
-const ADAPTER = { preset: kind => `${kind}.mjs`, base: () => 'base.css', readme: () => 'README.md', tokens: () => 'tokens.json' };
-const adapterFile = (kind, name = 'preset') => Object.values(ADAPTER).map(f => f(kind)).find(f => f === name) ?? (Object.hasOwn(ADAPTER, name) && ADAPTER[name](kind));
+// The Vuetify adapter: the preset and the files around it, by name or by file name ("base", "base.css").
+const ADAPTER = { preset: () => 'vuetify.mjs', base: () => 'base.css', readme: () => 'README.md', tokens: () => 'tokens.json' };
+const adapterFile = (name = 'preset') => Object.values(ADAPTER).map(f => f()).find(f => f === name) ?? (Object.hasOwn(ADAPTER, name) && ADAPTER[name]());
+
+// The PrimeVue kit: no name, its items; readme, preset, theme or tokens, that file; an item, its Ais* source and its examples.
+const KIT_FILES = { readme: 'README.md', preset: 'theme/preset.ts', theme: 'theme.css', tokens: 'theme/tokens.css' };
+export const KIT_INSTALL = 'npm install @aisgroup/design primevue@^4 @primeuix/themes@^2 lucide-static @tanstack/vue-table@^9 @fontsource-variable/inter && npm install -D typescript@^5';
+function primevueKit(kit, { name, query, offset }) {
+  const read = 'name=readme: setup and the API map (ours, the kit, plain PrimeVue). name=<item>: its Ais* source and examples. name=preset, theme or tokens: that file.';
+  if (!name) {
+    const items = (query ? search(kit.items, query, i => [`${i.name} ${i.component}`, i.base.join(' ')]) : kit.items).map(({ name, component, base }) => ({ name, component, base }));
+    return { package: '@aisgroup/design/primevue', install: KIT_INSTALL, read, items, total: items.length };
+  }
+  if (Object.hasOwn(KIT_FILES, name)) return { file: KIT_FILES[name], ...chunk(kit[name], offset) };
+  const item = kit.items.find(i => i.name === name);
+  if (!item) throw new Error(`No PrimeVue kit item "${name}". Names: ${[...Object.keys(KIT_FILES), ...kit.items.map(i => i.name)].join(', ')}.`);
+  const source = [...item.files, ...item.examples].map(f => `// ${f.path}\n${f.content}`).join('\n\n');
+  return { name, component: item.component, from: '@aisgroup/design/primevue', base: item.base, files: item.files.map(f => f.path), examples: item.examples.map(e => e.path), install: KIT_INSTALL, ...chunk(source, offset) };
+}
 
 // Migration maps (packages/vue-themes/migration): an entry is one item of a map's longest list (an array, or an
 // object's keys), at the top or one level down. ponytail: shape-agnostic; read a named list if the maps settle on one.
@@ -60,17 +77,27 @@ function migration(maps, { name, query, offset }) {
   const at = offset ?? 0, page = found.slice(at, at + MIGRATION_HITS);
   return { hits: page.map(({ map, entry }) => ({ map, entry })), total: found.length, next: at + page.length < found.length ? at + page.length : null };
 }
+const PRIMEVUE_NOTE = 'For an app on PrimeVue, never these: its kit, design_code kind=primevue.';
+// Logos and favicons say who they are for, so an app never takes a website's favicon or a full logo for its top bar.
+const APP_BRAND = 'Product apps: the app mark beside the product name alone («Nexus ERP», no company in front) in the top bar; tab and install icons from logos/app/<brand>/; the full logo only on sign-in and loading screens.';
+const BRAND_FILES = {
+  logo: () => 'documents and websites; in an app only on sign-in and loading screens',
+  'app-mark': () => 'apps: top bar or sidebar, 24 px, beside the product name',
+  'app-icon': () => 'apps: install and home-screen icons',
+  favicon: url => url.includes('/logos/app/') ? 'apps: browser tab' : 'websites, never an app'
+};
 const EXAMPLE_KINDS = [...EXAMPLE_TYPES, 'software-view', 'pdf', 'image', '3d-model'];
 export const TOOLS = {
   design_code: {
-    description: 'Code: Tailwind theme, Vue registry (search, source, examples), websites\' Astro components (@aisgroup/web), PrimeVue/Vuetify adapters (name: preset, base, readme, tokens), migration maps.',
+    description: 'Code: Tailwind theme, Vue registry (search, source, examples), websites\' Astro components (@aisgroup/web), PrimeVue kit (Ais* components; name: readme, preset, theme or an item), Vuetify adapter (name: preset, base, readme, tokens), migration maps.',
     schema: z.object({ kind: z.enum(['components', 'web', 'tailwind', 'primevue', 'vuetify', 'migration']).optional(), query: text.optional(), name: z.string().regex(/^[A-Za-z0-9.-]{1,40}$/).optional(), offset }).strict(),
     run(data, { kind = 'components', query, name, offset }, base, files) {
       if (kind === 'tailwind') return invoke('design_tokens', data, { format: 'tailwind' }, base, files);
       if (kind === 'migration') return migration(data.migration, { name, query, offset });
-      if (['primevue', 'vuetify'].includes(kind)) {
-        const file = adapterFile(kind, name), at = `${files ?? `${base}/files`}/downloads/vue-themes/`;
-        if (!file) throw new Error(`No ${kind} file "${name}". Names: ${Object.keys(ADAPTER).join(', ')}.`);
+      if (kind === 'primevue') return primevueKit(data.kit, { name, query, offset });
+      if (kind === 'vuetify') {
+        const file = adapterFile(name), at = `${files ?? `${base}/files`}/downloads/vue-themes/`;
+        if (!file) throw new Error(`No vuetify file "${name}". Names: ${Object.keys(ADAPTER).join(', ')}.`);
         return { ...chunk(data.themes[file], offset), file, names: Object.keys(ADAPTER), url: at + file, mapping: at + 'README.md' };
       }
       if (kind === 'web') {
@@ -85,11 +112,11 @@ export const TOOLS = {
         return { ...item, page: page(name), urls: [...item.files, ...item.examples].map(url), ...chunk(source, offset) };
       }
       const result = invoke('design_components', data, { name }, base, files);
-      if (!name) return query ? { ...result, items: search(result.items, query, i => [`${i.name} ${i.title ?? ''}`, i.description]) } : result;
+      if (!name) return { ...(query ? { ...result, items: search(result.items, query, i => [`${i.name} ${i.title ?? ''}`, i.description]) } : result), primevue: PRIMEVUE_NOTE };
       // One item: its files, then its package examples, as one source read in chunks (sidebar alone is over the budget).
-      const { files: sources, ...item } = result, examples = data.componentExamples[name] ?? [];
+      const { files: sources, ...item } = result, examples = data.componentExamples[name] ?? [], kit = item.meta?.primevue;
       const source = [...sources, ...examples].map(f => `// ${f.path}\n${f.content}`).join('\n\n');
-      return { ...item, files: sources.map(f => f.path), examples: examples.map(e => e.path), ...chunk(source, offset) };
+      return { ...item, files: sources.map(f => f.path), examples: examples.map(e => e.path), ...(kit && { primevue: { component: kit.import, base: kit.base, read: `design_code kind=primevue name=${name}` } }), ...chunk(source, offset) };
     }
   },
   design_assets: {
@@ -98,7 +125,9 @@ export const TOOLS = {
     run(data, args, base, files) {
       if (['mascot', 'illustration'].includes(args.kind)) return { assets: APPROVED_MASCOTS, total: 0, next: null, pending: pending.mascots };
       if (args.kind === 'background') args = { ...args, kind: 'pattern' };
-      return invoke('design_assets', data, args, base, files);
+      const r = invoke('design_assets', data, args, base, files);
+      if (!r.assets.some(a => BRAND_FILES[a.kind])) return r;
+      return { ...r, apps: APP_BRAND, assets: r.assets.map(a => BRAND_FILES[a.kind] ? { ...a, for: BRAND_FILES[a.kind](a.url) } : a) };
     }
   },
   design_examples: {
@@ -131,7 +160,7 @@ export const TOOLS = {
     }
   }
 };
-export const INSTRUCTIONS = 'AIS Group Design downloads: Code, Assets, Examples, Standards. Read-only. Use registry/package source and tokens; never invent brand rules or product facts. Mascots held back; no machine CAD/models. Exterior renders only. Essential 1: Keep it simple.';
+export const INSTRUCTIONS = 'AIS Group Design downloads: Code, Assets, Examples, Standards. Read-only. Use registry/package source and tokens; never invent brand rules or product facts. Vue app: read its package.json first; reka-ui/shadcn-vue: kind=components, PrimeVue: kind=primevue, Vuetify: kind=vuetify; no UI kit yet: ask the owner «shadcn-vue or PrimeVue?». Never move an app to another kit. In an app: the app mark and the product name alone, app favicons from logos/app; names exact (AIS Vision Systems, Rosepetal; never AISVision, RosePetal). Mascots held back; no machine CAD/models. Exterior renders only. Essential 1: Keep it simple.';
 const omit = new Set(['maxLength', 'minLength', 'pattern', 'maximum', 'minimum', 'default', '$schema', 'additionalProperties']);
 const lean = value => Array.isArray(value) ? value.map(lean) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).filter(([k]) => !omit.has(k)).map(([k, v]) => [k, lean(v)])) : value;
 // The SDK's own schema check would refuse a bad enum without naming the valid values; the zod check in each call does.
