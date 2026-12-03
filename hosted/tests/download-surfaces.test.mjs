@@ -26,15 +26,14 @@ test('four download surfaces are read-only, non-destructive and below 700 estima
   assert(estimate < 700, `~${estimate}`);
   for (const tool of tools) { assert.equal(tool.annotations.readOnlyHint, true); assert.equal(tool.annotations.destructiveHint, false); }
 });
-test('Code searches existing components and serves both generated adapters', async () => {
+test('Code searches existing components and serves the Vuetify adapter', async () => {
   const r = await call('design_code', { query: 'button' });
   assert(r.items.some(i => i.name === 'button'));
-  for (const kind of ['primevue', 'vuetify']) {
-    const adapter = await call('design_code', { kind });
-    assert.equal((await fetch(adapter.url)).status, 200);
-    assert.equal((await fetch(adapter.mapping)).status, 200);
-    assert(adapter.text.includes(kind === 'primevue' ? 'definePreset' : 'aisLight'));
-  }
+  assert.match(r.primevue, /kind=primevue/, 'the list sends a PrimeVue app to its kit');
+  const adapter = await call('design_code', { kind: 'vuetify' });
+  assert.equal((await fetch(adapter.url)).status, 200);
+  assert.equal((await fetch(adapter.mapping)).status, 200);
+  assert(adapter.text.includes('aisLight'));
 });
 test('Code serves the websites\' package: every catalogued component, its source, examples and files', async () => {
   const list = await call('design_code', { kind: 'web' });
@@ -116,20 +115,46 @@ test('Code returns a component with its package examples, in chunks under the bu
   assert(side.examples.length > 0 && side.text.includes(`// ${side.examples[0]}\n`));
 });
 
-test('PrimeVue and Vuetify serve the preset, base.css, README and tokens by name', async () => {
-  const want = { preset: null, base: 'base.css', readme: 'README.md', tokens: 'tokens.json' };
-  for (const kind of ['primevue', 'vuetify']) {
-    for (const [name, file] of Object.entries({ ...want, preset: `${kind}.mjs` })) {
-      const r = await readAll({ kind, name });
-      assert.equal(r.file, file);
-      assert.deepEqual(r.names, Object.keys(want));
-      assert.equal(r.text, fs.readFileSync(new URL(`downloads/vue-themes/${file}`, DATA), 'utf8'), `${kind} ${name}`);
-      assert.equal((await fetch(r.url)).status, 200, r.url);
-    }
-    assert.equal((await call('design_code', { kind })).file, `${kind}.mjs`, 'the preset by default');
-    for (const name of ['base.css', 'README.md', `${kind}.mjs`]) assert.equal((await call('design_code', { kind, name })).file, name, 'a file name works too');
-    for (const name of ['nope', 'constructor', kind === 'primevue' ? 'vuetify.mjs' : 'primevue.mjs']) assert.match(await refusal('design_code', { kind, name }), /Names: preset, base, readme, tokens/);
+test('Vuetify serves the preset, base.css, README and tokens by name', async () => {
+  const want = { preset: 'vuetify.mjs', base: 'base.css', readme: 'README.md', tokens: 'tokens.json' };
+  for (const [name, file] of Object.entries(want)) {
+    const r = await readAll({ kind: 'vuetify', name });
+    assert.equal(r.file, file);
+    assert.deepEqual(r.names, Object.keys(want));
+    assert.equal(r.text, fs.readFileSync(new URL(`downloads/vue-themes/${file}`, DATA), 'utf8'), name);
+    assert.equal((await fetch(r.url)).status, 200, r.url);
   }
+  assert.equal((await call('design_code', { kind: 'vuetify' })).file, 'vuetify.mjs', 'the preset by default');
+  for (const name of ['base.css', 'README.md', 'vuetify.mjs']) assert.equal((await call('design_code', { kind: 'vuetify', name })).file, name, 'a file name works too');
+  for (const name of ['nope', 'constructor', 'primevue.mjs']) assert.match(await refusal('design_code', { kind: 'vuetify', name }), /Names: preset, base, readme, tokens/);
+});
+
+test('PrimeVue serves the kit: its items, README, preset, theme and each item\'s Ais* source with its examples', async () => {
+  const KIT = new URL('../../packages/design/primevue/', import.meta.url), kit = f => fs.readFileSync(new URL(f, KIT), 'utf8');
+  const list = await call('design_code', { kind: 'primevue' });
+  assert.equal(list.package, '@aisgroup/design/primevue');
+  assert.match(list.install, /primevue@\^4 @primeuix\/themes@\^2 lucide-static/);
+  const registry = fs.readdirSync(new URL('r/', DATA)).map(f => JSON.parse(fs.readFileSync(new URL(`r/${f}`, DATA), 'utf8'))).filter(i => i.meta?.primevue);
+  assert.deepEqual(list.items.map(i => i.name).sort(), registry.map(i => i.name).sort(), 'every registry item with a kit counterpart');
+  assert.deepEqual(list.items.find(i => i.name === 'select'), { name: 'select', component: 'AisSelect', base: ['Select'] });
+  assert.equal((await call('design_code', { kind: 'primevue', query: 'datatable' })).items[0].name, 'data-table');
+  for (const [name, file] of Object.entries({ readme: 'README.md', preset: 'theme/preset.ts', theme: 'theme.css', tokens: 'theme/tokens.css' })) {
+    const r = await readAll({ kind: 'primevue', name });
+    assert.equal(r.file, file);
+    assert.equal(r.text, kit(file), name);
+  }
+  const button = await readAll({ kind: 'primevue', name: 'button' });
+  assert.equal(button.component, 'AisButton');
+  assert.deepEqual(button.base, ['Button']);
+  assert.deepEqual(button.files, ['components/button/AisButton.vue', 'components/button/index.ts']);
+  assert(button.text.startsWith(`// components/button/AisButton.vue\n${kit('components/button/AisButton.vue')}`));
+  assert(button.examples.length > 0 && button.text.includes(`// ${button.examples[0]}\n`));
+  assert.match(button.text, /from '@aisgroup\/design\/primevue'/, 'the examples are written with the kit');
+  assert.doesNotMatch(button.text, /@aisgroup\/design\/ui\//, 'no import of ours in the kit answer');
+  assert.deepEqual((await call('design_code', { kind: 'primevue', name: 'page-layout' })).files, ['components/AisPageLayout.vue']);
+  for (const name of ['nope', 'constructor', 'primevue.mjs', 'base']) assert.match(await refusal('design_code', { kind: 'primevue', name }), /Names: readme, preset, theme, tokens, alert-dialog/);
+  const ours = await call('design_code', { name: 'button' });
+  assert.deepEqual(ours.primevue, { component: 'AisButton', base: ['Button'], read: 'design_code kind=primevue name=button' });
 });
 
 test('Code lists the migration maps of the snapshot', async () => {
