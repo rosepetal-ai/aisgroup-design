@@ -112,7 +112,7 @@ Ours on the left, the kit on the right. Every prop, slot and event of ours keeps
 
 ### Plain PrimeVue
 
-A screen that keeps PrimeVue's own components gets our look from AisPreset. What each takes, measured on the review's page (`scripts/primevue-parity/raw/`):
+A screen that keeps PrimeVue's own components gets our look from AisPreset. What each takes, measured on the comparison page (`scripts/primevue-parity/raw/`):
 
 | Ours | PrimeVue with AisPreset |
 | --- | --- |

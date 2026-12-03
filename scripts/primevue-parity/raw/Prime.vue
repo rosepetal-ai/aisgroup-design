@@ -1,4 +1,4 @@
-<!-- The review's page of PR 68 in plain PrimeVue with AisPreset (and the kit's blocks): the same controls, states and blocks as raw/Ours.vue. check-primevue-parity.mjs pairs them by data-m. -->
+<!-- The comparison page in plain PrimeVue with AisPreset (and the kit's blocks): the same controls, states and blocks as raw/Ours.vue. check-primevue-parity.mjs pairs them by data-m. -->
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useToast } from 'primevue/usetoast'

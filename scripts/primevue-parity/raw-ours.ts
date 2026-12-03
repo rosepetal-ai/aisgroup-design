@@ -1,4 +1,4 @@
-// The review's page with our components (raw/Ours.vue)
+// The comparison page with our components (raw/Ours.vue)
 import '@fontsource-variable/inter'
 import './raw-ours.css'
 import { createApp, h } from 'vue'

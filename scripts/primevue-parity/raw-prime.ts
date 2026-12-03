@@ -1,4 +1,4 @@
-// The review's page in plain PrimeVue with AisPreset (raw/Prime.vue): what the preset alone gives an app
+// The comparison page in plain PrimeVue with AisPreset (raw/Prime.vue): what the preset alone gives an app
 import '@fontsource-variable/inter'
 import './raw-prime.css'
 import { createApp } from 'vue'

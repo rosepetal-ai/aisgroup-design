@@ -4,7 +4,7 @@
 // data-slot is measured in both (box, padding, corners, borders, type, colours resolved to hex, shadow, focus outline,
 // its icon) and paired by example, slot and order. Also measured: hover and keyboard focus of the controls, and every
 // overlay an example opens from its trigger (data-slot="…-trigger"). In light and dark, at 1440 × 900 and 390 × 844.
-// And the review's page of PR 68 in plain PrimeVue with AisPreset against ours (item «raw»): what the preset alone
+// And the comparison page in plain PrimeVue with AisPreset against ours (item «raw»): what the preset alone
 // gives an app. Fails on any measure beyond the tolerance: 1 px for boxes, the same hex for colours.
 //   node scripts/check-primevue-parity.mjs [--only <id>[,<id>…]] [--report] [--json out.json] [--sheets <dir>] [--quick]
 //   --report   prints the table and exits 0     --quick   light at 1440 only, no overlays at 390
@@ -335,7 +335,7 @@ async function sheets(browser, dir, examples) {
   fs.rmSync(shots, { recursive: true, force: true })
 }
 
-// The review's page of PR 68 (raw/Ours.vue, raw/Prime.vue): plain PrimeVue components with AisPreset, as an app
+// The comparison page (raw/Ours.vue, raw/Prime.vue): plain PrimeVue components with AisPreset, as an app
 // that does not use the kit's Ais* components gets them, measured against ours. Pairs: [name, ours, PrimeVue].
 const RAW_PAIRS = [
   ['topbar', '[data-m=topbar]', '[data-m=topbar]'],

@@ -1,5 +1,5 @@
 // The parity fixture: every example of packages/design/examples rendered with our components (ours.html) and, written
-// for the PrimeVue kit by primevue/to-primevue.mjs, with the kit (prime.html); and the review's page of PR 68 with ours
+// for the PrimeVue kit by primevue/to-primevue.mjs, with the kit (prime.html); and the comparison page with ours
 // (raw-ours.html) and in plain PrimeVue with AisPreset (raw-prime.html). check-primevue-parity.mjs builds it.
 import { fileURLToPath } from 'node:url'
 import vue from '@vitejs/plugin-vue'

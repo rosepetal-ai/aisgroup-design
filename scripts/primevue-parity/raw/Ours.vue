@@ -1,4 +1,4 @@
-<!-- The review's page of PR 68 with our components: the same controls, states and blocks as raw/Prime.vue writes them in plain PrimeVue with AisPreset. check-primevue-parity.mjs pairs them by data-m. -->
+<!-- The comparison page with our components: the same controls, states and blocks as raw/Prime.vue writes them in plain PrimeVue with AisPreset. check-primevue-parity.mjs pairs them by data-m. -->
 <script setup>
 import { ref, onMounted } from 'vue'
 import { toast } from 'vue-sonner'
