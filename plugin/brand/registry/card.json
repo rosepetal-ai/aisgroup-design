@@ -52,6 +52,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/card/Card.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/card/Card.vue",
+    "primevue": {
+      "import": "AisCard",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "Card"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/card"
+    }
   }
 }

@@ -77,6 +77,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/dialog/Dialog.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/dialog/Dialog.vue",
+    "primevue": {
+      "import": "AisDialog",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "Dialog"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/dialog"
+    }
   }
 }

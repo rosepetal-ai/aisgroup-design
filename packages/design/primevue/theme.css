@@ -1,0 +1,114 @@
+/* The AIS theme for a PrimeVue + Tailwind 4 app: import it after tailwindcss, with AisPreset in PrimeVue and .dark
+   on <html> in dark mode (PrimeVue's darkModeSelector). */
+@import 'tw-animate-css';
+@import './theme/tokens.css';
+
+/* The kit's components carry Tailwind classes, and Tailwind does not scan node_modules on its own. */
+@source './components';
+
+/* Tailwind's dark: variant on the same class as PrimeVue, as specific as the package's (:is, not :where), so a dark:
+   class wins over a state class the way it does in our components. */
+@custom-variant dark (&:is(.dark, .dark *));
+
+.dark {
+  color-scheme: dark;
+}
+
+/* What components inherit, as the package's styles.css: text with no size of its own is 14 px in the text colour, the
+   preflight's borders take the border colour (Tailwind 3's and shadcn's, which the Ais* components expect) and
+   buttons show the pointer. */
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--ais-border);
+  }
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+  /* AisScrollArea draws its own bar: the browser's is hidden, as reka-ui does */
+  [data-ais-scroll-area-viewport] {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  [data-ais-scroll-area-viewport]::-webkit-scrollbar {
+    display: none;
+  }
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--ais-foreground);
+  -webkit-font-smoothing: antialiased;
+}
+[data-slot='select-trigger']:not(:disabled),
+[data-slot='select-item']:not([data-disabled]),
+[data-slot='combobox-item']:not([data-disabled]),
+[data-slot='dropdown-menu-item']:not([data-disabled]),
+[data-slot='dropdown-menu-checkbox-item']:not([data-disabled]),
+[data-slot='dropdown-menu-radio-item']:not([data-disabled]),
+[data-slot='dropdown-menu-sub-trigger']:not([data-disabled]),
+[data-slot='navigation-menu-link'] {
+  cursor: pointer;
+}
+
+/* AisTooltip's arrow, on the side of the tooltip that faces its trigger (PrimeVue's Tooltip sets data-p-position) */
+[data-ais-tooltip-arrow] {
+  position: absolute;
+}
+[data-p-position='top'] [data-ais-tooltip-arrow] {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+[data-p-position='bottom'] [data-ais-tooltip-arrow] {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -100%) rotate(180deg);
+}
+[data-p-position='left'] [data-ais-tooltip-arrow] {
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%) rotate(-90deg);
+}
+[data-p-position='right'] [data-ais-tooltip-arrow] {
+  top: 50%;
+  left: 0;
+  transform: translate(-100%, -50%) rotate(90deg);
+}
+
+/* Top bar buttons (the package Button's topbar variant): the muted light text that turns white on hover, no
+   background, round (size icon-round), the one exception to «never pills». The focus ring is an inset ring in the
+   bar's text at 40 %. */
+.ais-topbar {
+  --p-button-text-primary-color: var(--ais-topbar-muted);
+  --p-button-text-primary-hover-color: var(--ais-topbar-foreground);
+  --p-button-text-primary-hover-background: transparent;
+  --p-button-text-primary-active-background: transparent;
+  --p-button-text-primary-active-color: var(--ais-topbar-foreground);
+  --p-button-text-secondary-color: var(--ais-topbar-muted);
+  --p-button-text-secondary-hover-color: var(--ais-topbar-foreground);
+  --p-button-text-secondary-hover-background: transparent;
+  --p-button-text-secondary-active-background: transparent;
+  --p-button-rounded-border-radius: 9999px;
+}
+:root .ais-topbar .p-button-text:hover,
+:root .ais-topbar .p-button-text[aria-expanded='true'],
+:root .ais-topbar .p-button-text[aria-current='page'] {
+  color: var(--ais-topbar-foreground);
+}
+:root .ais-topbar .p-button:focus-visible {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ais-topbar-foreground) 40%, transparent);
+}
+
+/* Between items of content on one line, where the guide forbids «·»: list space, no character. With the spaces of
+   the text it leaves about 1rem between items, as the facts under a PageLayout title (gap-x-4). */
+.ais-separator {
+  display: inline-block;
+  width: 0.5rem;
+}

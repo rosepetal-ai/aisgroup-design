@@ -1,0 +1,9 @@
+@import 'tailwindcss' source(none);
+@import '@aisgroup/design/styles.css';
+@source './raw/Ours.vue';
+@source '../../packages/design/ui';
+@source '../../packages/design/blocks';
+
+body {
+  background: var(--background);
+}

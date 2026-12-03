@@ -26,6 +26,15 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/sonner/Sonner.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/sonner/Sonner.vue",
+    "primevue": {
+      "import": "AisToaster",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "Toast",
+        "ToastEventBus"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/sonner"
+    }
   }
 }

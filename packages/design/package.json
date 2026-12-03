@@ -1,7 +1,7 @@
 {
   "name": "@aisgroup/design",
   "version": "0.0.0",
-  "description": "Rosepetal's design: shadcn-vue components, brand blocks and tokens.",
+  "description": "Rosepetal's design: shadcn-vue components, brand blocks and tokens, and the PrimeVue kit for apps on PrimeVue.",
   "license": "MIT",
   "type": "module",
   "files": [
@@ -9,6 +9,7 @@
     "ui",
     "blocks",
     "lib",
+    "primevue",
     "examples",
     "styles.css",
     "README.md"
@@ -20,6 +21,8 @@
     "./ui/*": "./ui/*/index.ts",
     "./blocks/*": "./blocks/*",
     "./lib/utils": "./lib/utils.ts",
+    "./primevue": "./primevue/index.ts",
+    "./primevue/*": "./primevue/*",
     "./catalog": "./catalog.ts",
     "./examples/*": "./examples/*",
     "./styles.css": "./styles.css"
@@ -30,6 +33,7 @@
   "peerDependencies": {
     "@internationalized/date": ">=3.12.0",
     "@lucide/vue": ">=1.54.0",
+    "@primeuix/themes": ">=2.0.0 <3",
     "@tanstack/vue-table": ">=9.3.0",
     "@unovis/ts": ">=1.8.0",
     "@unovis/vue": ">=1.8.0",
@@ -37,6 +41,8 @@
     "class-variance-authority": ">=0.7.0",
     "clsx": ">=2.0.0",
     "embla-carousel-vue": ">=8.0.0",
+    "lucide-static": ">=1.69.0",
+    "primevue": ">=4.0.0 <5",
     "reka-ui": ">=2.11.0",
     "tailwind-merge": ">=3.0.0",
     "tailwindcss": ">=4.0.0",
@@ -46,6 +52,9 @@
   },
   "peerDependenciesMeta": {
     "@internationalized/date": {
+      "optional": true
+    },
+    "@primeuix/themes": {
       "optional": true
     },
     "@tanstack/vue-table": {
@@ -59,11 +68,18 @@
     },
     "embla-carousel-vue": {
       "optional": true
+    },
+    "lucide-static": {
+      "optional": true
+    },
+    "primevue": {
+      "optional": true
     }
   },
   "devDependencies": {
     "@internationalized/date": "^3.12.4",
     "@lucide/vue": "^1.54.0",
+    "@primeuix/themes": "^2.0.3",
     "@tanstack/vue-table": "^9.3.1",
     "@unovis/ts": "^1.8.1",
     "@unovis/vue": "^1.8.1",
@@ -71,6 +87,8 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "embla-carousel-vue": "^8.6.0",
+    "lucide-static": "1.69.0",
+    "primevue": "^4.5.5",
     "reka-ui": "^2.11.0",
     "tailwind-merge": "^3.7.0",
     "typescript": "^5.7.2",

@@ -77,6 +77,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/combobox/Combobox.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/combobox/Combobox.vue",
+    "primevue": {
+      "import": "AisCombobox",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "AutoComplete"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/combobox"
+    }
   }
 }

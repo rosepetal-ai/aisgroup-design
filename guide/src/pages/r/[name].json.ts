@@ -6,7 +6,7 @@
 // Apps that can install the package should install it instead (npm i @aisgroup/design): the registry is for copying.
 import type { APIRoute } from 'astro';
 import { posix } from 'node:path';
-import { blockItems, componentItems, files, sourceOf, styles, version } from '../../design/package';
+import { blockItems, componentItems, files, primevueOf, sourceOf, styles, version } from '../../design/package';
 
 const NPM = ['reka-ui', '@vueuse/core', 'class-variance-authority', '@lucide/vue', 'vue-sonner', 'clsx', 'tailwind-merge', 'tw-animate-css', 'embla-carousel-vue', '@tanstack/vue-table', '@unovis/vue', '@unovis/ts', '@internationalized/date'];
 const SITE = 'https://design.aisgroup.ai';
@@ -29,10 +29,10 @@ const local = (file: string, seen = new Set([file])): string[] => {
   return [...own, ...own.flatMap((p) => local(p, seen))];
 };
 
-type Item = { name: string; type: string; title: string; description: string; paths: string[] };
+type Item = { name: string; type: string; title: string; description: string; paths: string[]; primevue?: { name: string; source: string; base: string[] } };
 const items: Item[] = [
-  ...componentItems.map((c) => ({ name: c.id, type: 'registry:ui', title: c.name, description: c.description ?? '', paths: Object.keys(files).filter((f) => f.startsWith(`ui/${c.id}/`)).sort() })),
-  ...blockItems.map((b) => { const main = b.file!.replace(/^packages\/design\//, ''); return { name: b.id, type: 'registry:block', title: b.name, description: b.description ?? '', paths: [main, ...local(main)] }; }),
+  ...componentItems.map((c) => ({ name: c.id, type: 'registry:ui', title: c.name, description: c.description ?? '', paths: Object.keys(files).filter((f) => f.startsWith(`ui/${c.id}/`)).sort(), primevue: primevueOf(c) })),
+  ...blockItems.map((b) => { const main = b.file!.replace(/^packages\/design\//, ''); return { name: b.id, type: 'registry:block', title: b.name, description: b.description ?? '', paths: [main, ...local(main)], primevue: primevueOf(b) }; }),
   { name: 'utils', type: 'registry:lib', title: 'cn', description: 'Joins class names and resolves Tailwind conflicts.', paths: ['lib/utils.ts'] },
 ];
 const ids = new Map(componentItems.map((c) => [`ui/${c.id}`, c.id]));
@@ -48,7 +48,8 @@ const item = (it: Item) => {
     dependencies: NPM.filter((d) => content.some((c) => c.includes(`'${d}'`) || c.includes(`"${d}"`))),
     registryDependencies: deps.map((d) => `${SITE}/r/${d}.json`),
     files: it.paths.map((p, i) => ({ path: target(p), type: it.type, content: content[i] })),
-    meta: { package: `@aisgroup/design@${version}`, source: sourceOf(`packages/design/${it.paths[0]}`) },
+    // the same part in the PrimeVue kit: import { <name> } from '@aisgroup/design/primevue'
+    meta: { package: `@aisgroup/design@${version}`, source: sourceOf(`packages/design/${it.paths[0]}`), ...(it.primevue && { primevue: { import: it.primevue.name, from: '@aisgroup/design/primevue', base: it.primevue.base, source: it.primevue.source } }) },
   };
 };
 

@@ -96,6 +96,16 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/context-menu/ContextMenu.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/context-menu/ContextMenu.vue",
+    "primevue": {
+      "import": "AisContextMenu",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "ContextMenu",
+        "Menu",
+        "TieredMenu"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/context-menu"
+    }
   }
 }

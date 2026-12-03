@@ -25,6 +25,12 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/label/Label.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/label/Label.vue",
+    "primevue": {
+      "import": "AisLabel",
+      "from": "@aisgroup/design/primevue",
+      "base": [],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/label"
+    }
   }
 }

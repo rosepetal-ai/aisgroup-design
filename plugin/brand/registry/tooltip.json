@@ -40,6 +40,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/tooltip/Tooltip.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/tooltip/Tooltip.vue",
+    "primevue": {
+      "import": "AisTooltip",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "Tooltip"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/tooltip"
+    }
   }
 }

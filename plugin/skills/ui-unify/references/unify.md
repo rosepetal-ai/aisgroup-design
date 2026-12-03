@@ -1,10 +1,10 @@
 # Unify an existing product UI
 
-Use product-ui/references/using-components.md and registry/package code as the target; choose the relevant Vue adapter only after reading package.json. For a whole app on PrimeVue, Vuetify or its own styles, follow [redesign](redesign.md). Audit and inventory the current screen first. Preserve behaviour, image/dataset cards, content and state transitions while replacing one component family. Run the actual application build and tests, inspect both modes and test keyboard/async states. There is no automatic codemod; the browser check is `ui-states.mjs` ([redesign](redesign.md), step 6). Do not claim a check ran without its output.
+Use product-ui/references/using-components.md and the package as the target, on the app's own UI framework: read package.json first ([the app's UI framework](../../_shared/references/frameworks.md)). A PrimeVue app takes the kit of `@aisgroup/design/primevue`, a Vuetify app its adapter, an app without a framework our components; never add a second kit or remove the app's own. For a whole app, follow [redesign](redesign.md). Audit and inventory the current screen first. Preserve behaviour, image/dataset cards, content and state transitions while bringing one component family onto our design. Run the actual application build and tests, inspect both modes and test keyboard/async states. There is no automatic codemod; the browser check is `ui-states.mjs` ([redesign](redesign.md), step 6). Do not claim a check ran without its output.
 
 ## Take the product, not only the parts
 
-The guide and the package are the target. A product already on them is an example of applying them, not a layout to copy: each app keeps the layout its own content needs. Use a block wherever one fits (TopBar with light and dark mode, PageLayout, LoginPage, ConfirmDialog) before composing your own. When the app’s own design notes disagree with the package, the package wins: rewrite the notes.
+The guide and the package are the target. A product already on them is an example of applying them, not a layout to copy: each app keeps the layout its own content needs. Use a block wherever one fits (TopBar with light and dark mode, PageLayout, LoginPage, ConfirmDialog; their Ais* counterparts on PrimeVue) before composing your own. When the app’s own design notes disagree with the package, the package wins: rewrite the notes.
 
 Before calling a screen done, check it against product-ui/references/using-components.md, in particular:
 

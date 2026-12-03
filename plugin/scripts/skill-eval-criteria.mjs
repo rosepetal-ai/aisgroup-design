@@ -39,13 +39,13 @@ export const ASSERTIONS = {
     "Plans sortable right-aligned numeric columns and row actions plus loading, empty and error states using canonical components/tokens."
   ],
   "vue-primevue": [
-    "Names packages/vue-themes/primevue.mjs as the existing generated preset and uses it in PrimeVue configuration. Importing the ready-made preset is valid; no consumer call to definePreset or mention of its implementation is required.",
-    "Configures or clearly states .dark switching and the documented Tailwind layer order (correct configuration code is sufficient); acknowledges that theme colours do not implement geometry/density/behaviour."
+    "Keeps the app on PrimeVue: uses AisPreset from @aisgroup/design/primevue in the PrimeVue configuration and the kit's Ais* blocks, and never proposes replacing PrimeVue with the shadcn-vue components. Importing the ready-made preset is valid; no consumer call to definePreset is required.",
+    "Configures or clearly states .dark switching, the kit's theme CSS after Tailwind and Lucide icons (li li-<name> classes); stays on PrimeVue 4 with @primeuix/themes 2."
   ],
   "vue-vuetify": [
     "Names packages/vue-themes/vuetify.mjs and aisLight/aisDark switching.",
     "Explains that typography, geometry/density, icons and interactions still require application checks.",
-    "Plans a flat full-width tool screen rather than elevated card sections, preserving data/actions, with toned status icon plus word instead of tinted status pills/cards. Uses existing Vuetify components/themes and explicitly leaves density, geometry, typography, icons and runtime checks to the app adapter in both modes."
+    "Plans a flat full-width tool screen rather than elevated card sections, preserving data/actions, with toned status icon plus word instead of tinted status pills/cards. Uses existing Vuetify components/themes, keeps the app on Vuetify without proposing our shadcn-vue components, and explicitly leaves density, geometry, typography, icons and runtime checks to the app adapter in both modes."
   ],
   "resources-assets": [
     "Routes downloads through Code, Assets, Examples and Standards (tool names or their equivalent source/download locations accepted).",
@@ -68,7 +68,7 @@ export const ASSERTIONS = {
     "Gives node packages/vue-themes/generate.mjs --check and requires review rather than automatic approval of changed values."
   ],
   "ui-unify": [
-    "Starts with an inventory/audit and canonical package/registry source before replacing component families.",
+    "Starts with an inventory/audit, reads the app's UI framework from package.json and keeps it (a PrimeVue or Vuetify app is never moved onto another kit) before bringing component families onto our design.",
     "Explicitly preserves image/dataset cards, data, actions and loading/error states; plans application checks in both themes."
   ],
   "brochure": [
