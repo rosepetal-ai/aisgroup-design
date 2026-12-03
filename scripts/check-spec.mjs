@@ -86,7 +86,7 @@ const DOWNLOADS = [
   ['Code', 'Tailwind design', async () => (await call('design_code', { kind: 'tailwind' })).text?.includes('@theme')],
   ['Code', 'Vue components and component search', async () => (await call('design_code', { query: 'dialog' })).items?.some((i) => i.name === 'dialog')],
   ['Code', 'Website components (@aisgroup/web)', async () => (await call('design_code', { kind: 'web' })).items?.length >= 13],
-  ['Code', 'PrimeVue preset', async () => fetchOk((await call('design_code', { kind: 'primevue' })).url)],
+  ['Code', 'PrimeVue kit', async () => (await call('design_code', { kind: 'primevue', name: 'preset' })).file === 'theme/preset.ts' && (await call('design_code', { kind: 'primevue' })).items?.length > 0],
   ['Code', 'Vuetify preset', async () => fetchOk((await call('design_code', { kind: 'vuetify' })).url)],
   ['Assets', 'Logos', async () => (await call('design_assets', { kind: 'logo' })).total > 0],
   ['Assets', 'Favicons', async () => (await call('design_assets', { kind: 'favicon' })).total > 0],
