@@ -28,6 +28,39 @@ const USING = 'design_standards kind=guidelines section=product-ui page=using-co
 const PAGES = 'design_standards kind=guidelines section=product-ui page=pages', LAYOUT = 'design_code kind=components name=page-layout';
 const TYPE = 'design_standards kind=guidelines section=design-language page=typography';
 const TOKENS = 'design_code kind=tailwind', PRIMEVUE = 'design_code kind=migration name=primevue', VUETIFY = 'design_code kind=migration name=vuetify', ICONS = 'design_code kind=migration name=icons';
+// UI kits by family. An app on one of them stays on it: our design is adapted to the kit it already has, never
+// replaced by another (ui-contract.mjs reads the app's kit from its package.json). Only a second kit is a finding,
+// theirs or ours. `ais` is ours: the shadcn-vue components of @aisgroup/design and the primitives they are built on.
+export const KITS = {
+  primevue: /^(?:primevue|tailwindcss-primeui)(?:\/|$)|^@(?:primevue|primeuix)\/|^@aisgroup\/design\/primevue(?:\/|$)/,
+  vuetify: /^vuetify(?:\/|$)/,
+  'element-plus': /^element-plus(?:\/|$)/,
+  'naive-ui': /^naive-ui(?:\/|$)/,
+  quasar: /^quasar(?:\/|$)/,
+  'ant-design-vue': /^ant-design-vue(?:\/|$)/,
+  'bootstrap-vue': /^bootstrap-vue(?:-next)?(?:\/|$)/,
+  'headless-ui': /^@headlessui\/vue(?:\/|$)/,
+  vant: /^vant(?:\/|$)/,
+  ionic: /^@ionic\/vue(?:\/|$)/,
+  ais: /^(?:reka-ui|radix-vue)(?:\/|$)|^@aisgroup\/design\/(?:ui|blocks)(?:\/|$)/,
+};
+export const kitOf = (name) => Object.keys(KITS).find((k) => KITS[k].test(name)) ?? null;
+const KIT_NAME = { primevue: 'PrimeVue', vuetify: 'Vuetify', ais: 'our components (@aisgroup/design)' };
+const kitName = (kit) => KIT_NAME[kit] ?? kit;
+// How our design reaches an app on each kit.
+const ADAPT = {
+  primevue: 'AisPreset, the Ais* components and the Lucide classes of @aisgroup/design/primevue, design_code kind=primevue',
+  vuetify: 'the Vuetify adapter, design_code kind=vuetify',
+  ais: 'our components, design_code kind=components',
+};
+const adapt = (kit) => ADAPT[kit] ?? `our tokens on its own theming, ${TOKENS}`;
+// The fix for a kit, its theme or its plugin in an app on other kits (hosts: the app's kits, a Set).
+export const kitFix = (name, hosts) => {
+  const on = hosts instanceof Set ? [...hosts] : [];
+  return on.length
+    ? `This app is on ${on.map(kitName).join(' and ')}: adapt our design to it with ${adapt(on[0])}; never add a second UI kit (${name}).`
+    : `Not this app's UI kit (${name}): an app keeps the kit in its package.json and a new app uses ${ADAPT.ais}; never add another.`;
+};
 const component = (name) => `design_code kind=components name=${name}`;
 // Ledger ids: where the guide and the skills write each rule down.
 const L = {
@@ -86,22 +119,26 @@ export const RULES = [
   // them. A copy that differs is an older version or a local change; both are fixed in the package and reinstalled.
   { rule: 'stale-component', ledger: L.stock, by: 'copy', fix: (name) => `This copy of ${name} differs from the package's current one: reinstall it (npx shadcn-vue@latest add https://design.aisgroup.ai/r/${name}.json) and make any change in the package, never in the copy: ${component(name)}.` },
 
-  // Legacy families: an app is only redesigned when none of these remain. Package rows are tried in order.
-  { rule: 'foreign-theme', ledger: L.theme, by: 'package', match: /^@(?:primevue|primeuix)\/themes(?:\/|$)/, fix: `The theme is ours, not PrimeVue's: ${PRIMEVUE}.` },
-  { rule: 'foreign-icons', ledger: L.icons, by: 'package', match: /^(?:primeicons(?:\/|$)|lucide-vue-next(?:\/|$)|@(?:mdi|fortawesome|heroicons|iconify)\/)/, fix: `Icons are Lucide from @lucide/vue: ${ICONS}.` },
-  { rule: 'foreign-ui', ledger: L.components, by: 'package', match: /^(?:primevue|tailwindcss-primeui|vuetify|element-plus|naive-ui|quasar|ant-design-vue|bootstrap-vue|bootstrap-vue-next|@headlessui\/vue|vant|@ionic\/vue)(?:\/|$)|^@(?:primevue|primeuix)\//, fix: (name) => `Replace it with our components: ${/prime/.test(name) ? PRIMEVUE : /vuetify/.test(name) ? VUETIFY : 'design_code kind=components'}.` },
-  { rule: 'foreign-ui', ledger: L.components, in: ['script'], match: /\.use\(\s*PrimeVue\b/g, fix: `Remove the PrimeVue plugin: ${PRIMEVUE}.` },
-  { rule: 'foreign-ui', ledger: L.components, in: ['script'], match: /\.use\(\s*[vV]uetify\b/g, fix: `Remove the Vuetify plugin: ${VUETIFY}.` },
-  { rule: 'foreign-theme', ledger: L.theme, in: ['script'], match: /\bdefinePreset\s*\(/g, fix: `No PrimeVue preset: the theme is ours, ${PRIMEVUE}.` },
-  { rule: 'foreign-theme', ledger: L.theme, in: ['script'], match: /\bcreateVuetify\s*\(/g, fix: `No Vuetify theme: the theme is ours, ${VUETIFY}.` },
+  // Foreign families: a UI kit, theme or icon set that is not the app's own. The app's kit (PrimeVue, Vuetify…) stays:
+  // rows with `kit` are that kit's own setup and API and are skipped in an app on it (ui-contract.mjs). Package rows are
+  // tried in order.
+  { rule: 'foreign-theme', ledger: L.theme, by: 'package', match: /^@(?:primevue|primeuix)\/themes(?:\/|$)/, fix: kitFix },
+  { rule: 'foreign-icons', ledger: L.icons, by: 'package', match: /^(?:primeicons(?:\/|$)|lucide-vue-next(?:\/|$)|@(?:mdi|fortawesome|heroicons|iconify)\/)/, fix: `Icons are Lucide: @lucide/vue, or the li li-<name> classes of @aisgroup/design/primevue in a PrimeVue app; ${ICONS}.` },
+  { rule: 'foreign-ui', ledger: L.components, by: 'package', match: new RegExp(Object.entries(KITS).filter(([k]) => k !== 'ais').map(([, re]) => re.source).join('|')), fix: kitFix },
+  { rule: 'foreign-ui', ledger: L.components, kit: 'primevue', in: ['script'], match: /\.use\(\s*PrimeVue\b/g, fix: (hosts) => kitFix('PrimeVue', hosts) },
+  { rule: 'foreign-ui', ledger: L.components, kit: 'vuetify', in: ['script'], match: /\.use\(\s*[vV]uetify\b/g, fix: (hosts) => kitFix('Vuetify', hosts) },
+  { rule: 'foreign-theme', ledger: L.theme, in: ['script'], match: /\bdefinePreset\s*\(/g, fix: `No preset of the app's own: a PrimeVue app uses AisPreset from @aisgroup/design/primevue as it is, design_code kind=primevue; colours and corners come only from our tokens.` },
+  { rule: 'foreign-theme', ledger: L.theme, kit: 'vuetify', in: ['script'], match: /\bcreateVuetify\s*\(/g, fix: (hosts) => kitFix('Vuetify', hosts) },
   // Icon classes: in templates and in script strings (menu models pass 'pi pi-…' as data).
-  { rule: 'foreign-icons', ledger: L.icons, in: ['template', 'script'], match: /\bpi pi-[\w-]+|\bmdi-[a-z][\w-]*|\b(?:fa[srbl]?|fa-(?:solid|regular|brands|light|thin|duotone)) fa-[a-z][\w-]*|(['"])fa[srb]\1(?!\s*:)|\bmaterial-(?:icons|symbols)(?:-[a-z]+)?\b|\bbi bi-[\w-]+/g, fix: `Use a Lucide icon from @lucide/vue: ${ICONS}.` },
-  { rule: 'foreign-theme', ledger: L.theme, in: ['template', 'script', 'css'], match: /(?<![\w-])--p-[a-z][\w-]*/g, fix: `No PrimeVue variables: use our tokens, ${PRIMEVUE}.` },
+  { rule: 'foreign-icons', ledger: L.icons, in: ['template', 'script'], match: /\bpi pi-[\w-]+|\bmdi-[a-z][\w-]*|\b(?:fa[srbl]?|fa-(?:solid|regular|brands|light|thin|duotone)) fa-[a-z][\w-]*|(['"])fa[srb]\1(?!\s*:)|\bmaterial-(?:icons|symbols)(?:-[a-z]+)?\b|\bbi bi-[\w-]+/g, fix: `Use a Lucide icon: @lucide/vue, or the li li-<name> classes of @aisgroup/design/primevue in a PrimeVue app; ${ICONS}.` },
+  { rule: 'foreign-theme', ledger: L.theme, kit: 'primevue', in: ['template', 'script', 'css'], match: /(?<![\w-])--p-[a-z][\w-]*/g, fix: (hosts) => kitFix('PrimeVue variables', hosts) },
   { rule: 'foreign-theme', ledger: L.theme, in: ['css'], match: /:deep\(|::v-deep|\/deep\/|>>>/g, fix: OVERRIDE_FIX },
   { rule: 'foreign-theme', ledger: L.theme, in: ['css', 'template'], match: /!important\b/g, fix: OVERRIDE_FIX },
   { rule: 'foreign-theme', ledger: L.theme, by: 'theme', match: /(--(?:color-[a-z][a-z0-9-]*-\d{2,3}|color-primary[\w-]*|font-sans))\s*:\s*([^;]+);/g, fix: `Colour scales, primary and font come from our theme, not the app's @theme: ${TOKENS}.` },
   // The guide's «Writing the names» table. Never inside an email, a domain, a path, a class or an identifier.
-  { rule: 'brand-name', ledger: L.names, by: 'text', match: /(?<![\w@./<-])(?:(?:AISVision|AIS ?VISION|Ais ?Vision|AIS vision)(?: ?(?:Systems|SYSTEMS|systems|Automation|AUTOMATION|automation))?|AIS Automation|Ais Group|AiS Group|AIS GROUP|AIS group|A\.I\.S\.|Ais Scanology|AIS scanology|AIS SCANOLOGY|RosePetal|Rose Petal|ROSEPETAL)(?![\w-]|\.\w|@)/g, fix: brandFix },
+  { rule: 'brand-name', ledger: L.names, by: 'text', match: /(?<![\w@./<-])(?:(?:AISVision|AIS[ -]?VISION|Ais[ -]?Vision|AIS-Vision|AIS vision)(?: ?(?:Systems|SYSTEMS|systems|Automation|AUTOMATION|automation))?|AIS Automation|Ais Group|AiS Group|AIS GROUP|AIS group|A\.I\.S\.|Ais Scanology|AIS scanology|AIS SCANOLOGY|RosePetal|Rose Petal|ROSEPETAL)(?![\w-]|\.\w|@)/g, fix: brandFix },
+  // The top bar names the product alone, «Nexus ERP»: a company in front of it repeats what the app mark signs.
+  { rule: 'brand-name', ledger: L.names, by: 'top-bar', match: />\s*((?:AIS Group|AIS Vision Systems|AIS Vision Automation|AIS Vision|AIS Scanology|AIS|Rosepetal)(?=\s+(?!(?:Group|Vision|Systems|Automation|Scanology)\b)[^\s<{]))/g, fix: 'Name the app by its product alone, «Nexus ERP», beside the app mark: design_standards kind=guidelines section=product-ui page=brand-in-the-app.' },
   { rule: 'logo-file', ledger: L.logos, by: 'file', match: /favicon|apple-touch|android-chrome|mstile|safari-pinned-tab|maskable|icon-\d+|(?:^|[^a-zA-Z])(?:logo(?!ut)|brand|mark(?!et|down|er))|Logo(?!ut)|LOGO|Brand|BRAND|Mark(?!et|down|er)/, fix: (kind) => `Use the official file, unchanged, not a redrawn one: design_assets kind=${kind}.` },
 ].map((r) => ({ severity: 'error', ...r }));
 

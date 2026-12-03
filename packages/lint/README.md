@@ -35,6 +35,6 @@ export default [
 
 ## Commands
 
-- `design-lint audit [--baseline <file>] <files or folders...>`: the audit. Without a baseline it fails while any finding or foreign UI kit remains; with one, only on findings that are not in it.
+- `design-lint audit [--baseline <file>] <files or folders...>`: the audit. Without a baseline it fails while any finding or a second UI kit (one that is not the app's own, from its package.json) remains; with one, only on findings that are not in it.
 - `design-lint sync [<src>] [--write]`: brings the app's copies of the package's components (`components/ui`, `components/blocks`) to the package's current version, and adds the parts an update needs. Without `--write` it only lists them. The audit and ESLint report a copy that differs (`stale-component`): an older copy keeps bugs the package has fixed, and a change belongs in the package, not in the copy.
 - `design-lint states --config ui-states.json`: opens every route in a browser at 1920 × 1080, 1440 × 900 and 390 × 844, in light and dark, opens the menus, dialogs and overlays of our components, and fails on clipped labels, sideways scrolling, text under 14 px, small targets, button heights off the scale and console errors. Needs Playwright. `ui-states.json` holds `baseURL`, `routes`, and `login` (a module whose default export signs in once) when the app needs a session.

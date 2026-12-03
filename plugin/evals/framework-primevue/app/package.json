@@ -1,0 +1,14 @@
+{
+  "name": "nexus-erp",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vue-tsc -b && vite build" },
+  "dependencies": {
+    "@primeuix/themes": "^2.0.3",
+    "primeicons": "^7.0.0",
+    "primevue": "^4.5.5",
+    "tailwindcss": "^4.1.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": { "@tailwindcss/vite": "^4.1.0", "@vitejs/plugin-vue": "^6.0.0", "typescript": "^5.7.2", "vite": "^6.0.0", "vue-tsc": "^2.2.0" }
+}

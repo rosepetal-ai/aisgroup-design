@@ -87,7 +87,7 @@ test('theme diff follows aliases independently in light and dark modes', () => {
   assert(!delta.light.some(d => d.token === 'primary'));
 });
 
-// Legacy families: an app is only redesigned when none of these remain.
+// Foreign families: what is not the app's own. These apps declare no kit, so every kit is foreign.
 const family = (text, file) => audit(text, file).map((f) => `${f.rule} ${f.value}`);
 test('foreign-ui: UI kit imports and plugins in script blocks and modules, not our own packages', () => {
   const vue = `<template><Button>Go</Button></template>\n<script setup>\nimport Button from 'primevue/button'\nimport { Card } from '@/components/ui/card'\nimport x from 'vuetify/components'\n</script>`;
@@ -95,13 +95,36 @@ test('foreign-ui: UI kit imports and plugins in script blocks and modules, not o
   const main = `import PrimeVue from 'primevue/config'\nimport ToastService from 'primevue/toastservice'\nconst Lazy = () => import('element-plus')\napp.use(PrimeVue, { ripple: true })\napp.use(vuetify)\nimport { Dialog } from '@headlessui/vue'\nimport { Button } from '@aisgroup/design'\nimport x from 'primevue-like'`;
   const got = audit(main, 'main.ts');
   assert.deepEqual(got.map((f) => [f.line, f.rule]), [[1, 'foreign-ui'], [2, 'foreign-ui'], [3, 'foreign-ui'], [4, 'foreign-ui'], [5, 'foreign-ui'], [6, 'foreign-ui']]);
-  assert.match(got[0].fix, /design_code kind=migration name=primevue/);
-  assert.match(got[4].fix, /name=vuetify/);
+  assert.match(got[0].fix, /^Not this app's UI kit \(primevue\/config\): an app keeps the kit in its package\.json/);
+  assert.match(got[4].fix, /\(Vuetify\)/);
 });
-test('foreign-ui: package.json dependencies, on their own line', () => {
-  const pkg = JSON.stringify({ name: 'app', dependencies: { vue: '^3', primevue: '^4', '@primeuix/themes': '^1', primeicons: '^7' }, devDependencies: { '@primevue/auto-import-resolver': '^4', '@lucide/vue': '^1' } }, null, 2);
-  assert.deepEqual(audit(pkg, 'app/package.json').map((f) => [f.line, f.rule, f.value]), [[5, 'foreign-ui', 'primevue'], [6, 'foreign-theme', '@primeuix/themes'], [7, 'foreign-icons', 'primeicons'], [10, 'foreign-ui', '@primevue/auto-import-resolver']]);
+test('foreign-ui: package.json dependencies, on their own line; the app\'s own kit is not foreign, a second one is', () => {
+  const pkg = JSON.stringify({ name: 'app', dependencies: { vue: '^3', primevue: '^4', '@primeuix/themes': '^1', primeicons: '^7', vuetify: '^3' }, devDependencies: { '@primevue/auto-import-resolver': '^4', '@lucide/vue': '^1', 'reka-ui': '^2' } }, null, 2);
+  // On PrimeVue and Vuetify at once: both are its own; ours on top of them is a second kit. Icons are Lucide everywhere.
+  assert.deepEqual(audit(pkg, 'app/package.json').map((f) => [f.line, f.rule, f.value]), [[7, 'foreign-icons', 'primeicons'], [13, 'foreign-ui', 'reka-ui']]);
+  assert.match(audit(pkg, 'app/package.json')[1].fix, /^This app is on PrimeVue and Vuetify: adapt our design to it with AisPreset/);
+  // An app on our components: they are its kit.
+  const ours = JSON.stringify({ name: 'app', dependencies: { vue: '^3', 'reka-ui': '^2', '@aisgroup/design': '^0.1' } }, null, 2);
+  assert.deepEqual(audit(ours, 'app/package.json').map((f) => [f.line, f.rule, f.value]), []);
   assert.deepEqual(audit(pkg, 'app/other.json'), []);
+});
+test('an app keeps its own kit: PrimeVue setup, components, variables and kit imports pass; a second kit, ours included, does not', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-kit-'));
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ dependencies: { primevue: '^4', '@primeuix/themes': '^2' } }));
+  fs.mkdirSync(path.join(dir, 'src/views'), { recursive: true });
+  const main = `import PrimeVue from 'primevue/config'\nimport { AisPreset } from '@aisgroup/design/primevue'\napp.use(PrimeVue, { theme: { preset: AisPreset } })\nimport { Button } from '@aisgroup/design/ui/button'\nimport { DialogRoot } from 'reka-ui'\nimport x from 'vuetify/components'\nconst p = definePreset(AisPreset, {})`;
+  const got = audit(main, path.join(dir, 'src/main.ts'));
+  assert.deepEqual(got.map((f) => [f.line, f.rule, f.value]), [[4, 'foreign-ui', '@aisgroup/design/ui/button'], [5, 'foreign-ui', 'reka-ui'], [6, 'foreign-ui', 'vuetify/components'], [7, 'foreign-theme', 'definePreset(']]);
+  assert.match(got[0].fix, /^This app is on PrimeVue: adapt our design to it with AisPreset.*design_code kind=primevue; never add a second UI kit/);
+  const vue = `<template><Button icon="li li-check" /><i class="pi pi-check" /></template>\n<style>.x { --p-button-padding-x: 1rem }</style>`;
+  assert.deepEqual(family(vue, path.join(dir, 'src/views/A.vue')), ['foreign-icons pi pi-check'], 'PrimeVue variables are its own; PrimeIcons are not Lucide');
+  // Without its package.json the same file is an app with no kit, and the kits it uses are foreign.
+  assert.deepEqual(audit(main, path.join(dir, 'src/main.ts'), { kits: new Set() }).map((f) => f.value), ['primevue/config', '@aisgroup/design/primevue', '.use(PrimeVue', 'vuetify/components', 'definePreset(']);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+test('a Vuetify app keeps its setup: createVuetify and app.use(vuetify) are its own', () => {
+  const main = `import { createVuetify } from 'vuetify'\nimport 'vuetify/styles'\nconst vuetify = createVuetify({ theme })\napp.use(vuetify)\nimport PrimeVue from 'primevue/config'`;
+  assert.deepEqual(audit(main, 'main.ts', { kits: new Set(['vuetify']) }).map((f) => [f.line, f.rule, f.value]), [[5, 'foreign-ui', 'primevue/config']]);
 });
 test('foreign-icons: icon classes in templates and menu models, icon packages, the old lucide-vue-next', () => {
   const vue = `<template>\n<i class="pi pi-check" />\n<v-icon icon="mdi-account" />\n<i class="fa-solid fa-user"></i><i class="fas fa-bell"></i>\n<span class="material-icons">home</span><i class="bi bi-alarm"></i>\n<Check class="size-4" />\n<p>So far away, bi-weekly, sofa-bed, api pi-x</p>\n</template>\n<script setup>\nimport { Check } from '@lucide/vue'\nimport { X } from 'lucide-vue-next'\nconst items = [{ label: 'Save', icon: 'pi pi-save' }]\nimport '@mdi/font/css/materialdesignicons.css'\n// was pi pi-trash\n</script>`;
@@ -129,6 +152,17 @@ test('brand-name: misspellings in template text, i18n strings, index.html and ma
   assert.deepEqual(audit('<title>AIS VISION</title>', 'index.html').map((f) => f.value), ['AIS VISION']);
   assert.deepEqual(audit('{ "name": "RosePetal Cloud" }', 'public/site.webmanifest').map((f) => f.value), ['RosePetal']);
 });
+test('brand-name: hyphenated AIS Vision, and a company in front of the product name in the top bar', () => {
+  const names = (text) => audit(text, 'App.vue').filter((f) => f.rule === 'brand-name').map((f) => f.value);
+  assert.deepEqual(names('<template>\n<p>AIS-Vision, Ais-Vision, AIS-VISION and AIS Vision</p>\n</template>'), ['AIS-Vision', 'Ais-Vision', 'AIS-VISION']);
+  const bar = (name, tag = 'TopBar') => names(`<template>\n<${tag} full>\n<template #logo><a href="/"><BrandLogo brand="ais" alt="" /><span class="font-semibold">${name}</span></a></template>\n</${tag}>\n<h1>AIS Group Nexus</h1>\n</template>`);
+  assert.deepEqual(bar('AIS Nexus ERP'), ['AIS']);
+  assert.deepEqual(bar('AIS Group Nexus', 'AisTopBar'), ['AIS Group']);
+  assert.deepEqual(bar('Rosepetal Studio'), ['Rosepetal']);
+  for (const ok of ['Nexus ERP', 'AIS Group', 'AIS Vision Systems', 'AIS Vision Automation', '{{ appName }}']) assert.deepEqual(bar(ok), [], ok);
+  assert.match(audit('<template><TopBar><span>AIS Nexus</span></TopBar></template>', 'App.vue').find((f) => f.rule === 'brand-name').fix, /«Nexus ERP».*page=brand-in-the-app/);
+});
+
 test('brand-name: never emails, domains, URLs, import paths, classes or identifiers', () => {
   const vue = `<template>\n<a href="mailto:info@RosePetal.ai">info@rosepetal.ai</a>\n<a href="https://AISVision.com/AISVision">aisvision.com</a>\n<div class="AISVision-header ROSEPETAL_X"><AISVisionLogo /></div>\n<p>{{ ROSEPETAL_API }} aisvision-nexus</p>\n</template>`;
   assert.deepEqual(rules(vue), []);

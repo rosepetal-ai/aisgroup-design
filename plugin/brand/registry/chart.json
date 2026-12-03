@@ -46,6 +46,12 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/chart/ChartContainer.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/chart/ChartContainer.vue",
+    "primevue": {
+      "import": "AisChartContainer",
+      "from": "@aisgroup/design/primevue",
+      "base": [],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/chart"
+    }
   }
 }

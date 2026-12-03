@@ -2,8 +2,8 @@
 // The template rules read only what renders: a .vue file's <template> (comments removed) and <style>, or a whole .css
 // file; script code and comments (canvas colours, chart data, arrows in notes) are out of their scope. Rules come from
 // the redesigned rosepetal-ui (feat/shadcn-redesign) and the product-ui references; the table is ui-rules.mjs.
-// The legacy families prove an app was fully moved onto our components, icons and theme: foreign UI kits and icon sets
-// (imports, classes, package.json), foreign themes and overrides, misspelt brand names and redrawn logo files.
+// The foreign families find what is not the app's own: a second UI kit (an app keeps the one in its package.json, with
+// our design adapted to it), foreign icon sets and themes, overrides, misspelt brand names and redrawn logo files.
 // Modes: audit (files or folders, optionally against a baseline), hook and stop (Claude Code plugin hooks), diff, hashes.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +12,7 @@ import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { themes } from '../packages/vue-themes/generate.mjs';
-import { RULES, VARIANTS, FAMILIES, familyOf, isError, row, say } from './ui-rules.mjs';
+import { RULES, VARIANTS, FAMILIES, familyOf, isError, row, say, kitOf, kitFix } from './ui-rules.mjs';
 
 export { FAMILIES };
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -93,10 +93,35 @@ function capitals(template, style, add) {
   for (const c of style.matchAll(css.match)) add('caps', c, css.fix, style);
 }
 
-// Legacy packages: the first package row whose pattern names the package.
-function legacyPackage(name) {
+// The app's own UI kits (families of ui-rules.mjs KITS other than ours), from a package.json's dependencies.
+export function kitsOf(text) {
+  let pkg;
+  try { pkg = JSON.parse(text); } catch { return new Set(); }
+  // Our own package is on our components; its PrimeVue kit (primevue/) is skipped like its ui/ and blocks/.
+  if (pkg?.name === '@aisgroup/design') return new Set();
+  const names = ['dependencies', 'devDependencies', 'peerDependencies'].flatMap((s) => Object.keys(pkg?.[s] ?? {}));
+  return new Set(names.map(kitOf).filter((k) => k && k !== 'ais'));
+}
+// The kits of the app a file belongs to: the nearest package.json above it (none: no kit but ours).
+const appKitCache = new Map();
+export function appKits(file) {
+  const seen = [];
+  for (let dir = path.dirname(path.resolve(file || '.')); ; dir = path.dirname(dir)) {
+    if (appKitCache.has(dir)) { const kits = appKitCache.get(dir); seen.forEach((d) => appKitCache.set(d, kits)); return kits; }
+    seen.push(dir);
+    const pkg = path.join(dir, 'package.json');
+    const kits = fs.existsSync(pkg) ? kitsOf(fs.readFileSync(pkg, 'utf8')) : dir === path.dirname(dir) ? new Set() : null;
+    if (kits) { seen.forEach((d) => appKitCache.set(d, kits)); return kits; }
+  }
+}
+// A package an app imports or depends on: nothing when it belongs to the app's own kit; ours only when the app is on
+// another kit; else the first package row whose pattern names it.
+function packageFinding(name, hosts) {
+  const kit = kitOf(name);
+  if (kit && hosts.has(kit)) return;
+  if (kit === 'ais') return hosts.size ? ['foreign-ui', kitFix(name, hosts)] : undefined;
   const r = RULES.find((r) => r.by === 'package' && r.match.test(name));
-  if (r) return [r.rule, say(r, name)];
+  if (r) return [r.rule, say(r, name, hosts)];
 }
 const BRAND = row('text', 'brand-name'), LOGO_NAME = row('file', 'logo-file').match, THEME_DECL = row('theme').match;
 
@@ -146,21 +171,25 @@ const sameText = (a, b) => { const n = (s) => s.replace(/\r\n?/g, '\n').replace(
 // The path of a stock copy inside an app (components/ui/… or components/blocks/…), or null.
 const stockPath = (file) => file.split(path.sep).join('/').match(/(?:^|\/)(components\/(?:ui|blocks)\/.+)$/)?.[1] ?? null;
 
-export function audit(text, file = '') {
+// kits: the app's own UI kits (a Set); by default from the nearest package.json, or from the text of a package.json.
+export function audit(text, file = '', { kits } = {}) {
   const findings = [], { template, script, css } = regions(text, file);
+  const hosts = kits ?? (path.basename(file) === 'package.json' ? kitsOf(text) : appKits(file));
   const style = css.replace(/^[ \t]*--[\w-]+\s*:[^;]*;/gm, blank);
   const add = (rule, m, fix, source, at = m.index, value = m[0]) => findings.push({ file, line: source.slice(0, at).split('\n').length, rule, value: value.length > 80 ? value.slice(0, 77) + '…' : value, fix });
   // Every regex row of the table, on the regions it reads.
   const source = { template, style, css, script };
-  for (const r of RULES) if (r.in) for (const where of r.in) for (const m of source[where].matchAll(r.match)) add(r.rule, m, r.fix, source[where]);
+  for (const r of RULES) if (r.in && !(r.kit && hosts.has(r.kit))) for (const where of r.in) for (const m of source[where].matchAll(r.match)) add(r.rule, m, say(r, hosts), source[where]);
   const variant = row('variants');
   for (const [tag, allowed] of Object.entries(VARIANTS)) for (const m of template.matchAll(new RegExp(`<${tag}\\b[^>]*\\bvariant="([a-z-]+)"`, 'g'))) if (!allowed.includes(m[1])) add(variant.rule, m, say(variant, tag), template);
   pageComposition(template, add);
+  const bar = row('top-bar');
+  for (const b of template.matchAll(/<((?:Ais)?TopBar)\b[\s\S]*?<\/\1>/g)) for (const m of b[0].matchAll(bar.match)) add(bar.rule, m, bar.fix, template, b.index + m.index + m[0].indexOf(m[1]), m[1]);
   capitals(template, style, add);
 
   // Imports and plugins: script imports, require() and dynamic import(), CSS @import/@plugin.
   for (const [source, re] of [[script, /\b(?:from|import|require)\s*\(?\s*(['"])([^'"\n]+)\1/g], [css, /@(?:import|plugin|reference)\s+(?:url\(\s*)?(['"])([^'"\n]+)\1/g]])
-    for (const m of source.matchAll(re)) { const hit = legacyPackage(m[2]); if (hit) add(hit[0], m, hit[1], source, m.index, m[2]); }
+    for (const m of source.matchAll(re)) { const hit = packageFinding(m[2], hosts); if (hit) add(hit[0], m, hit[1], source, m.index, m[2]); }
   const theme = row('theme');
   for (const [start, body] of themeBlocks(css)) for (const d of body.matchAll(THEME_DECL)) if (ourTheme().get(d[1]) !== norm(d[2])) add(theme.rule, d, theme.fix, css, start + d.index, d[0]);
 
@@ -180,7 +209,7 @@ export function audit(text, file = '') {
     let pkg;
     try { pkg = JSON.parse(text); } catch { pkg = {}; }
     for (const section of ['dependencies', 'devDependencies']) for (const name of Object.keys(pkg[section] ?? {})) {
-      const hit = legacyPackage(name);
+      const hit = packageFinding(name, hosts);
       if (hit) add(hit[0], null, hit[1], text, text.indexOf(`"${name}"`, text.indexOf(`"${section}"`)), name);
     }
   }
@@ -274,7 +303,7 @@ export function vueApp(file) {
     }
     if (apps.has(dir)) {
       const name = apps.get(dir), rel = path.relative(dir, file).split(path.sep).join('/');
-      if (name == null || /(?:^|\/)(?:node_modules|dist|\.[^/]+)\/|(?:^|\/)components\/(?:ui|blocks)\//.test(rel) || (name === '@aisgroup/design' && /^(?:ui|blocks)\//.test(rel))) return null;
+      if (name == null || /(?:^|\/)(?:node_modules|dist|\.[^/]+)\/|(?:^|\/)components\/(?:ui|blocks)\//.test(rel) || (name === '@aisgroup/design' && /^(?:ui|blocks|primevue)\//.test(rel))) return null;
       return dir;
     }
     if (path.dirname(dir) === dir) return null;
@@ -282,7 +311,8 @@ export function vueApp(file) {
 }
 // Error findings of the given files of one app, less those its .ui-baseline.json (beside package.json) already knows.
 function gate(app, files) {
-  const findings = files.flatMap((f) => audit(fs.readFileSync(f, 'utf8'), path.relative(app, f).split(path.sep).join('/'))).filter((f) => isError(f.rule));
+  // The file's own path finds its app's kits; the finding names it relative to the app.
+  const findings = files.flatMap((f) => audit(fs.readFileSync(f, 'utf8'), path.relative(app, f).split(path.sep).join('/'), { kits: appKits(f) })).filter((f) => isError(f.rule));
   return fs.existsSync(path.join(app, '.ui-baseline.json')) ? baseline(findings, '.ui-baseline.json', app).new : findings;
 }
 const listing = (findings, max = 40) => findings.slice(0, max).map((f) => `${f.file}:${f.line} ${f.rule}: ${f.value}\n  Fix: ${f.fix}`).join('\n') + (findings.length > max ? `\n…and ${findings.length - max} more: node ${path.join(HERE, 'ui-contract.mjs')} audit <these files>.` : '');

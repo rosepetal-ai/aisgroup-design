@@ -24,6 +24,12 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/spinner/Spinner.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/spinner/Spinner.vue",
+    "primevue": {
+      "import": "AisSpinner",
+      "from": "@aisgroup/design/primevue",
+      "base": [],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/spinner"
+    }
   }
 }

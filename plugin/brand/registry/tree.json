@@ -32,6 +32,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/tree/Tree.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/tree/Tree.vue",
+    "primevue": {
+      "import": "AisTree",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "Tree"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/tree"
+    }
   }
 }

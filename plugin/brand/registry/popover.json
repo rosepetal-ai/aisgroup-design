@@ -55,6 +55,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/popover/Popover.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/popover/Popover.vue",
+    "primevue": {
+      "import": "AisPopover",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "Popover"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/popover"
+    }
   }
 }

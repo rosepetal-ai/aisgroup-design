@@ -57,8 +57,8 @@ Claude picks the template, writes the copy from what is true, checks it against 
 | live-animation, explainer-story, scene-assembly, scene-motion-review | Interactive machine explainers, shared RSM player, asset selection and contact checks |
 | platform-film, product-render | Films of the actual software, machine shots and product stills |
 | product-ui | Rosepetal app screens and Node-RED panels |
-| ui-audit, ui-theme-diff, ui-unify | Auditing, comparing and redesigning Vue apps on our components |
-| vue-primevue, vue-vuetify | Colour bridges for apps still on PrimeVue or Vuetify |
+| ui-audit, ui-theme-diff, ui-unify | Auditing, comparing and redesigning Vue apps on our design, on the framework each one already has |
+| vue-primevue, vue-vuetify | Our design for apps that stay on PrimeVue (the kit of `@aisgroup/design/primevue`) or Vuetify (its adapter) |
 | agent-integration | Connecting other agents and MCP clients |
 | setup | Installing the renderer, Chromium and Python |
 

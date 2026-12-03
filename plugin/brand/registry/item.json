@@ -71,6 +71,12 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/item/Item.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/item/Item.vue",
+    "primevue": {
+      "import": "AisItem",
+      "from": "@aisgroup/design/primevue",
+      "base": [],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/item"
+    }
   }
 }

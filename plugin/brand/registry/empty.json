@@ -49,6 +49,12 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/empty/Empty.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/empty/Empty.vue",
+    "primevue": {
+      "import": "AisEmpty",
+      "from": "@aisgroup/design/primevue",
+      "base": [],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/empty"
+    }
   }
 }

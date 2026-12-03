@@ -1,0 +1,8 @@
+@import 'tailwindcss' source(none);
+@import '@aisgroup/design/styles.css';
+@source '../../packages/design/examples';
+@source './Harness.vue';
+
+body {
+  background: var(--background);
+}

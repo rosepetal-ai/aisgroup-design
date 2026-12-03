@@ -1,6 +1,6 @@
 # Migration maps
 
-What an agent reads to move a whole Vue app from PrimeVue or Vuetify onto `@aisgroup/design`, and from PrimeIcons, Material Design Icons or Font Awesome onto Lucide (`@lucide/vue`). The design MCP serves them as `design_code kind=migration`.
+Which of our components each PrimeVue or Vuetify component stands for, and which Lucide icon replaces each PrimeIcons, Material Design Icons or Font Awesome icon (`@lucide/vue`). The design MCP serves them as `design_code kind=migration`. Moving a whole app off its framework onto `@aisgroup/design` happens only on its owner's explicit decision (see below).
 
 | File | Maps |
 | --- | --- |
@@ -23,13 +23,13 @@ What an agent reads to move a whole Vue app from PrimeVue or Vuetify onto `@aisg
 
 `icons.json` lists `{ from, set, to }`. `to` is the component name to import from `@lucide/vue`. Brand logos are `null`: Lucide has no brand icons, so write the brand name or use the brand's official asset. Names are the canonical exports of the installed Lucide, except the aliases our package imports itself (`HomeIcon`, `Trash2Icon`, `TriangleAlertIcon` and a few more, listed in the file); an older alias of the same icon renders the same icon.
 
-## Redesign, not bridge
+## Only on the owner's decision
 
-A full redesign removes PrimeVue or Vuetify, their themes and their icon sets. The adapters in `..` (`primevue.mjs`, `vuetify.mjs`) only bridge the screens not yet moved: they colour the old components, they do not make them compliant.
+An app keeps the UI framework it already has. Redesigning a PrimeVue app uses the kit of `@aisgroup/design/primevue`, and a Vuetify app its adapter; neither is moved onto our components as part of a redesign. These maps serve an owner who asked explicitly to move an app off PrimeVue or Vuetify. Read the other way, they tell which of our components a framework's component stands for, which is how an app that stays on its framework follows our rules for that job. The icon map serves every app: icons are Lucide in every framework.
 
 ## Bridges for large apps
 
-Notices are `toast()` from `vue-sonner`, with one `<Toaster />` in App. Confirmations asked from code are `useConfirm().ask()` from the `confirm-host` block, with one `<ConfirmHost />` in App. When an app calls PrimeVue's `useToast().add()` or `useConfirm().require()` from dozens of files, the `bridge` of those two entries is an allowed first step: a file that keeps PrimeVue's call shape over ours (`src/lib/toast.ts`, `src/lib/confirm.ts`), so every caller keeps its behaviour and changes only its import. New code calls `toast()` and `ask()`; the bridge goes once the callers have moved.
+Only when the owner moves an app onto our components. Notices are `toast()` from `vue-sonner`, with one `<Toaster />` in App. Confirmations asked from code are `useConfirm().ask()` from the `confirm-host` block, with one `<ConfirmHost />` in App. When an app calls PrimeVue's `useToast().add()` or `useConfirm().require()` from dozens of files, the `bridge` of those two entries is an allowed first step: a file that keeps PrimeVue's call shape over ours (`src/lib/toast.ts`, `src/lib/confirm.ts`), so every caller keeps its behaviour and changes only its import. New code calls `toast()` and `ask()`; the bridge goes once the callers have moved.
 
 ## Checks
 

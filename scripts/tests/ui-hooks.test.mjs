@@ -52,6 +52,19 @@ test('hook: an edited Vue file with error findings exits 2 and names each fix on
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('hook: an app keeps its own kit, read from its own package.json in a monorepo; a second kit is blocked', () => {
+  const dir = app({
+    'apps/web/package.json': JSON.stringify({ name: 'web', dependencies: { vue: '^3', primevue: '^4' } }),
+    'apps/web/src/View.vue': "<template><Button label=\"Go\" /></template>\n<script setup>\nimport Button from 'primevue/button'\n</script>\n",
+    'apps/web/src/Other.vue': "<template><p>x</p></template>\n<script setup>\nimport { DialogRoot } from 'reka-ui'\n</script>\n",
+  }, { name: 'mono', private: true });
+  assert.equal(run(['hook'], { input: edit(dir, 'apps/web/src/View.vue') }).status, 0, 'PrimeVue is the app\'s own kit');
+  const second = run(['hook'], { input: edit(dir, 'apps/web/src/Other.vue') });
+  assert.equal(second.status, 2, second.stderr);
+  assert.match(second.stderr, /foreign-ui: reka-ui\n {2}Fix: This app is on PrimeVue/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('hook: anything that is not a Vue, CSS or i18n file of a Vue app passes at once', () => {
   const dir = app({ 'src/View.vue': BAD, 'README.md': 'bg-gray-100', 'src/components/ui/x/X.vue': BAD, 'src/i18n/es.json': '{ "t": "AISVision" }', 'src/util.ts': "const c = 'AISVision'" });
   for (const file of ['README.md', 'src/components/ui/x/X.vue', 'src/util.ts', 'missing.vue']) assert.deepEqual([file, run(['hook'], { input: edit(dir, file) }).status], [file, 0]);

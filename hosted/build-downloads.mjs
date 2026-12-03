@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generate } from '../packages/vue-themes/generate.mjs';
+import { toPrimeVue } from '../packages/design/primevue/to-primevue.mjs';
 import { allowedDownload, pending } from './download-policy.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, 'data');
@@ -10,7 +11,18 @@ const DIST = path.resolve(process.env.AIS_GUIDE_DIST || path.join(HERE, '../guid
 generate({ check: true });
 const themes = path.join(OUT, 'downloads/vue-themes');
 fs.mkdirSync(themes, { recursive: true });
-for (const name of ['primevue.mjs', 'vuetify.mjs', 'tokens.json', 'base.css', 'README.md']) fs.copyFileSync(path.join(HERE, '../packages/vue-themes', name), path.join(themes, name));
+for (const name of ['vuetify.mjs', 'tokens.json', 'base.css', 'README.md']) fs.copyFileSync(path.join(HERE, '../packages/vue-themes', name), path.join(themes, name));
+// The PrimeVue kit (@aisgroup/design/primevue): its README, preset and theme, and per registry item its Ais* sources
+// (meta.primevue.source) with the item's examples written with the kit. The app installs the kit from npm; this is to read.
+const KIT = path.join(HERE, '../packages/design/primevue'), kitText = f => fs.readFileSync(path.join(KIT, f), 'utf8');
+const examplesOf = JSON.parse(fs.readFileSync(path.join(OUT, 'component-examples.json'), 'utf8'));
+const kitItems = fs.readdirSync(path.join(OUT, 'r')).sort().map(f => JSON.parse(fs.readFileSync(path.join(OUT, 'r', f), 'utf8'))).filter(i => i.meta?.primevue).map(i => {
+  const { import: component, base, source } = i.meta.primevue, at = path.relative(KIT, path.join(HERE, '..', source.split(':').pop()));
+  const files = fs.statSync(path.join(KIT, at)).isDirectory() ? fs.readdirSync(path.join(KIT, at)).sort().map(f => `${at}/${f}`) : [at];
+  return { name: i.name, component, base, files: files.map(f => ({ path: f, content: kitText(f) })), examples: (examplesOf[i.name] ?? []).map(e => ({ path: e.path, content: toPrimeVue(e.content) })) };
+});
+if (!kitItems.length) throw new Error('No registry item has meta.primevue: the PrimeVue kit has nothing to serve');
+fs.writeFileSync(path.join(OUT, 'primevue-kit.json'), JSON.stringify({ readme: kitText('README.md'), preset: kitText('theme/preset.ts'), theme: kitText('theme.css'), tokens: kitText('theme/tokens.css'), items: kitItems }));
 // The websites' package, @aisgroup/web, as its published files plus an index of its components.
 const web = path.join(OUT, 'downloads/aisgroup-web'), WEB_PKG = path.join(HERE, '../packages/web');
 fs.rmSync(web, { recursive: true, force: true });

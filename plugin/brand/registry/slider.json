@@ -25,6 +25,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/slider/Slider.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/slider/Slider.vue",
+    "primevue": {
+      "import": "AisSlider",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "Slider"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/slider"
+    }
   }
 }

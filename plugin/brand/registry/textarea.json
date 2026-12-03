@@ -24,6 +24,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/textarea/Textarea.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/textarea/Textarea.vue",
+    "primevue": {
+      "import": "AisTextarea",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "Textarea"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/textarea"
+    }
   }
 }

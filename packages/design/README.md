@@ -1,6 +1,8 @@
 # @aisgroup/design
 
-Rosepetal's design: the shadcn-vue components (`ui/`), the brand blocks with no app logic (`blocks/`) and the tokens (`styles.css`). Edit them from the playground of this repo; a tag `vX.Y.Z` publishes a version.
+Rosepetal's design: the shadcn-vue components (`ui/`), the brand blocks with no app logic (`blocks/`) and the tokens (`styles.css`), and the PrimeVue kit (`primevue/`) for apps that stay on PrimeVue. Edit them from the playground of this repo; a tag `vX.Y.Z` publishes a version.
+
+An app keeps the UI framework it already has: an app on PrimeVue takes `@aisgroup/design/primevue` ([its README](primevue/README.md)), never the shadcn-vue components on top of PrimeVue or in its place.
 
 It ships as source, so the app's Vite compiles it.
 
@@ -28,6 +30,8 @@ import TopBar from '@aisgroup/design/blocks/TopBar.vue'
 ```
 
 `examples/<id>/` has working examples of each component and block, ready to copy.
+
+`BrandLogo`, `TopBar` and `LoginPage` draw the same official files as the PrimeVue kit (`blocks/ais-mark-white.svg`, `blocks/rosepetal.svg`): the app mark beside the product name alone («Nexus ERP»), the full logo on sign-in. Favicons, app icons and how the names are written: «Brand in the app» (`design_standards kind=guidelines section=product-ui page=brand-in-the-app`).
 
 The app loads its own font and gives `--font-family` if it is not Inter. `--page-width` sets the width of the top bar's content.
 

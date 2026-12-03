@@ -57,6 +57,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/carousel/Carousel.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/carousel/Carousel.vue",
+    "primevue": {
+      "import": "AisCarousel",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "Carousel"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/carousel"
+    }
   }
 }

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // The runtime states check: what ui-contract.mjs cannot read from code. On every route, in every theme and viewport, it
 // checks the page at rest, then opens each trigger of our overlays in turn (menus, popovers, selects, comboboxes,
-// tooltips, dialogs, sheets, context menus; the sidebar sheet at phone width), checks the open state and closes it.
+// tooltips, dialogs, sheets, context menus; the sidebar sheet at phone width; PrimeVue's selects, date pickers, popup
+// menus and tooltips), checks the open state and closes it.
 // Rules: clipped-text, wrapped-label, overlay-off-screen, page-scroll, inner-scroll, small-text, small-target, button-height,
 // button-row-height, divider-overflow, divider-off-centre, console-error, page-error. Each failing state is screenshotted with the failing elements outlined.
-// Bounded: only our own triggers ([data-slot$="-trigger"]), no sub-menus, no hover styles; keyboard, focus and screen
+// Bounded: only our own triggers ([data-slot$="-trigger"]) and those PrimeVue controls, no sub-menus, no hover styles; keyboard, focus and screen
 // reader checks remain manual.
 //   node ui-states.mjs <base URL> [routes...] [--config states.json] [--login hook.mjs] [--theme-key key]
 //     [--dark-class "dark"] [--themes light,dark] [--viewports 1920x1080,1440x900,390x844] [--out ui-states]
@@ -17,7 +18,11 @@ import { parseArgs } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const TRIGGER_SLOTS = ['dropdown-menu', 'popover', 'select', 'combobox', 'tooltip', 'dialog', 'alert-dialog', 'sheet', 'context-menu', 'sidebar'];
-const TRIGGERS = TRIGGER_SLOTS.map((s) => `[data-slot="${s}-trigger"]`).join(',');
+// PrimeVue's own controls that open an overlay, for an app that stays on PrimeVue: the select-like fields, the date
+// picker, a split button's menu, a button that declares its popup, and the targets of v-tooltip.
+const PRIME_TRIGGERS = ['.p-select', '.p-multiselect', '.p-treeselect', '.p-cascadeselect', '.p-autocomplete-dropdown', '.p-datepicker-dropdown', '.p-datepicker:not(:has(.p-datepicker-dropdown)) > .p-datepicker-input', '.p-splitbutton-dropdown', 'button[aria-haspopup]:not([data-slot])', '[data-pd-tooltip="true"]']
+  .map((s) => `${s}:not(.p-disabled):not([disabled])`);
+const TRIGGERS = TRIGGER_SLOTS.map((s) => `[data-slot="${s}-trigger"]`).concat(PRIME_TRIGGERS).join(',');
 // Open overlays: our content slots, the mobile sidebar sheet, and any ARIA overlay (PrimeVue and others).
 export const CONTENTS = ['dropdown-menu', 'dropdown-menu-sub', 'popover', 'select', 'combobox', 'tooltip', 'dialog', 'alert-dialog', 'sheet', 'context-menu', 'context-menu-sub', 'hover-card', 'navigation-menu']
   .map((s) => `[data-slot="${s}-content"]`).concat('[data-slot="sidebar"][data-mobile="true"]', '[role="dialog"]', '[role="alertdialog"]', '[role="menu"]', '[role="listbox"]', '[role="tooltip"]').join(',');
@@ -163,14 +168,14 @@ export function inspect({ open, contents, perRule }) {
   });
 
   // button-height: our scale only, 36 px default, 32 px sm in dense rows, 44 px touch, and 40 px modal, the only height
-  // in a dialog footer. button-row-height: buttons on one line of a row share one height. Our Button keeps data-size
+  // in a dialog footer (ours, PrimeVue's or Vuetify's: an app keeps its framework). button-row-height: buttons on one line of a row share one height. Our Button keeps data-size
   // under a trigger's data-slot; card, bar (top bar) and inline buttons take their height from their content.
   const SCALE = [32, 36, 40, 44];
   const BUTTONS = '[data-slot="button"],[data-size][data-variant],.p-button,.v-btn,button:not([data-slot]):not([role])';
   const buttons = tops.flatMap((r) => [...(r.matches(BUTTONS) ? [r] : []), ...r.querySelectorAll(BUTTONS)])
     .filter((e) => !e.closest(SKIP) && visible(e) && box(e).width > 2 && !/^(?:card|bar|inline)$/.test(e.dataset.size ?? '') && getComputedStyle(e).display !== 'inline');
   for (const e of buttons) {
-    const h = Math.round(box(e).height), footer = e.closest('[data-slot="dialog-footer"],[data-slot="alert-dialog-footer"]');
+    const h = Math.round(box(e).height), footer = e.closest('[data-slot="dialog-footer"],[data-slot="alert-dialog-footer"],.p-dialog-footer,.v-dialog .v-card-actions');
     if (footer ? h !== 40 : !SCALE.includes(h)) add('button-height', e, { height: h, allowed: footer ? [40] : SCALE, size: e.dataset.size ?? null });
   }
   // ponytail: a row is the nearest flex row or grid, at most three levels up, holding another button.
@@ -293,7 +298,7 @@ export async function run(options) {
       for (let i = 0; i < Math.min(summary.triggers, o.maxTriggers); i++) {
         const trigger = page.locator(TRIGGERS).nth(i);
         if (!(await trigger.isVisible().catch(() => false))) continue;
-        const info = await trigger.evaluate((e) => ({ slot: e.dataset.slot, aiId: e.dataset.aiId ?? e.querySelector('[data-ai-id]')?.dataset.aiId ?? null, label: (e.getAttribute('aria-label') || e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 40), disabled: e.disabled || e.getAttribute('aria-disabled') === 'true' || e.dataset.disabled !== undefined }));
+        const info = await trigger.evaluate((e) => ({ slot: e.dataset.slot ?? (e.matches('[data-pd-tooltip="true"]') ? 'tooltip-trigger' : `${[...e.classList].find((c) => /^p-[a-z]+(?:-dropdown|-input)?$/.test(c)) ?? 'popup'}-trigger`), aiId: e.dataset.aiId ?? e.querySelector('[data-ai-id]')?.dataset.aiId ?? null, label: (e.getAttribute('aria-label') || e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 40), disabled: e.disabled || e.getAttribute('aria-disabled') === 'true' || e.dataset.disabled !== undefined }));
         // The sidebar trigger opens a sheet only at phone width; on desktop it collapses the sidebar.
         if (info.disabled || (info.slot === 'sidebar-trigger' && viewport.width >= 768)) continue;
         const state = `open ${info.slot.replace(/-trigger$/, '')} ${info.aiId ?? info.label ?? i}`;

@@ -83,6 +83,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/calendar/Calendar.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/calendar/Calendar.vue",
+    "primevue": {
+      "import": "AisCalendar",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "DatePicker"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/calendar"
+    }
   }
 }

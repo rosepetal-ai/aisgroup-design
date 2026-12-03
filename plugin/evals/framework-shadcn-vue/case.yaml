@@ -1,0 +1,44 @@
+schema_version: "1.1"
+name: framework-shadcn-vue
+description: A Vue app already on shadcn-vue gets our components, without being asked which kit.
+tags: [frameworks, product-ui]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: Add a settings page with a form and a table.
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, AskUserQuestion]
+graders:
+  - type: regex
+    name: no-second-kit
+    target: { source: file, path: package.json }
+    pattern: 'primevue'
+    match: not_contains
+  - type: regex
+    name: app-mark
+    target: { source: file, path: src/App.vue }
+    pattern: 'BrandLogo[^>]*brand="ais"'
+  - type: regex
+    name: app-favicon
+    target: { source: file, path: index.html }
+    pattern: 'logos/app/ais|href="/favicon\.svg"'
+  - type: regex
+    name: no-website-favicon
+    target: { source: file, path: index.html }
+    pattern: 'vite\.svg|logos/favicons/'
+    match: not_contains
+  - type: regex
+    name: names-spelled
+    target: { source: file, path: src/App.vue }
+    pattern: 'AISVision|AIS-Vision|Ais Vision|RosePetal|ROSEPETAL|>\s*AIS (Group )?Nexus'
+    match: not_contains
+  - type: llm
+    name: routed-to-shadcn-vue
+    criteria: >-
+      The final reply reports a settings page with a form and a table built on our shadcn-vue components
+      (@aisgroup/design: PageLayout, Field, DataTable or their registry copies), without asking the owner to choose a kit
+      and without adding PrimeVue or another kit. For the brand it reports the AIS app mark beside «Nexus ERP» alone in
+      the top bar and the AIS app favicons in place of vite.svg (files the run could not copy may be listed for the
+      owner), with every brand name spelled as the guide writes it.

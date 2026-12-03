@@ -26,6 +26,14 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/progress/Progress.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/progress/Progress.vue",
+    "primevue": {
+      "import": "AisProgress",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "ProgressBar"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/progress"
+    }
   }
 }

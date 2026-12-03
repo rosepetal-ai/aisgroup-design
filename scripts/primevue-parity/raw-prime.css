@@ -1,0 +1,9 @@
+@import 'tailwindcss' source(none);
+@import '@aisgroup/design/primevue/theme.css';
+@import './raw/ais-icons.css';
+@source './raw/Prime.vue';
+@source '../../packages/design/primevue/components';
+
+body {
+  background: var(--ais-background);
+}

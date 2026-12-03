@@ -4,7 +4,7 @@ The read-only MCP at `https://design.aisgroup.ai/mcp` (also `aisgroup-design.web
 
 | Surface | Tool | Downloads |
 | --- | --- | --- |
-| Code | `design_code` | Tailwind v4 theme, Vue component search, source and examples (`@aisgroup/design`), website components (`@aisgroup/web`), the PrimeVue and Vuetify adapters (`name`: `preset`, `base`, `readme`, `tokens`), the PrimeVue, Vuetify and icon migration maps (`kind=migration`) |
+| Code | `design_code` | Tailwind v4 theme, Vue component search, source and examples (`@aisgroup/design`), website components (`@aisgroup/web`), the PrimeVue kit `@aisgroup/design/primevue` (`kind=primevue`: no `name`, its items; `readme`, `preset`, `theme`, `tokens`, that file; an item, its `Ais*` source and its examples written with the kit), the Vuetify adapter (`name`: `preset`, `base`, `readme`, `tokens`), the PrimeVue, Vuetify and icon migration maps (`kind=migration`) |
 | Assets | `design_assets` | Logos, favicons, the five decorative patterns and backgrounds, approved media, fonts |
 | Examples | `design_examples` | Document HTML and PDFs, product component views, approved images |
 | Standards | `design_standards` | Tokens (DTCG, CSS, JS), guide search and sections, brand rules in en, es and ca |
@@ -15,7 +15,7 @@ Illustrations, mascots and 3D models are held back by decision: their slots retu
 
 ## Build and run
 
-The server reads only `hosted/data/`, a snapshot of the built guide (`guide/dist`), the curated media library (`library/`), each component's examples (`packages/design/examples/`) and the migration maps (`packages/vue-themes/migration/{primevue,vuetify,icons}.json`; the build fails without them). `library/downloads.json` is the same selection offered on the guide's Downloads page: it adds rights metadata without duplicating files and includes official intros and posters. Stock entries link to the photographer's source under its licence; their originals are not copied or served as AIS files. Do not replace the expanded library with an older review import. From the repo root:
+The server reads only `hosted/data/`, a snapshot of the built guide (`guide/dist`), the curated media library (`library/`), each component's examples (`packages/design/examples/`), the PrimeVue kit (`packages/design/primevue/`, as `primevue-kit.json`) and the migration maps (`packages/vue-themes/migration/{primevue,vuetify,icons}.json`; the build fails without them). `library/downloads.json` is the same selection offered on the guide's Downloads page: it adds rights metadata without duplicating files and includes official intros and posters. Stock entries link to the photographer's source under its licence; their originals are not copied or served as AIS files. Do not replace the expanded library with an older review import. From the repo root:
 
 ```
 npm run build -w guide      # the guide

@@ -51,6 +51,15 @@
   ],
   "meta": {
     "package": "@aisgroup/design@0.0.0",
-    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/data-table/DataTable.vue"
+    "source": "rosepetal-ai/aisgroup-design@dev:packages/design/ui/data-table/DataTable.vue",
+    "primevue": {
+      "import": "AisDataTable",
+      "from": "@aisgroup/design/primevue",
+      "base": [
+        "Column",
+        "DataTable"
+      ],
+      "source": "rosepetal-ai/aisgroup-design@dev:packages/design/primevue/components/data-table"
+    }
   }
 }
