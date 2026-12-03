@@ -78,6 +78,14 @@ function migration(maps, { name, query, offset }) {
   return { hits: page.map(({ map, entry }) => ({ map, entry })), total: found.length, next: at + page.length < found.length ? at + page.length : null };
 }
 const PRIMEVUE_NOTE = 'For an app on PrimeVue, never these: its kit, design_code kind=primevue.';
+// Logos and favicons say who they are for, so an app never takes a website's favicon or a full logo for its top bar.
+const APP_BRAND = 'Product apps: the app mark beside the product name alone («Nexus ERP», no company in front) in the top bar; tab and install icons from logos/app/<brand>/; the full logo only on sign-in and loading screens.';
+const BRAND_FILES = {
+  logo: () => 'documents and websites; in an app only on sign-in and loading screens',
+  'app-mark': () => 'apps: top bar or sidebar, 24 px, beside the product name',
+  'app-icon': () => 'apps: install and home-screen icons',
+  favicon: url => url.includes('/logos/app/') ? 'apps: browser tab' : 'websites, never an app'
+};
 const EXAMPLE_KINDS = [...EXAMPLE_TYPES, 'software-view', 'pdf', 'image', '3d-model'];
 export const TOOLS = {
   design_code: {
@@ -117,7 +125,9 @@ export const TOOLS = {
     run(data, args, base, files) {
       if (['mascot', 'illustration'].includes(args.kind)) return { assets: APPROVED_MASCOTS, total: 0, next: null, pending: pending.mascots };
       if (args.kind === 'background') args = { ...args, kind: 'pattern' };
-      return invoke('design_assets', data, args, base, files);
+      const r = invoke('design_assets', data, args, base, files);
+      if (!r.assets.some(a => BRAND_FILES[a.kind])) return r;
+      return { ...r, apps: APP_BRAND, assets: r.assets.map(a => BRAND_FILES[a.kind] ? { ...a, for: BRAND_FILES[a.kind](a.url) } : a) };
     }
   },
   design_examples: {
@@ -150,7 +160,7 @@ export const TOOLS = {
     }
   }
 };
-export const INSTRUCTIONS = 'AIS Group Design downloads: Code, Assets, Examples, Standards. Read-only. Use registry/package source and tokens; never invent brand rules or product facts. Vue app: read its package.json first; reka-ui/shadcn-vue: kind=components, PrimeVue: kind=primevue, Vuetify: kind=vuetify; no UI kit yet: ask the owner «shadcn-vue or PrimeVue?». Never move an app to another kit. Mascots held back; no machine CAD/models. Exterior renders only. Essential 1: Keep it simple.';
+export const INSTRUCTIONS = 'AIS Group Design downloads: Code, Assets, Examples, Standards. Read-only. Use registry/package source and tokens; never invent brand rules or product facts. Vue app: read its package.json first; reka-ui/shadcn-vue: kind=components, PrimeVue: kind=primevue, Vuetify: kind=vuetify; no UI kit yet: ask the owner «shadcn-vue or PrimeVue?». Never move an app to another kit. In an app: the app mark and the product name alone, app favicons from logos/app; names exact (AIS Vision Systems, Rosepetal; never AISVision, RosePetal). Mascots held back; no machine CAD/models. Exterior renders only. Essential 1: Keep it simple.';
 const omit = new Set(['maxLength', 'minLength', 'pattern', 'maximum', 'minimum', 'default', '$schema', 'additionalProperties']);
 const lean = value => Array.isArray(value) ? value.map(lean) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).filter(([k]) => !omit.has(k)).map(([k, v]) => [k, lean(v)])) : value;
 // The SDK's own schema check would refuse a bad enum without naming the valid values; the zod check in each call does.

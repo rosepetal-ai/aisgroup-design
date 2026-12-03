@@ -183,6 +183,8 @@ export function audit(text, file = '', { kits } = {}) {
   const variant = row('variants');
   for (const [tag, allowed] of Object.entries(VARIANTS)) for (const m of template.matchAll(new RegExp(`<${tag}\\b[^>]*\\bvariant="([a-z-]+)"`, 'g'))) if (!allowed.includes(m[1])) add(variant.rule, m, say(variant, tag), template);
   pageComposition(template, add);
+  const bar = row('top-bar');
+  for (const b of template.matchAll(/<((?:Ais)?TopBar)\b[\s\S]*?<\/\1>/g)) for (const m of b[0].matchAll(bar.match)) add(bar.rule, m, bar.fix, template, b.index + m.index + m[0].indexOf(m[1]), m[1]);
   capitals(template, style, add);
 
   // Imports and plugins: script imports, require() and dynamic import(), CSS @import/@plugin.

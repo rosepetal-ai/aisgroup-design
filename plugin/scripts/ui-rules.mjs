@@ -136,7 +136,9 @@ export const RULES = [
   { rule: 'foreign-theme', ledger: L.theme, in: ['css', 'template'], match: /!important\b/g, fix: OVERRIDE_FIX },
   { rule: 'foreign-theme', ledger: L.theme, by: 'theme', match: /(--(?:color-[a-z][a-z0-9-]*-\d{2,3}|color-primary[\w-]*|font-sans))\s*:\s*([^;]+);/g, fix: `Colour scales, primary and font come from our theme, not the app's @theme: ${TOKENS}.` },
   // The guide's «Writing the names» table. Never inside an email, a domain, a path, a class or an identifier.
-  { rule: 'brand-name', ledger: L.names, by: 'text', match: /(?<![\w@./<-])(?:(?:AISVision|AIS ?VISION|Ais ?Vision|AIS vision)(?: ?(?:Systems|SYSTEMS|systems|Automation|AUTOMATION|automation))?|AIS Automation|Ais Group|AiS Group|AIS GROUP|AIS group|A\.I\.S\.|Ais Scanology|AIS scanology|AIS SCANOLOGY|RosePetal|Rose Petal|ROSEPETAL)(?![\w-]|\.\w|@)/g, fix: brandFix },
+  { rule: 'brand-name', ledger: L.names, by: 'text', match: /(?<![\w@./<-])(?:(?:AISVision|AIS[ -]?VISION|Ais[ -]?Vision|AIS-Vision|AIS vision)(?: ?(?:Systems|SYSTEMS|systems|Automation|AUTOMATION|automation))?|AIS Automation|Ais Group|AiS Group|AIS GROUP|AIS group|A\.I\.S\.|Ais Scanology|AIS scanology|AIS SCANOLOGY|RosePetal|Rose Petal|ROSEPETAL)(?![\w-]|\.\w|@)/g, fix: brandFix },
+  // The top bar names the product alone, «Nexus ERP»: a company in front of it repeats what the app mark signs.
+  { rule: 'brand-name', ledger: L.names, by: 'top-bar', match: />\s*((?:AIS Group|AIS Vision Systems|AIS Vision Automation|AIS Vision|AIS Scanology|AIS|Rosepetal)(?=\s+(?!(?:Group|Vision|Systems|Automation|Scanology)\b)[^\s<{]))/g, fix: 'Name the app by its product alone, «Nexus ERP», beside the app mark: design_standards kind=guidelines section=product-ui page=brand-in-the-app.' },
   { rule: 'logo-file', ledger: L.logos, by: 'file', match: /favicon|apple-touch|android-chrome|mstile|safari-pinned-tab|maskable|icon-\d+|(?:^|[^a-zA-Z])(?:logo(?!ut)|brand|mark(?!et|down|er))|Logo(?!ut)|LOGO|Brand|BRAND|Mark(?!et|down|er)/, fix: (kind) => `Use the official file, unchanged, not a redrawn one: design_assets kind=${kind}.` },
 ].map((r) => ({ severity: 'error', ...r }));
 

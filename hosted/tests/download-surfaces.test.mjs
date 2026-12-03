@@ -157,6 +157,17 @@ test('PrimeVue serves the kit: its items, README, preset, theme and each item\'s
   assert.deepEqual(ours.primevue, { component: 'AisButton', base: ['Button'], read: 'design_code kind=primevue name=button' });
 });
 
+test('Assets say which logo and favicon files are for apps and which for websites and documents', async () => {
+  assert.match(client.getInstructions(), /product name alone.*never AISVision, RosePetal/);
+  const icons = await call('design_assets', { kind: 'favicon', query: 'ais' });
+  assert.match(icons.apps, /«Nexus ERP», no company in front/);
+  for (const a of icons.assets) assert.equal(a.for, a.url.includes('/logos/app/') ? 'apps: browser tab' : 'websites, never an app', a.id);
+  assert(icons.assets.some(a => a.for === 'apps: browser tab') && icons.assets.some(a => a.for.startsWith('websites')));
+  assert.match((await call('design_assets', { kind: 'logo', query: 'ais group white' })).assets[0].for, /only on sign-in and loading screens/);
+  assert.match((await call('design_assets', { kind: 'app-mark', query: 'ais white' })).assets[0].for, /^apps: top bar/);
+  assert.equal((await call('design_assets', { kind: 'pattern' })).apps, undefined, 'no brand note on other assets');
+});
+
 test('Code lists the migration maps of the snapshot', async () => {
   const list = await call('design_code', { kind: 'migration' });
   assert.deepEqual(list.maps.map(m => m.name), ['icons', 'primevue', 'vuetify']);

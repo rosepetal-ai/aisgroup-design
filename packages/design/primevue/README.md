@@ -137,6 +137,10 @@ A screen that keeps PrimeVue's own components gets our look from AisPreset. What
 
 `packages/vue-themes/migration/primevue.json` maps the rest, prop by prop, both ways. A `Tag` with severity `success`, `warn` or `danger` is drawn as a StatusLabel; Message and Toast `secondary` and `contrast` are the default Alert and the one toast look. Notices and confirmations can also be PrimeVue's `ToastService` and `ConfirmationService`. What stays apart from ours, measured (`RAW_KNOWN` in the parity check, with the reasons): a radio's dot and a tooltip's arrow are PrimeVue's elements, the select list marks the chosen option with a check drawn in CSS, a MultiSelect lays its chips in its own label, a disabled Button has no hover, and a table's columns size to PrimeVue's layout. The kit's components have none of these: they are PrimeVue's with our parts in their slots.
 
+## Brand
+
+`AisBrandLogo`, `AisTopBar` and `AisLoginPage` draw the same official files as ours (`blocks/ais-mark-white.svg`, `blocks/rosepetal.svg`): the app mark beside the product name alone («Nexus ERP»), the full logo on sign-in. Favicons, app icons and how the names are written: «Brand in the app» (`design_standards kind=guidelines section=product-ui page=brand-in-the-app`).
+
 ## Icons
 
 `<i class="li li-bell" />`, or `icon="li li-bell"` in any PrimeVue icon prop; `li-spin` turns it. The size follows `--p-icon-size`. PrimeVue's own icons (the select chevron, sort arrows, the dialog close) become Lucide as well.

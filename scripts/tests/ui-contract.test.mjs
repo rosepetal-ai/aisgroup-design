@@ -152,6 +152,17 @@ test('brand-name: misspellings in template text, i18n strings, index.html and ma
   assert.deepEqual(audit('<title>AIS VISION</title>', 'index.html').map((f) => f.value), ['AIS VISION']);
   assert.deepEqual(audit('{ "name": "RosePetal Cloud" }', 'public/site.webmanifest').map((f) => f.value), ['RosePetal']);
 });
+test('brand-name: hyphenated AIS Vision, and a company in front of the product name in the top bar', () => {
+  const names = (text) => audit(text, 'App.vue').filter((f) => f.rule === 'brand-name').map((f) => f.value);
+  assert.deepEqual(names('<template>\n<p>AIS-Vision, Ais-Vision, AIS-VISION and AIS Vision</p>\n</template>'), ['AIS-Vision', 'Ais-Vision', 'AIS-VISION']);
+  const bar = (name, tag = 'TopBar') => names(`<template>\n<${tag} full>\n<template #logo><a href="/"><BrandLogo brand="ais" alt="" /><span class="font-semibold">${name}</span></a></template>\n</${tag}>\n<h1>AIS Group Nexus</h1>\n</template>`);
+  assert.deepEqual(bar('AIS Nexus ERP'), ['AIS']);
+  assert.deepEqual(bar('AIS Group Nexus', 'AisTopBar'), ['AIS Group']);
+  assert.deepEqual(bar('Rosepetal Studio'), ['Rosepetal']);
+  for (const ok of ['Nexus ERP', 'AIS Group', 'AIS Vision Systems', 'AIS Vision Automation', '{{ appName }}']) assert.deepEqual(bar(ok), [], ok);
+  assert.match(audit('<template><TopBar><span>AIS Nexus</span></TopBar></template>', 'App.vue').find((f) => f.rule === 'brand-name').fix, /«Nexus ERP».*page=brand-in-the-app/);
+});
+
 test('brand-name: never emails, domains, URLs, import paths, classes or identifiers', () => {
   const vue = `<template>\n<a href="mailto:info@RosePetal.ai">info@rosepetal.ai</a>\n<a href="https://AISVision.com/AISVision">aisvision.com</a>\n<div class="AISVision-header ROSEPETAL_X"><AISVisionLogo /></div>\n<p>{{ ROSEPETAL_API }} aisvision-nexus</p>\n</template>`;
   assert.deepEqual(rules(vue), []);

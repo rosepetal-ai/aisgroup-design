@@ -18,6 +18,9 @@ Brings a Vue app onto our design, blocks, Lucide icons and brand, on the UI fram
 
 ## 3. Brand surfaces first
 
+The rules, the same in every kit, are in [brand in the app](../../product-ui/references/brand-in-the-app.md).
+
+
 - **Favicons and app icons:** download the official set (`design_assets kind=app-icon` and `kind=favicon`; software takes its brand's app set, the white mark on the blue tile) and replace the app's. Never redraw, recolour or generate a logo or icon; a script that draws one goes.
 - **Logos:** the official files (`design_assets kind=logo`). Software the whole group uses is signed by AIS Group alone, once per screen; no row of company logos.
 - **Names:** exactly as the guide writes them (AIS Group, AIS Vision Systems, Rosepetal); the audit's `brand-name` rule finds the rest. The app is named by the product and what it is, «Nexus ERP», with no company in front.

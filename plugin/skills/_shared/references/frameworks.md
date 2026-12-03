@@ -75,6 +75,7 @@ node node_modules/@aisgroup/design/primevue/icons/ais-icons.mjs build src --out 
 ## Everywhere
 
 - **Adapt, never replace.** The app keeps its framework, and our design comes in through it: our tokens in its theme, our blocks composed from its components, Lucide icons, the page system and the product UI rules. Never add a second UI kit, ours included, and never remove the app's own to make room for ours.
+- **Brand in the app**, the same in every kit: the app mark beside the product name alone («Nexus ERP»), the app favicons, the full logo on sign-in, names spelled exactly ([brand in the app](../../product-ui/references/brand-in-the-app.md)).
 - **Icons** are Lucide in every framework; a brand logo is the brand's official file, never a library glyph.
 - **Gaps:** when our system has nothing for a part of the app's framework, compose it from that framework's components with our tokens and write the gap in the report («MCP corrections»), instead of bringing in another kit.
 - The audit follows the same rule: the kit in package.json is the app's own, and only a second kit is a `foreign-ui` finding.
