@@ -11,7 +11,8 @@ The same in both kits: our components and the PrimeVue kit carry the same files 
 ## Tab and install icons
 
 - **App files only:** the white mark on the blue `#17356E` tile, from `logos/app/ais/` (or `logos/app/rosepetal/`): `design_assets kind=favicon query="ais app"` and `kind=app-icon`. Never `logos/favicons/`: those bare marks are the websites'.
-- Copy `favicon.svg`, `favicon.ico`, `favicon-16.png`, `favicon-32.png`, `favicon-48.png` (drawn for each size; never a shrunk 512 px icon), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `maskable-512.png` and `site.webmanifest` into `public/`, unchanged. In the manifest, `name` and `short_name` are the product name.
+- The plugin carries the same files in `<plugin root>/brand/logos/app/ais/` (and `…/rosepetal/`). Copy `favicon.svg`, `favicon.ico`, `favicon-16.png`, `favicon-32.png`, `favicon-48.png` (drawn for each size; never a shrunk 512 px icon), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `maskable-512.png` and `site.webmanifest` into `public/`, unchanged; without a shell, write `favicon.svg` and `site.webmanifest` (they are text) and name the PNGs left to copy. In the manifest, `name` and `short_name` are the product name.
+- Replace the app's old icon links (a framework's default such as `vite.svg` included) in the same change:
 
 ```html
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

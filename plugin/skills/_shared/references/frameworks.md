@@ -12,8 +12,9 @@ Every product-UI task starts here, before any code.
    - `primevue`: the PrimeVue kit, `@aisgroup/design/primevue` ([install](#primevue), [vue-primevue](../../vue-primevue/SKILL.md)).
    - `vuetify`: the Vuetify adapter, with our blocks composed from Vuetify components ([vue-vuetify](../../vue-vuetify/SKILL.md)).
    - Another kit (Element Plus, Naive UI, Quasar…): our tokens (`design_code kind=tailwind` or `design_standards kind=tokens`) in its own theming, and our blocks composed from its components.
-   - **No UI kit yet** (a new Vue app, or one on its own styles): ask the owner «shadcn-vue or PrimeVue?» and wait for the answer. Recommend shadcn-vue unless the team works in PrimeVue. Then install that one.
-3. **Never move an app to the other kit.** Moving is the owner's decision, asked for explicitly; never a step of a redesign, a fix or a review. The migration maps (`design_code kind=migration`) serve that decision; read the other way, they tell which of our components a framework's component stands for.
+   - **No UI kit yet** (a new Vue app, or one on its own styles): ask the owner «shadcn-vue or PrimeVue?», with shadcn-vue as the recommendation unless the team works in PrimeVue, and wait for the answer. Then install that one.
+3. **Set up what is missing in the same change.** A kit the app needs but has not installed yet is installed as [Install](#install) says, its packages written into package.json when npm cannot run; never fall back to plain PrimeVue or hand-made parts because the package is missing. The first screen also brings the brand surfaces in line: a top bar, tab icon or name that breaks [brand in the app](../../product-ui/references/brand-in-the-app.md) is fixed in the same change.
+4. **Never move an app to the other kit.** Moving is the owner's decision, asked for explicitly; never a step of a redesign, a fix or a review. The migration maps (`design_code kind=migration`) serve that decision; read the other way, they tell which of our components a framework's component stands for.
 
 ## Install
 
