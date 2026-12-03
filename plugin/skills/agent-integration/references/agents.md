@@ -40,12 +40,12 @@ The skills, the design MCP and the brand photos need nothing else. The studio pr
 
 Then paste your photos into the terminal and say what you need. The studio picks the template, edits the source (any text or picture by its slot), checks it against the brand and shows you the result. Review it, ask for changes, and export the PDF, PNG or PowerPoint when it is right. Nothing is published or uploaded unless you ask.
 
-## Bring an app onto the Rosepetal components
+## Bring an app onto our design
 
-The plugin also brings product apps onto the Rosepetal components (`@aisgroup/design`, shadcn-vue). Open Claude Code in the app’s repository and ask:
+The plugin also brings product apps onto our design, on the UI kit each one already has. It reads the app’s package.json first: an app on shadcn-vue takes our components (`@aisgroup/design`), one on PrimeVue the PrimeVue kit (`@aisgroup/design/primevue`), one on Vuetify its adapter. A new app with no UI kit yet: it asks you «shadcn-vue or PrimeVue?» before installing either. Open Claude Code in the app’s repository and ask:
 
 ```
-Redesign [the app / the screen] onto our shadcn-vue system with @aisgroup/design. First run the UI audit on src/ and the theme diff on the app’s theme CSS, and show me the findings. Then convert one component family at a time, keeping every piece of data, action and loading, empty and error state. Build after each step and check light and dark mode.
+Redesign [the app / the screen] with our design (@aisgroup/design) on the UI kit it already has. First run the UI audit on src/ and the theme diff on the app’s theme CSS, and show me the findings. Then convert one component family at a time, keeping every piece of data, action and loading, empty and error state. Build after each step and check light and dark mode.
 ```
 
 ## A starting prompt

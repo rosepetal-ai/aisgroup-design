@@ -9,8 +9,8 @@ Apply the [writing essentials: use «» for prose quotes, UI labels and section 
 
 Rule [AIS-cba1a88e1cbf: Keep it simple: one purpose, the plainest layout, design and implementation that serve it.](../ais-brand-guidelines/references/retained-rules-01.md#ais-cba1a88e1cbf).
 
-1. Read components.json and package.json to identify the actual stack, and keep it ([the app's UI framework](../_shared/references/frameworks.md)): an app on PrimeVue uses vue-primevue, one on Vuetify vue-vuetify, and no app gets a second UI kit. For an app on our components or with no framework yet, @aisgroup/design is the source for shadcn-vue components and styles.css is the Tailwind v4 theme.
-2. Search design_code, read the registry item and existing package examples before composing a screen. Never scrape a deployed screen for source. Installing with the shadcn-vue CLI: a Vite app with project references needs `paths` (`"@/*": ["./src/*"]`) in the root tsconfig.json, and a pnpm workspace needs `npm_config_ignore_workspace_root_check=true`.
+1. [check, then ask](../_shared/references/frameworks.md) first: read package.json and components.json. shadcn-vue goes on with our components, PrimeVue with the PrimeVue kit (vue-primevue), Vuetify with vue-vuetify. A Vue app with no UI kit yet: ask the owner «shadcn-vue or PrimeVue?» before any code, then install that one as frameworks.md says. Never a second kit, never a move to the other.
+2. Search design_code (kind=primevue on PrimeVue), read the item and its examples before composing a screen. Never scrape a deployed screen for source.
 3. Read using-components.md for async states, tables, dialogs and dataset colours, and pages.md before composing or reviewing a whole page (header, sections, states, dashboards); design-language owns the general chart rules.
 4. Redesigning an existing app (PrimeVue, Vuetify or its own styles) is ui-unify, whose redesign procedure covers setup, brand surfaces and every view, on the framework the app already has. For review or theme comparison use ui-audit or ui-theme-diff.
 
