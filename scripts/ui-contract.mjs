@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { themes } from '../packages/vue-themes/generate.mjs';
 import { RULES, VARIANTS, FAMILIES, familyOf, isError, row, say, kitOf, kitFix } from './ui-rules.mjs';
+import { visibleText, withoutCode, stringText } from './text-rules.mjs';
 
 export { FAMILIES };
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -22,12 +23,14 @@ const ROOT = path.resolve(HERE, '..');
 // (ours, PrimeVue's or Vuetify's), an outline Item, or an element with a full border and a corner; avatars, dots, chips
 // and inline code are not boxes.
 const PAGE = (rule) => row('tree', rule).fix;
-// Middle dots joining labels in UI strings: every script string literal (`.join(' · ')`, labels) and i18n JSON values.
+// Typed separators and glyphs in UI strings: every script string literal (`.join(' · ')`, 'Next →') and i18n JSON values.
 const STRING = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`/g;
 function joinedLists(source, add) {
-  const r = row('strings', 'separator');
-  for (const s of source.matchAll(STRING)) for (const m of s[0].matchAll(r.match)) add(r.rule, m, r.fix, source, s.index + m.index);
+  const rows = RULES.filter((r) => r.by === 'strings');
+  for (const s of source.matchAll(STRING)) { const t = stringText(s[0]); for (const r of rows) for (const m of t.matchAll(r.match)) add(r.rule, m, r.fix, source, s.index + m.index); }
 }
+// The rule names a web app's files get (text-rules.mjs): everything else in this audit is the Vue apps' system.
+const TEXT_RULE_NAMES = new Set(RULES.filter((r) => r.text).map((r) => r.rule));
 const CARD_TAG = /^(?:Card|Panel|Fieldset|VCard|v-card)$/;
 const NOT_BOX = /^(?:span|code|kbd|img|i|svg|input|textarea|select|option|td|th|tr|TableCell|TableHead|TableRow|Skeleton|Badge|Avatar|Input|Textarea|Kbd|Button|Toggle)$/;
 const isBox = (tag, attrs) => {
@@ -135,6 +138,17 @@ function regions(text, file) {
   if (/\.(css|scss|less)$/.test(file)) return { template: none, script: none, css: stripCss(text) };
   if (/\.[cm]?[jt]sx?$/.test(file)) return { template: none, script: stripScript(text), css: none };
   if (/\.(json|webmanifest)$/.test(file)) return { template: none, script: none, css: none };
+  // Markdown: fenced code, import lines and table rows (their bars are syntax) are not text.
+  if (/\.mdx?$/.test(file)) return { template: text.replace(/```[\s\S]*?```|^[ \t]*(?:\||import\s).*$/gm, blank), script: none, css: none };
+  // Astro, Svelte and HTML pages: frontmatter and <script> are script, <style> is CSS, the rest is markup.
+  if (/\.(?:astro|svelte|html?)$/.test(file)) {
+    let template = text.replace(/<!--[\s\S]*?-->/g, blank), script = none, css = none;
+    const move = (re, clean, into) => { for (const m of text.matchAll(re)) { into = into.slice(0, m.index) + clean(m[0]) + into.slice(m.index + m[0].length); template = template.slice(0, m.index) + blank(m[0]) + template.slice(m.index + m[0].length); } return into; };
+    script = move(/^---\n[\s\S]*?\n---/g, stripScript, script);
+    script = move(/<script\b[^>]*>[\s\S]*?<\/script>/g, (b) => stripScript(b.replace(/^<script\b[^>]*>|<\/script>$/g, blank)), script);
+    css = move(/<style\b[^>]*>[\s\S]*?<\/style>/g, (b) => stripCss(b.replace(/^<style\b[^>]*>|<\/style>$/g, blank)), css);
+    return { template, script, css };
+  }
   // A snippet (no <template>, <script> or <style> block) is all template.
   if (!/\.vue$/.test(file) || !/<(?:template|script|style)\b/.test(text)) return { template: text.replace(/<!--[\s\S]*?-->/g, blank), script: none, css: none };
   let template = none, script = none, css = none;
@@ -172,14 +186,19 @@ const sameText = (a, b) => { const n = (s) => s.replace(/\r\n?/g, '\n').replace(
 const stockPath = (file) => file.split(path.sep).join('/').match(/(?:^|\/)(components\/(?:ui|blocks)\/.+)$/)?.[1] ?? null;
 
 // kits: the app's own UI kits (a Set); by default from the nearest package.json, or from the text of a package.json.
-export function audit(text, file = '', { kits } = {}) {
+// textOnly: a web app's file (Astro, HTML, Svelte, Markdown), where only the text rules apply.
+export function audit(text, file = '', { kits, textOnly = false } = {}) {
+  if (textOnly) return audit(text, file, { kits: new Set() }).filter((f) => TEXT_RULE_NAMES.has(f.rule));
   const findings = [], { template, script, css } = regions(text, file);
   const hosts = kits ?? (path.basename(file) === 'package.json' ? kitsOf(text) : appKits(file));
   const style = css.replace(/^[ \t]*--[\w-]+\s*:[^;]*;/gm, blank);
   const add = (rule, m, fix, source, at = m.index, value = m[0]) => findings.push({ file, line: source.slice(0, at).split('\n').length, rule, value: value.length > 80 ? value.slice(0, 77) + '…' : value, fix });
   // Every regex row of the table, on the regions it reads.
-  const source = { template, style, css, script };
-  for (const r of RULES) if (r.in && !(r.kit && hosts.has(r.kit))) for (const where of r.in) for (const m of source[where].matchAll(r.match)) add(r.rule, m, say(r, hosts), source[where]);
+  const source = { template, style, css, script, text: visibleText(template) }, codeless = withoutCode(template);
+  for (const r of RULES) if (r.in && !(r.kit && hosts.has(r.kit))) for (const where of r.in) {
+    const from = r.text && where === 'template' ? codeless : source[where];
+    for (const m of from.matchAll(r.match)) add(r.rule, m, say(r, hosts), from);
+  }
   const variant = row('variants');
   for (const [tag, allowed] of Object.entries(VARIANTS)) for (const m of template.matchAll(new RegExp(`<${tag}\\b[^>]*\\bvariant="([a-z-]+)"`, 'g'))) if (!allowed.includes(m[1])) add(variant.rule, m, say(variant, tag), template);
   pageComposition(template, add);
@@ -288,11 +307,32 @@ export function baseline(findings, file, from = process.cwd()) {
 }
 const familyLine = (counts) => Object.entries(counts).filter(([, n]) => n).map(([name, n]) => `${name} ${n}`).join(', ') || 'none';
 
-// Plugin hooks (hooks/hooks.json): only the files of a Vue app are audited. Its folder holds the nearest package.json,
-// which lists vue and not astro (the guide and the sites are Astro). Our components' own source is skipped, as in
-// report(): an app's components/ui and components/blocks, and the package's ui and blocks.
-const HOOKED = (f) => /\.(?:vue|css|scss|less)$/.test(f) || (/i18n|locales?/i.test(f) && /\.(?:json|[cm]?[jt]s)$/.test(f) && !/\.d\.ts$/.test(f));
-const apps = new Map();
+// Plugin hooks (hooks/hooks.json): a Vue app's files get the whole audit. Its folder holds the nearest package.json,
+// which lists vue and not astro (the guide and the sites are Astro). Any other app (the sites, the guide, static HTML)
+// gets the text rules on its pages, content and i18n files. Our components' own source is skipped, as in report():
+// an app's components/ui and components/blocks, and the package's ui and blocks.
+const I18N = (f) => /i18n|locales?/i.test(f) && /\.(?:json|[cm]?[jt]s)$/.test(f) && !/\.d\.ts$/.test(f);
+const HOOKED = (f) => /\.(?:vue|css|scss|less)$/.test(f) || I18N(f);
+// Markdown only as site content (src/content, src/pages), never READMEs or agent notes.
+const WEB_HOOKED = (f) => /\.(?:astro|html?|svelte|vue)$/.test(f) || (/\.mdx?$/.test(f) && /[\\/]src[\\/](?:content|pages)[\\/]/.test(f)) || I18N(f);
+const apps = new Map(), webApps = new Map();
+// A web app: the folder of the nearest package.json, when that app is not a Vue app.
+export function webApp(file) {
+  for (let dir = path.dirname(file); ; dir = path.dirname(dir)) {
+    if (!webApps.has(dir) && fs.existsSync(path.join(dir, 'package.json'))) webApps.set(dir, true);
+    if (webApps.has(dir)) {
+      const rel = path.relative(dir, file).split(path.sep).join('/');
+      return vueApp(file) || /(?:^|\/)(?:node_modules|dist|\.[^/]+)\//.test(rel) ? null : dir;
+    }
+    if (path.dirname(dir) === dir) return null;
+  }
+}
+// The app a hooked file belongs to and whether it gets the text rules only, or null.
+const appOf = (file) => {
+  if (HOOKED(file)) { const app = vueApp(file); if (app) return [app, false]; }
+  if (WEB_HOOKED(file)) { const app = webApp(file); if (app) return [app, true]; }
+  return null;
+};
 export function vueApp(file) {
   for (let dir = path.dirname(file); ; dir = path.dirname(dir)) {
     if (!apps.has(dir) && fs.existsSync(path.join(dir, 'package.json'))) {
@@ -310,9 +350,9 @@ export function vueApp(file) {
   }
 }
 // Error findings of the given files of one app, less those its .ui-baseline.json (beside package.json) already knows.
-function gate(app, files) {
+function gate(app, files, textOnly = false) {
   // The file's own path finds its app's kits; the finding names it relative to the app.
-  const findings = files.flatMap((f) => audit(fs.readFileSync(f, 'utf8'), path.relative(app, f).split(path.sep).join('/'), { kits: appKits(f) })).filter((f) => isError(f.rule));
+  const findings = files.flatMap((f) => audit(fs.readFileSync(f, 'utf8'), path.relative(app, f).split(path.sep).join('/'), { kits: appKits(f), textOnly })).filter((f) => isError(f.rule));
   return fs.existsSync(path.join(app, '.ui-baseline.json')) ? baseline(findings, '.ui-baseline.json', app).new : findings;
 }
 const listing = (findings, max = 40) => findings.slice(0, max).map((f) => `${f.file}:${f.line} ${f.rule}: ${f.value}\n  Fix: ${f.fix}`).join('\n') + (findings.length > max ? `\n…and ${findings.length - max} more: node ${path.join(HERE, 'ui-contract.mjs')} audit <these files>.` : '');
@@ -343,11 +383,11 @@ function edited(input) {
 // PostToolUse on Edit, Write and MultiEdit: the edited file only. Exit 2 shows the findings to the agent.
 export function hook(input) {
   const target = input.tool_input?.file_path;
-  if (!target || !HOOKED(target)) return 0;
-  const file = path.resolve(input.cwd ?? process.cwd(), target), app = fs.existsSync(file) && vueApp(file);
-  if (!app) return 0;
+  if (!target) return 0;
+  const file = path.resolve(input.cwd ?? process.cwd(), target), hit = fs.existsSync(file) && appOf(file);
+  if (!hit) return 0;
   remember(input, file);
-  const found = gate(app, [file]);
+  const found = gate(hit[0], [file], hit[1]);
   if (!found.length) return 0;
   process.stderr.write(`AIS Group design rules: ${found.length} finding${found.length > 1 ? 's' : ''} in the file you just edited (${path.relative(input.cwd ?? process.cwd(), file)}). Fix ${found.length > 1 ? 'them' : 'it'} now; each line names the fix.\n${listing(found)}\n`);
   return 2;
@@ -374,11 +414,11 @@ export function stop(input) {
   const cwd = input.cwd ?? process.cwd();
   const changed = edited(input) ?? workingTree(cwd);
   const byApp = new Map();
-  for (const f of changed) if (HOOKED(f) && fs.existsSync(f) && fs.statSync(f).isFile()) { const app = vueApp(f); if (app) byApp.set(app, [...byApp.get(app) ?? [], f]); }
-  const found = [...byApp].flatMap(([app, files]) => gate(app, files).map((f) => ({ ...f, file: path.relative(cwd, path.join(app, f.file)) })));
+  for (const f of changed) if (fs.existsSync(f) && fs.statSync(f).isFile()) { const a = appOf(f); if (a) { const key = a.join('\0'); byApp.set(key, [...byApp.get(key) ?? [], f]); } }
+  const found = [...byApp].flatMap(([key, files]) => { const [app, textOnly] = key.split('\0'); return gate(app, files, textOnly === 'true').map((f) => ({ ...f, file: path.relative(cwd, path.join(app, f.file)) })); });
   if (!found.length) return 0;
   const files = new Set(found.map((f) => f.file)).size;
-  process.stderr.write(`AIS Group design rules: ${found.length} finding${found.length > 1 ? 's' : ''} remain in ${files} changed file${files > 1 ? 's' : ''} of this Vue app. Fix them before you finish; each line names the fix. If one is a false positive, say so in your reply instead of working around the rule.\n${listing(found)}\n`);
+  process.stderr.write(`AIS Group design rules: ${found.length} finding${found.length > 1 ? 's' : ''} remain in ${files} changed file${files > 1 ? 's' : ''}. Fix them before you finish; each line names the fix. If one is a false positive, say so in your reply instead of working around the rule.\n${listing(found)}\n`);
   return 2;
 }
 

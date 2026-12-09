@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TEXT_RULES, withoutCode } from '../scripts/text-rules.mjs';
 
 const W = '(?<![\\p{L}\\d])', E = '(?![\\p{L}\\d])';
 const re = (s) => new RegExp(W + '(?:' + s + ')' + E, 'giu');
@@ -85,10 +86,16 @@ export function checkText(items, { lang = 'en' } = {}) {
   const langs = PHRASES[lang] ? [lang] : Object.keys(PHRASES);
   const errors = [], warnings = [];
   const push = (level, msg) => { const list = level === 'error' ? errors : warnings; if (!list.includes(msg)) list.push(msg); };
-  for (const { where, text, role } of items) {
+  for (const { where, text, role, glyphs = true, only } of items) {
+    // Typed separators and glyphs (scripts/text-rules.mjs, shared with the product audit), line by line, quoted code aside.
+    // An em dash is the warning below already.
+    if (glyphs) for (const line of String(text ?? '').split('\n').map((l) => withoutCode(l).replace(/\s+/g, ' ').trim())) for (const r of TEXT_RULES) {
+      const m = [...line.matchAll(r.match)].find((x) => !(r.rule === 'dash-separator' && x[0].includes('—')));
+      if (m) push(r.severity === 'check' ? 'warn' : 'error', `${where}: "${clip(line, m.index, m[0].length)}": ${r.fix}`);
+    }
+    if (only === 'glyphs') continue;
     const t = String(text ?? '').replace(/\s+/g, ' ').trim();
     if (!t) continue;
-    if (/(?<![lL])\u00b7|\u00b7(?![lL])/u.test(t)) push('error', `${where}: middle-dot separator; use separate elements, a new line or a comma. Only Catalan l·l is allowed`);
     for (const l of langs) {
       for (const [pattern, level, what, fix] of PHRASES[l]) for (const m of t.matchAll(pattern)) push(level, `${where}: "${m[0].replace(/^[.!?]\s+/, '')}" is ${/^[«"]/.test(what) ? '' : /^[aeiou]/.test(what) ? 'an ' : 'a '}${what}; ${fix}`);
       const three = new RegExp(`(?<![\\p{L}])(${FILLERS[l]}), (${FILLERS[l]}),? ${AND[l]} (${FILLERS[l]})(?![\\p{L}])`, 'giu');
@@ -108,14 +115,16 @@ const decode = (s) => s.replace(/&middot;|&#183;|&#x0*b7;/gi, '\u00b7').replace(
 
 /** Print and stationery HTML: one item per block of text; h1–h3 are headlines. Print keeps its small section labels. */
 export function textsFromHtml(html) {
-  const body = html.replace(/<(script|style|svg)[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
+  const body = html.replace(/<(script|style|svg|title)[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
   const items = [];
   for (const m of body.matchAll(/<(h[1-6]|p|li|td|th|figcaption|blockquote|dt|dd|div)\b([^>]*)>((?:(?!<\/?(?:h[1-6]|p|li|td|th|figcaption|blockquote|dt|dd|div|ul|ol|table|section|main|figure)\b)[\s\S])*?)<\/\1>/gi)) {
     const text = decode(m[3].replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '')).trim();
     if (!text) continue;
     const cls = (m[2].match(/class="([^"]*)"/) || [])[1] || '';
-    items.push({ where: `${m[1].toLowerCase()}${cls ? '.' + cls.split(/\s+/)[0] : ''}`, text, role: /^h[1-3]$/i.test(m[1]) ? 'head' : 'body', cls });
+    items.push({ where: `${m[1].toLowerCase()}${cls ? '.' + cls.split(/\s+/)[0] : ''}`, text, role: /^h[1-3]$/i.test(m[1]) ? 'head' : 'body', cls, glyphs: false });
   }
+  // Glyphs and separators on every visible line, links, buttons and labels too: one text node a line.
+  items.push({ where: 'page text', text: decode(body.replace(/<[^>]+>/g, '\n')), only: 'glyphs' });
   for (const m of body.matchAll(/\balt="([^"]+)"/g)) items.push({ where: 'alt text', text: decode(m[1]), role: 'head' });
   return items;
 }

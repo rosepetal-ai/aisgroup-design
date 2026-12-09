@@ -32,7 +32,7 @@ const SHOTS = {
   still: { need: [] }, clip: { need: ['src', 'in', 'out'] }, title: { need: ['title'] }, claims: { need: ['words'] },
   stat: { need: ['value', 'text', 'note', 'basis'] },
   hero: { need: ['headline'] }, panel: { need: ['headline'] }, grid: { need: ['headline', 'items'] }, callout: { need: ['src', 'items', 'headline'] }, event: { need: ['event'] }, contact: { need: ['headline', 'action'] }, stand: { need: ['event'] }, showcase: { need: ['src', 'headline'] },end: { need: [] }, opening: { need: [] }, 'lower-third': { need: ['name'] },
-  intro: { need: [] }, recording: { need: ['src', 'steps', 'pointer'] },
+  intro: { need: [] }, recording: { need: ['src', 'steps', 'pointer'] }, walkthrough: { need: ['src', 'in', 'out', 'chapters'] },
 };
 const POST_SHOTS = ['cover', 'text', 'list', 'pair', 'figure', 'quote', 'cta', 'still', 'stat', 'stand', 'title', 'hero', 'panel', 'grid', 'callout', 'event', 'contact', 'showcase'];
 const CLOSERS = ['cta', 'contact'];
@@ -111,6 +111,10 @@ export function checkRecipe(raw, dir, file = path.join(dir, 'recipe.json')) {
   if (!Array.isArray(r.shots) || !r.shots.length) { err('shots', 'needed, at least one'); return { recipe: r, errors, warnings }; }
 
   // Structure by kind.
+  // Films over 60 s open with the brand intro (Video, Opening and end card): added here whenever the brand publishes one, so no
+  // template or agent can forget it; "intro": false leaves it out. Lengths not set yet (stills, titles) count 3 s.
+  const longFilm = r.kind === 'video' && r.shots.reduce((t, s) => t + (s.seconds ?? ((s.out - s.in) || 3)), 0) > 60;
+  if (longFilm && r.intro !== false && !['intro', 'opening'].includes(r.shots[0]?.type) && r.formats?.every((f) => f === '16x9') && fs.existsSync(resolveFile(`@guide/kit/files/${r.brand}_brand-intro_v01_16x9.mp4`, dir))) r.shots = [{ type: 'intro' }, ...r.shots];
   const types = r.shots.map((s) => s.type);
   if (r.kind === 'post' && r.shots.length !== 1) err('shots', 'a post is one image; make a carousel for more');
   if (r.kind === 'carousel') {
@@ -224,6 +228,20 @@ export function checkRecipe(raw, dir, file = path.join(dir, 'recipe.json')) {
       if (!f || !fs.existsSync(f)) { err(where, `file not found: ${s0[k]}`); continue; }
       s[k] = JSON.parse(fs.readFileSync(f, 'utf8'));
       if (k === 'steps') s.steps.steps = s.steps.steps.map((st, j) => { stepErrors(st).forEach((e) => err(`${where} step ${j + 1}`, e)); return { ...st, lines: stepLines(st.text) }; });
+    }
+    // A walkthrough: chapters from 0 (seconds after "in"), each on screen long enough to read (Animations: characters ÷ 15 + 1 s),
+    // title and subtitle one line each.
+    if (s.type === 'walkthrough') {
+      if (r.formats.some((f) => f !== '16x9')) err(where, 'a walkthrough is 16:9 only: "formats": ["16x9"]');
+      if (s0.theme !== undefined && !['dark', 'light'].includes(s0.theme)) err(where, '"theme": "dark" (ink, the default) or "light"');
+      if (i && r.shots[i - 1].type === 'walkthrough' && (r.shots[i - 1].theme ?? 'dark') !== (s0.theme ?? 'dark')) err(where, 'one theme a film: every walkthrough shot takes the same "theme"');
+      const ch = Array.isArray(s0.chapters) ? s0.chapters : [], len = s0.out - s0.in;
+      if (!ch.length || ch[0].at !== 0) err(where, 'chapters: [{ "at": 0, "title", "subtitle" }, …], the first at 0 (seconds after "in")');
+      ch.forEach((c, j) => {
+        const end = ch[j + 1]?.at ?? len, need = (String(c.title ?? '') + String(c.subtitle ?? '')).length / 15 + 1;
+        if (typeof c.title !== 'string' || !c.title.trim()) err(`${where} chapter ${j + 1}`, 'a title');
+        else if (!(end - c.at >= need)) err(`${where} chapter ${j + 1}`, `"${c.title}" shows ${(end - c.at).toFixed(1)} s: it needs ${need.toFixed(1)} s to read`);
+      });
     }
     // Covers are impeccable (print/image-rules.mjs): print and deck covers fail a video frame. Social
     // covers warn, because real footage is often the only proof a post has: replace it when a photograph or still exists.

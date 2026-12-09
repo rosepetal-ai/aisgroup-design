@@ -623,14 +623,14 @@
     },
     {
       "file": "plugin/engine/copy.mjs",
-      "sha256": "46eb2d25e358ed0cdba99c3d991222c4c099176b7cdda8eda121323d4789f11d",
-      "lines": 124,
+      "sha256": "dd3444fef1ef28a9569e88d1aaf754026fc7a634acf0553f94057c055dbba295",
+      "lines": 126,
       "kind": "code"
     },
     {
       "file": "plugin/engine/text-check.mjs",
-      "sha256": "c042ecdc493beeff9470a53a7241c98d1b972a450e4ad991709172f2339c8043",
-      "lines": 206,
+      "sha256": "c6316f663403237122d0f84bd3f42cacac4b5db2642386606b229794acebb3dd",
+      "lines": 215,
       "kind": "code"
     },
     {
@@ -87880,7 +87880,7 @@
       "id": "CHECK-8a250be24919",
       "file": "plugin/engine/copy.mjs",
       "line": 9,
-      "anchor": "const BODY = ['overline', 'text', 'lead', 'label', 'name', 'role', 'slot', 'note', 'url'];",
+      "anchor": "const BODY = ['overline', 'subtitle', 'text', 'lead', 'label', 'name', 'role', 'slot', 'note', 'url'];",
       "rule": "AIS-d3f7f990e1cc"
     },
     {
@@ -88369,8 +88369,8 @@
     {
       "id": "CHECK-60b2537081f2",
       "file": "plugin/engine/text-check.mjs",
-      "line": 91,
-      "anchor": "if (/(?<![lL])\\u00b7|\\u00b7(?![lL])/u.test(t)) push('error', `${where}: middle-dot separator; use separate elements, a new line or a comma. Only Catalan l·l is allowed`);",
+      "line": 94,
+      "anchor": "if (m) push(r.severity === 'check' ? 'warn' : 'error', `${where}: \"${clip(line, m.index, m[0].length)}\": ${r.fix}`);",
       "rule": "AIS-579db841a537"
     },
     {
@@ -88411,8 +88411,8 @@
     {
       "id": "CHECK-195bda79cbd4",
       "file": "plugin/engine/text-check.mjs",
-      "line": 111,
-      "anchor": "const body = html.replace(/<(script|style|svg)[\\s\\S]*?<\\/\\1>/gi, ' ').replace(/<!--[\\s\\S]*?-->/g, ' ');",
+      "line": 118,
+      "anchor": "const body = html.replace(/<(script|style|svg|title)[\\s\\S]*?<\\/\\1>/gi, ' ').replace(/<!--[\\s\\S]*?-->/g, ' ');",
       "rule": "AIS-e93e2f9206e0"
     },
     {
@@ -88446,8 +88446,8 @@
     {
       "id": "CHECK-6d021ef097c8",
       "file": "plugin/engine/text-check.mjs",
-      "line": 117,
-      "anchor": "items.push({ where: `${m[1].toLowerCase()}${cls ? '.' + cls.split(/\\s+/)[0] : ''}`, text, role: /^h[1-3]$/i.test(m[1]) ? 'head' : 'body', cls });",
+      "line": 124,
+      "anchor": "items.push({ where: `${m[1].toLowerCase()}${cls ? '.' + cls.split(/\\s+/)[0] : ''}`, text, role: /^h[1-3]$/i.test(m[1]) ? 'head' : 'body', cls, glyphs: false });",
       "rule": "AIS-bf66e7b868d8"
     },
     {
@@ -96407,12 +96407,12 @@
     },
     {
       "file": "plugin/engine/copy.mjs",
-      "sha256": "e51d57456b1c9d53d70a1d4150f3f5e0d5cb13ba83424783c183f3206aa99e08",
+      "sha256": "dd3444fef1ef28a9569e88d1aaf754026fc7a634acf0553f94057c055dbba295",
       "purpose": "Whole-file fingerprint also preserves declarative regex, CTA and threshold data not represented by individual condition anchors."
     },
     {
       "file": "plugin/engine/text-check.mjs",
-      "sha256": "c042ecdc493beeff9470a53a7241c98d1b972a450e4ad991709172f2339c8043",
+      "sha256": "c6316f663403237122d0f84bd3f42cacac4b5db2642386606b229794acebb3dd",
       "purpose": "Whole-file fingerprint also preserves declarative regex, CTA and threshold data not represented by individual condition anchors."
     },
     {

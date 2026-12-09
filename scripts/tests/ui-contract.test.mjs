@@ -188,7 +188,7 @@ test('official-logos.json matches the guide\'s logo files, and the plugin carrie
   const json = fs.readFileSync(new URL('../official-logos.json', import.meta.url), 'utf8');
   assert.deepEqual(JSON.parse(json), officialLogos(), 'run node scripts/ui-contract.mjs hashes');
   assert.equal(fs.readFileSync(new URL('../../plugin/scripts/official-logos.json', import.meta.url), 'utf8'), json);
-  for (const f of ['scripts/ui-contract.mjs', 'scripts/ui-rules.mjs', 'packages/design/ui/button/index.ts', 'packages/design/ui/badge/index.ts']) assert.equal(fs.readFileSync(new URL(`../../plugin/${f}`, import.meta.url), 'utf8'), fs.readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8'), `plugin/${f} (npm run guide -w plugin)`);
+  for (const f of ['scripts/ui-contract.mjs', 'scripts/ui-rules.mjs', 'scripts/text-rules.mjs', 'packages/design/ui/button/index.ts', 'packages/design/ui/badge/index.ts']) assert.equal(fs.readFileSync(new URL(`../../plugin/${f}`, import.meta.url), 'utf8'), fs.readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8'), `plugin/${f} (npm run guide -w plugin)`);
 });
 // The package's Button as its registry installs it in an app.
 const stockButton = JSON.parse(fs.readFileSync(new URL('../../plugin/brand/registry/button.json', import.meta.url), 'utf8')).files.find((f) => f.path.endsWith('Button.vue'));
@@ -273,6 +273,27 @@ test('separator: middle dots in UI strings of scripts and i18n files, not commen
   assert.deepEqual(audit("export default { created: 'Created: {date} · {user}' }", 'src/i18n/en.ts').map((f) => f.rule), ['separator']);
   assert.deepEqual(audit('{ "hint": "Drag · double-click", "ca": "Il·lustració" }', 'src/locales/en.json').map((f) => f.value), ['·']);
   assert.deepEqual(audit('{ "x": "a · b" }', 'src/data/x.json'), []);
+});
+
+test('unicode-arrow: typed arrows in templates, script strings and i18n values, not comments or «» quotes', () => {
+  const vue = `<template><a>See more →</a></template>\n<script setup>\n// a → b in a note\nconst next = 'Next ›'\nconst q = '«Hola»'\n</script>`;
+  assert.deepEqual(audit(vue, 'Home.vue').map((f) => `${f.line} ${f.rule}`), ['1 unicode-arrow', '4 unicode-arrow']);
+  assert.deepEqual(audit('{ "more": "Ver más ⟶" }', 'src/locales/es.json').map((f) => f.rule), ['unicode-arrow']);
+});
+
+test('text rules: bars, slashes, ticks, bullets and emoji in what renders; expressions, plurals, code and © pass', () => {
+  const vue = `<template><p>PDF | ES</p><p>{{ a || b }} {{ total / count }}</p><span>✓ Done</span><li>• one</li><p>Ready 🚀</p><code>a | b</code><p>© 2026 AIS</p></template>
+<script setup>\nconst path = 'Line 2 / Camera 1', count = \`\${i} / \${n}\`, q = '«Page | Brand»'\nconst ratio = \`\${a / b}\`\nconst plural = 'no items | one item | {n} items'\n</script>`;
+  assert.deepEqual(audit(vue, 'List.vue').filter((f) => f.rule !== 'emoji' || f.value).map((f) => `${f.line} ${f.rule}`).sort(),
+    ['1 emoji', '1 separator-substitute', '1 unicode-bullet', '1 unicode-tick', '3 slash-separator'].sort());
+  assert.deepEqual(audit('{ "apples": "no apples | one apple | {count} apples" }', 'src/locales/en.json'), []);
+});
+
+test('web apps: Astro, HTML and Markdown get the text rules only', () => {
+  const astro = `---\nconst x = a / b\n---\n<a class="text-xs rounded-[3px]" href="/x">See more →</a>\n<p>Line 2 · Camera 1</p>\n<p>Rule: never \`→\`</p>`;
+  assert.deepEqual(audit(astro, 'src/pages/index.astro', { textOnly: true }).map((f) => `${f.line} ${f.rule}`), ['4 unicode-arrow', '5 separator']);
+  assert.deepEqual(audit('Use `→` never.\n\n```\na → b\n```\n', 'src/content/blog/a.md', { textOnly: true }), []);
+  assert.deepEqual(audit('<p>Ver más ›</p><script>const a = "x → y"</script>', 'public/a.html', { textOnly: true }).map((f) => f.rule), ['unicode-arrow', 'unicode-arrow']);
 });
 
 test('caps: uppercase and letter-spaced labels in templates and CSS; keys, shortcuts, code and tight titles pass', () => {
