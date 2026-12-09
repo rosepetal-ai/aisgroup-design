@@ -50,7 +50,7 @@ export function packagePlugin(dest, { zip = false, proposed = true, lite = false
     fs.cpSync(path.join(repo, 'packages/vue-themes'), path.join(dest, 'packages/vue-themes'), { recursive: true });
     fs.mkdirSync(path.join(dest, 'packages/design'), { recursive: true });
     fs.copyFileSync(path.join(repo, 'packages/design/styles.css'), path.join(dest, 'packages/design/styles.css'));
-    for (const f of ['scripts/ui-contract.mjs', 'scripts/ui-rules.mjs', 'scripts/ui-states.mjs', 'packages/design/ui/button/index.ts', 'packages/design/ui/badge/index.ts']) {
+    for (const f of ['scripts/ui-contract.mjs', 'scripts/ui-rules.mjs', 'scripts/text-rules.mjs', 'scripts/ui-states.mjs', 'packages/design/ui/button/index.ts', 'packages/design/ui/badge/index.ts']) {
       fs.mkdirSync(path.dirname(path.join(dest, f)), { recursive: true });
       fs.copyFileSync(path.join(repo, f), path.join(dest, f));
     }

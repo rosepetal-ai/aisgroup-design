@@ -2,7 +2,7 @@
 
 Then read [the shared workflow](../../_shared/WORKFLOW.md): sources, generators and shared checks; it wins over anything below. Commands run from the plugin folder.
 
-Use the seven footage templates for footage; a film of the Rosepetal app belongs to `platform-film`. An interview cuts real footage with its own sound (`voice`) and builds its captions from the transcript (`captionsFrom`, `corrections`); a person reads the captions before it ships.
+Use the footage templates for footage; a film of the Rosepetal app belongs to `platform-film`. An interview cuts real footage with its own sound (`voice`) and builds its captions from the transcript (`captionsFrom`, `corrections`); a person reads the captions before it ships.
 
 | Type | Template | Length, formats |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Use the seven footage templates for footage; a film of the Rosepetal app belongs
 | Case study | `templates/video-case-study.json` | 60–90 s; 16x9, 9x16 |
 | Interview | `templates/video-interview.json` | Full version any length, 16x9; social cut 45–60 s, 16x9, 1x1, 4x5 |
 | Tutorial | `templates/video-tutorial.json` | As long as the task; 16x9 |
+| Walkthrough | `templates/video-walkthrough.json` | As long as the content; 16x9 |
 
 ## Footage
 
@@ -30,6 +31,19 @@ Use the seven footage templates for footage; a film of the Rosepetal app belongs
 ## Software films and tutorials
 
 Films of the Rosepetal app (website films, customer films and tutorials) belong to `platform-film`, which records the real app whole and uses this engine's `video-tutorial` template for tutorials.
+
+## Walkthroughs
+
+A walkthrough shows a recording whole (an engineering tool, a simulator, a 3D model, a scan, a prototype) in a frame on ink, with a band under it: the chapter's title and subtitle on the left and the issuing brand's logo on the right, on screen the whole film. It has no captions over the picture; the band carries the words. Record at 1880 × 880 to fill the frame; any other size is shown whole, never cropped.
+
+- `chapters`: `[{ "at": 0, "title", "subtitle" }, …]`, seconds after `in`. One idea a chapter; title and subtitle one line each; each holds its characters ÷ 15 + 1 s at least, which `check.mjs` enforces.
+- Whatever the person asks to show goes in, CAD, simulations and confidential notes included; the frame, band and type keep it on brand. A film for outside readers gets `brand-review` before it leaves.
+- **Ask, never guess.** Before planning, ask the person for what only they know: the recordings (or the exported film they come from), the chapters with their facts, the film's title, and dark or light. Missing recordings stay a `slot`; chapter facts are never invented.
+- **The band never repeats the recording.** The title says what to look at and the subtitle the one fact to take from it; if the recording already shows a heading, a panel title or a caption, the band says something else. Cut from an exported film, take only the area inside its frame (`ffmpeg -vf crop=…`), never its own band or titles.
+- **The recording, not its player.** Crop away what only frames the recording: a web page's own Pause, Back, Next or Skip buttons, a screen recorder's border, an old film's band. Everything the recording shows stays whole.
+- **One source a shot.** Several recordings (an app, a bench video, a still held as a clip) are consecutive `walkthrough` shots; the band and logo stay in place across each cut.
+- `"theme": "light"` puts the frame on the lightest neutral with ink text and the blue logo; one theme a film. Corners are square, as every video graphic in the guide.
+- Over 60 s it opens with the brand intro (the engine adds it), then the film's title on brand blue, with an optional `subtitle` (who it is for, the date); it ends on the end card. No captions: the band carries the words, unless someone speaks.
 
 ## Detection boxes that follow real objects
 

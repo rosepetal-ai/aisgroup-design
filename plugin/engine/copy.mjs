@@ -6,7 +6,7 @@ import { checkText } from './text-check.mjs';
 
 // Where text lives in a recipe, and what kind of text it is.
 const HEADS = ['headline', 'title', 'event', 'quote'];
-const BODY = ['overline', 'text', 'lead', 'label', 'name', 'role', 'slot', 'note', 'url'];
+const BODY = ['overline', 'subtitle', 'text', 'lead', 'label', 'name', 'role', 'slot', 'note', 'url'];
 
 // The approved calls to action (Voice › Calls to action).
 export const CTAS = {
@@ -71,6 +71,7 @@ export function lintCopy(r) {
     for (const k of BODY) if (typeof s[k] === 'string' && !(k === 'slot')) texts.push({ where: `${where} ${k}`, t: s[k] });
     (s.words || []).forEach((w) => texts.push({ where: `${where} words`, t: w.replace(/\|/g, ' '), head: true }));
     [...(s.items || []), ...(s.rows || [])].forEach((it) => { texts.push({ where: `${where} item`, t: it.text }); if (it.detail) texts.push({ where: `${where} item`, t: it.detail }); });
+    (s.chapters || []).forEach((c, j) => { texts.push({ where: `${where} chapter ${j + 1}`, t: String(c.title ?? ''), head: true }); if (c.subtitle) texts.push({ where: `${where} chapter ${j + 1}`, t: c.subtitle }); });
     if (s.lowerThird) texts.push({ where: `${where} lower third`, t: `${s.lowerThird.name} ${s.lowerThird.role || ''}` });
     for (const k of ['a', 'b']) if (s[k]?.label) texts.push({ where: `${where} ${k}`, t: s[k].label });
     if (s.inspect?.verdict) texts.push({ where: `${where} verdict`, t: `${s.inspect.verdict.text} ${s.inspect.verdict.detail || ''}` });
@@ -86,7 +87,8 @@ export function lintCopy(r) {
   for (const { where, t, head, long } of texts) {
     if (!t) continue;
     // The machine and product pictures are used like photography: never call them CAD, renders or 3D in anything public.
-    for (const m of t.matchAll(MAKING)) errors.push(`${where}: "${m[0]}" says how the picture was made; never CAD, render or 3D in public text, captions or alt text`);
+    // A walkthrough's chapters name what the recording shows, CAD and 3D models included: that is the subject, not how it was made.
+    if (!/ chapter \d+$/.test(where)) for (const m of t.matchAll(MAKING)) errors.push(`${where}: "${m[0]}" says how the picture was made; never CAD, render or 3D in public text, captions or alt text`);
     // Review notes live in the working files, never on the artwork or in the caption.
     for (const m of t.matchAll(REVIEWNOTE)) errors.push(`${where}: "${m[0]}" is a review note; keep it in the working notes, not on the piece`);
     if (/\[[^\]]+\]/.test(t)) { errors.push(`${where}: placeholder still in the text: ${t.match(/\[[^\]]+\]/)[0]}`); continue; }

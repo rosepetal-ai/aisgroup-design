@@ -29,7 +29,7 @@ test('ui-rules: one row per pattern, real ledger ids, fixes that name the MCP ca
     const fix = typeof r.fix === 'function' ? r.fix('Button', 'logo') : r.fix;
     assert.match(fix, /design_(?:code|standards|assets) kind=/, r.rule);
   }
-  assert.deepEqual(RULES.filter((r) => r.severity === 'check').map((r) => r.rule), ['row-items-start', 'small-text']);
+  assert.deepEqual(RULES.filter((r) => r.severity === 'check').map((r) => r.rule), ['row-items-start', 'slash-separator', 'slash-separator', 'dash-separator', 'dash-separator', 'small-text']);
   for (const v of ['default', 'outline-destructive', 'ghost-destructive', 'inverse-outline']) assert(VARIANTS.Button.includes(v), v);
   for (const v of ['positive', 'success', 'overlay']) assert(VARIANTS.Badge.includes(v), v);
   assert(!VARIANTS.Button.includes('sm') && !VARIANTS.Button.includes('icon'), 'sizes are not variants');
@@ -76,6 +76,16 @@ test('hook: anything that is not a Vue, CSS or i18n file of a Vue app passes at 
     assert.equal(run(['hook'], { input: edit(other, 'src/View.vue') }).status, 0, pkg.name);
     fs.rmSync(other, { recursive: true, force: true });
   }
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('hook: a web app (Astro site, static HTML) gets the text rules only, on pages and site content', () => {
+  const dir = app({ 'src/pages/index.astro': '<a class="bg-gray-100">See more →</a>', 'src/pages/ok.astro': BAD, 'src/content/blog/a.md': 'Hi | there', 'README.md': '| a | b |\nSee →' }, { name: 'site', dependencies: { astro: '^5' } });
+  const r = run(['hook'], { input: edit(dir, 'src/pages/index.astro') });
+  assert.equal(r.status, 2); assert.match(r.stderr, /unicode-arrow/); assert.doesNotMatch(r.stderr, /bg-gray/);
+  assert.equal(run(['hook'], { input: edit(dir, 'src/pages/ok.astro') }).status, 0, 'no Vue system rules on a site');
+  assert.equal(run(['hook'], { input: edit(dir, 'src/content/blog/a.md') }).status, 2);
+  assert.equal(run(['hook'], { input: edit(dir, 'README.md') }).status, 0, 'docs are not site content');
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
