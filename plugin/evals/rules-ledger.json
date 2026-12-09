@@ -623,7 +623,7 @@
     },
     {
       "file": "plugin/engine/copy.mjs",
-      "sha256": "42301b5464fcf303e0a25511cb1e6f336a0bcbebefc4cb121b7ccabf5c625624",
+      "sha256": "dd3444fef1ef28a9569e88d1aaf754026fc7a634acf0553f94057c055dbba295",
       "lines": 126,
       "kind": "code"
     },
@@ -87880,7 +87880,7 @@
       "id": "CHECK-8a250be24919",
       "file": "plugin/engine/copy.mjs",
       "line": 9,
-      "anchor": "const BODY = ['overline', 'text', 'lead', 'label', 'name', 'role', 'slot', 'note', 'url'];",
+      "anchor": "const BODY = ['overline', 'subtitle', 'text', 'lead', 'label', 'name', 'role', 'slot', 'note', 'url'];",
       "rule": "AIS-d3f7f990e1cc"
     },
     {
@@ -96407,7 +96407,7 @@
     },
     {
       "file": "plugin/engine/copy.mjs",
-      "sha256": "42301b5464fcf303e0a25511cb1e6f336a0bcbebefc4cb121b7ccabf5c625624",
+      "sha256": "dd3444fef1ef28a9569e88d1aaf754026fc7a634acf0553f94057c055dbba295",
       "purpose": "Whole-file fingerprint also preserves declarative regex, CTA and threshold data not represented by individual condition anchors."
     },
     {

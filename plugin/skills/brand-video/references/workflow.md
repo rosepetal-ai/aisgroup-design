@@ -40,9 +40,10 @@ A walkthrough shows a recording whole (an engineering tool, a simulator, a 3D mo
 - Whatever the person asks to show goes in, CAD, simulations and confidential notes included; the frame, band and type keep it on brand. A film for outside readers gets `brand-review` before it leaves.
 - **Ask, never guess.** Before planning, ask the person for what only they know: the recordings (or the exported film they come from), the chapters with their facts, the film's title, and dark or light. Missing recordings stay a `slot`; chapter facts are never invented.
 - **The band never repeats the recording.** The title says what to look at and the subtitle the one fact to take from it; if the recording already shows a heading, a panel title or a caption, the band says something else. Cut from an exported film, take only the area inside its frame (`ffmpeg -vf crop=…`), never its own band or titles.
+- **The recording, not its player.** Crop away what only frames the recording: a web page's own Pause, Back, Next or Skip buttons, a screen recorder's border, an old film's band. Everything the recording shows stays whole.
 - **One source a shot.** Several recordings (an app, a bench video, a still held as a clip) are consecutive `walkthrough` shots; the band and logo stay in place across each cut.
 - `"theme": "light"` puts the frame on the lightest neutral with ink text and the blue logo; one theme a film. Corners are square, as every video graphic in the guide.
-- Over 60 s it opens with the brand intro (the engine adds it), then the film's title on brand blue; it ends on the end card. No captions: the band carries the words, unless someone speaks.
+- Over 60 s it opens with the brand intro (the engine adds it), then the film's title on brand blue, with an optional `subtitle` (who it is for, the date); it ends on the end card. No captions: the band carries the words, unless someone speaks.
 
 ## Detection boxes that follow real objects
 

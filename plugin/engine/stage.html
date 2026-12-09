@@ -365,9 +365,11 @@
     },
     title(L, s, c, at) {
       const dark = s.bg !== 'white', blue = s.bg === 'blue'; // "blue": the flat brand blue ground (a tutorial's title card)
-      L.innerHTML = `${blue ? '<div class="fill" style="background:var(--blue-700)"></div>' : dark ? '' : '<div class="fill" style="background:#fff"></div>'}<div class="title" data-lines="3" style="left:${c.m.l}px;right:${c.m.r}px;top:50%;transform:translateY(-50%);color:${dark ? '#fff' : 'var(--ink)'}">${s.overline ? `<span class="overline mono" style="color:${dark ? '#A7BFE4' : 'var(--blue-500)'}">${html(s.overline)}</span>` : ''}${lineSpans(s.title)}</div>`;
+      L.innerHTML = `${blue ? '<div class="fill" style="background:var(--blue-700)"></div>' : dark ? '' : '<div class="fill" style="background:#fff"></div>'}<div class="title" data-lines="3" style="left:${c.m.l}px;right:${c.m.r}px;top:50%;transform:translateY(-50%);color:${dark ? '#fff' : 'var(--ink)'}">${s.overline ? `<span class="overline mono" style="color:${dark ? '#A7BFE4' : 'var(--blue-500)'}">${html(s.overline)}</span>` : ''}${lineSpans(s.title)}${s.subtitle ? `<span class="subtitle" style="margin-top:32px;font-size:44px;font-weight:400;line-height:1.3;letter-spacing:0;color:${dark ? 'var(--blue-200)' : 'var(--n600)'}">${html(s.subtitle)}</span>` : ''}</div>`;
       if (dark && !blue && !backdrop(L, s, at)) field(L, at, Math.round((s.seconds || 3) * fps));
       revealLines(L, at + 6 + leadIn(L, at + 4));
+      // An optional subtitle (a walkthrough's «Proof of concept for …, December 2026») rises after the title.
+      const sub = L.querySelector('.subtitle'); if (sub) rise(sub, at + 18);
       L.dataset.tone = dark ? 'dark' : 'light';
       return Math.round((s.seconds || 3) * fps);
     },

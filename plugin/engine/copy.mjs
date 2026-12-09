@@ -6,7 +6,7 @@ import { checkText } from './text-check.mjs';
 
 // Where text lives in a recipe, and what kind of text it is.
 const HEADS = ['headline', 'title', 'event', 'quote'];
-const BODY = ['overline', 'text', 'lead', 'label', 'name', 'role', 'slot', 'note', 'url'];
+const BODY = ['overline', 'subtitle', 'text', 'lead', 'label', 'name', 'role', 'slot', 'note', 'url'];
 
 // The approved calls to action (Voice › Calls to action).
 export const CTAS = {
