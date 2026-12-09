@@ -1,0 +1,48 @@
+{
+  "name": "ais-vision-systems_video-walkthrough_en_template",
+  "kind": "video",
+  "brand": "ais-vision-systems",
+  "lang": "en",
+  "formats": [
+    "16x9"
+  ],
+  "shots": [
+    {
+      "type": "intro"
+    },
+    {
+      "type": "title",
+      "title": "[The film's title, in a few words]",
+      "bg": "blue",
+      "seconds": 2.5
+    },
+    {
+      "type": "walkthrough",
+      "src": "take/recording.mp4",
+      "in": 0,
+      "out": 60,
+      "chapters": [
+        {
+          "at": 0,
+          "title": "[What this part shows]",
+          "subtitle": "[The one fact to take from it]"
+        },
+        {
+          "at": 20,
+          "title": "[The next part]",
+          "subtitle": "[Its fact, with the figure if there is one]"
+        },
+        {
+          "at": 40,
+          "title": "[The result]",
+          "subtitle": "[What was found, and where]"
+        }
+      ],
+      "theme": "dark"
+    },
+    {
+      "type": "end",
+      "published": true
+    }
+  ]
+}
