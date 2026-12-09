@@ -22,11 +22,11 @@ const ROOT = path.resolve(HERE, '..');
 // (ours, PrimeVue's or Vuetify's), an outline Item, or an element with a full border and a corner; avatars, dots, chips
 // and inline code are not boxes.
 const PAGE = (rule) => row('tree', rule).fix;
-// Middle dots joining labels in UI strings: every script string literal (`.join(' · ')`, labels) and i18n JSON values.
+// Middle dots and typed arrows in UI strings: every script string literal (`.join(' · ')`, labels) and i18n JSON values.
 const STRING = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`/g;
 function joinedLists(source, add) {
-  const r = row('strings', 'separator');
-  for (const s of source.matchAll(STRING)) for (const m of s[0].matchAll(r.match)) add(r.rule, m, r.fix, source, s.index + m.index);
+  const rows = RULES.filter((r) => r.by === 'strings');
+  for (const s of source.matchAll(STRING)) for (const r of rows) for (const m of s[0].matchAll(r.match)) add(r.rule, m, r.fix, source, s.index + m.index);
 }
 const CARD_TAG = /^(?:Card|Panel|Fieldset|VCard|v-card)$/;
 const NOT_BOX = /^(?:span|code|kbd|img|i|svg|input|textarea|select|option|td|th|tr|TableCell|TableHead|TableRow|Skeleton|Badge|Avatar|Input|Textarea|Kbd|Button|Toggle)$/;

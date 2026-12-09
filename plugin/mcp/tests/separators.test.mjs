@@ -12,3 +12,7 @@ test('separators fail in every language and text role, with or without spaces', 
 test('Catalan spelling and spelling explanations pass', () => {
   assert.deepEqual(checkText([{ where: 'piece', text: 'Col·laboració, intel·ligent, Il·lustració, sol·licita, l·l.' }], {lang:'ca'}).errors, []);
 });
+test('typed arrows fail in pieces; «» quotes pass', () => {
+  for (const text of ['See more →', 'Ver más ›', 'Next ⟶', 'Go ➜']) assert(checkText([{ where: 'piece', text }]).errors.some(e => e.includes('arrow')), text);
+  assert(!checkText([{ where: 'piece', text: 'Dice «hola».' }], { lang: 'es' }).errors.some(e => e.includes('arrow')));
+});

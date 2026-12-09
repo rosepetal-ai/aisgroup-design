@@ -275,6 +275,12 @@ test('separator: middle dots in UI strings of scripts and i18n files, not commen
   assert.deepEqual(audit('{ "x": "a · b" }', 'src/data/x.json'), []);
 });
 
+test('unicode-arrow: typed arrows in templates, script strings and i18n values, not comments or «» quotes', () => {
+  const vue = `<template><a>See more →</a></template>\n<script setup>\n// a → b in a note\nconst next = 'Next ›'\nconst q = '«Hola»'\n</script>`;
+  assert.deepEqual(audit(vue, 'Home.vue').map((f) => `${f.line} ${f.rule}`), ['1 unicode-arrow', '4 unicode-arrow']);
+  assert.deepEqual(audit('{ "more": "Ver más ⟶" }', 'src/locales/es.json').map((f) => f.rule), ['unicode-arrow']);
+});
+
 test('caps: uppercase and letter-spaced labels in templates and CSS; keys, shortcuts, code and tight titles pass', () => {
   const vue = `<template>
   <h3 class="text-xs font-medium uppercase tracking-wide text-muted-foreground">Recipients</h3>

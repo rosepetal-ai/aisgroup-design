@@ -89,6 +89,8 @@ export function checkText(items, { lang = 'en' } = {}) {
     const t = String(text ?? '').replace(/\s+/g, ' ').trim();
     if (!t) continue;
     if (/(?<![lL])\u00b7|\u00b7(?![lL])/u.test(t)) push('error', `${where}: middle-dot separator; use separate elements, a new line or a comma. Only Catalan l·l is allowed`);
+    const arrow = t.match(/[\u2190-\u21FF\u27F0-\u27FF\u2794-\u27BF\u2B00-\u2B11\u203A]/u);
+    if (arrow) push('error', `${where}: "${clip(t, arrow.index, 1)}" types an arrow; draw it with the Lucide icon (arrow-right, chevron-right…) beside the text, or drop it`);
     for (const l of langs) {
       for (const [pattern, level, what, fix] of PHRASES[l]) for (const m of t.matchAll(pattern)) push(level, `${where}: "${m[0].replace(/^[.!?]\s+/, '')}" is ${/^[«"]/.test(what) ? '' : /^[aeiou]/.test(what) ? 'an ' : 'a '}${what}; ${fix}`);
       const three = new RegExp(`(?<![\\p{L}])(${FILLERS[l]}), (${FILLERS[l]}),? ${AND[l]} (${FILLERS[l]})(?![\\p{L}])`, 'giu');

@@ -629,8 +629,8 @@
     },
     {
       "file": "plugin/engine/text-check.mjs",
-      "sha256": "c042ecdc493beeff9470a53a7241c98d1b972a450e4ad991709172f2339c8043",
-      "lines": 206,
+      "sha256": "f067d2e1695fd624361b1af6b86f731e29a615db570cfc313ca160cef11b62ef",
+      "lines": 208,
       "kind": "code"
     },
     {
@@ -96412,7 +96412,7 @@
     },
     {
       "file": "plugin/engine/text-check.mjs",
-      "sha256": "c042ecdc493beeff9470a53a7241c98d1b972a450e4ad991709172f2339c8043",
+      "sha256": "f067d2e1695fd624361b1af6b86f731e29a615db570cfc313ca160cef11b62ef",
       "purpose": "Whole-file fingerprint also preserves declarative regex, CTA and threshold data not represented by individual condition anchors."
     },
     {
