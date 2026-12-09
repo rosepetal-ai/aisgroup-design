@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TEXT_RULES } from './text-rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // The package's own variants, read from its cva definition: a variant the package adds is stock at once.
@@ -62,9 +63,6 @@ export const kitFix = (name, hosts) => {
     : `Not this app's UI kit (${name}): an app keeps the kit in its package.json and a new app uses ${ADAPT.ais}; never add another.`;
 };
 const component = (name) => `design_code kind=components name=${name}`;
-// Typed arrows: arrows, long, dingbat and heavy arrows, and › as «see more» or a breadcrumb. » stays: it closes «…».
-export const ARROW = /[\u2190-\u21FF\u27F0-\u27FF\u2794-\u27BF\u2B00-\u2B11\u203A]/g;
-const ARROW_FIX = 'Use a Lucide icon (ArrowLeft, ArrowRight…) rather than a Unicode arrow: design_assets kind=icon.';
 // Ledger ids: where the guide and the skills write each rule down.
 const L = {
   colour: 'AIS-08f601f803ff', stock: 'AIS-e09671d75dea', status: 'AIS-754481f2b70d', text: 'AIS-e0c846b31642', heading: 'AIS-62901396e59e',
@@ -94,17 +92,17 @@ export const RULES = [
   { rule: 'sign-out', ledger: null, in: ['template'], match: /<DropdownMenuItem\b[^>]*>(?:(?!<\/DropdownMenuItem>)[\s\S])*?\bSign out\b/g, fix: `The account menu says Log out: ${USING}.` },
   { rule: 'row-items-start', ledger: null, severity: 'check', in: ['template'], match: /\bgrid\b[^"]*\bitems-start\b[^"]*\b(?:md|lg|xl|2xl):grid-cols-2\b|\bgrid\b[^"]*\b(?:md|lg|xl|2xl):grid-cols-2\b[^"]*\bitems-start\b/g, fix: `Check: Cards side by side share the height of their row; drop items-start. ${PAGES}.` },
   { rule: 'selector-hack', ledger: L.stock, in: ['template'], match: /\[&_[^\]]*\]/g, fix: `No [&_…] selector hacks on components: compose stock parts. ${USING}.` },
-  { rule: 'separator', ledger: L.text, in: ['template'], match: /(?<![lL])·|·(?![lL])/g, fix: `No middle-dot separators; Catalan l·l is the only spelling exception. Use a comma or a list: ${USING}.` },
-  { rule: 'unicode-arrow', ledger: L.text, in: ['template'], match: ARROW, fix: ARROW_FIX },
+  // Typed separators and glyphs (text-rules.mjs): in markup (rendered text only for bars, slashes and dashes), and in
+  // script strings and i18n values (`.join(' · ')`, 'Next →'). These rows are also the whole audit of a web app's files.
+  ...TEXT_RULES.flatMap(({ visible, strings, ...t }) => [
+    { ...t, ledger: L.text, text: true, in: [visible ? 'text' : 'template'] },
+    ...(strings === false ? [] : [{ ...t, ledger: L.text, text: true, by: 'strings' }]),
+  ]),
   { rule: 'small-text', ledger: L.text, severity: 'check', in: ['template'], match: /\btext-xs\b/g, fix: `Check: text-xs only for chart axes and Kbd; content people read is 14 px or more. ${TYPE}.` },
   // CSS: a .css file or a .vue <style>.
   { rule: 'raw-colour', ledger: L.colour, in: ['style'], match: /#[0-9a-f]{3,8}\b/ig, fix: `Use var(--token) from our styles.css, never a literal colour: ${TOKENS}.` },
   { rule: 'raw-radius', ledger: L.stock, in: ['style'], match: /\bborder(?:-[a-z]+)*-radius\s*:(?!\s*(?:var\(|inherit\b|0\s*[;}]|50%|9999px))[^;}]+/g, fix: `Use var(--radius-sm|md|lg|xl): ${TOKENS}.` },
   { rule: 'separator', ledger: L.text, in: ['style'], match: /content:\s*["'][^"']*·/g, fix: `No middle-dot separators, also in CSS content: ${USING}.` },
-  // Middle dots joining labels in UI strings: every script string literal (`.join(' · ')`, labels) and i18n JSON values.
-  { rule: 'separator', ledger: L.text, by: 'strings', match: /(?<![lL])·|·(?![lL])/g, fix: `No middle-dot separators; Catalan l·l is the only spelling exception. Join items with commas or show them as a list: ${USING}.` },
-  // Typed arrows in labels and i18n values ('Next →', 'Ver más ›'): the arrow is a Lucide icon beside the text.
-  { rule: 'unicode-arrow', ledger: L.text, by: 'strings', match: ARROW, fix: ARROW_FIX },
   // Variants: the package's own, read from its cva definitions.
   { rule: 'non-stock-variant', ledger: L.stock, by: 'variants', match: VARIANTS, fix: (tag) => `${tag} variants are the package's own: ${VARIANTS[tag].join(', ')}. ${component(tag.toLowerCase())}.` },
   // Capitals and letter-spacing: product text is sentence case and never letter-spaced (eyebrows, uppercase labels).

@@ -10,6 +10,7 @@ const CORE = path.join(PACKAGE, 'core');
 export const FILES = [
   'scripts/ui-contract.mjs',
   'scripts/ui-rules.mjs',
+  'scripts/text-rules.mjs',
   'scripts/ui-states.mjs',
   'scripts/official-logos.json',
   'packages/vue-themes/generate.mjs',
