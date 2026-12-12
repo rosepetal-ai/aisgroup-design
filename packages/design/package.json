@@ -2,7 +2,7 @@
   "name": "@aisgroup/design",
   "version": "0.0.0",
   "description": "Rosepetal's design: shadcn-vue components, brand blocks and tokens, and the PrimeVue kit for apps on PrimeVue.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "files": [
     "catalog.ts",

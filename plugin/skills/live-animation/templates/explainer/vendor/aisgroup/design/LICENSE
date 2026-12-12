@@ -1,6 +1,38 @@
-MIT License
+Copyright (c) 2026 AIS Group. All rights reserved.
 
-Copyright (c) 2026 AIS Group
+@aisgroup/design is proprietary. It is for use by AIS Group and its companies
+only.
+
+Anyone else needs a licence in writing from AIS Group before using, copying,
+changing or distributing it, and may use it only within what that licence
+allows. Publishing this package or its source grants no licence.
+
+Licensing enquiries:
+  licensing@rosepetal.ai
+
+---
+
+Earlier versions
+
+Versions 0.2.0 and earlier of @aisgroup/design were published under the MIT License. They stay under the MIT
+License; this file applies to later versions.
+
+---
+
+Trademarks
+
+The Rosepetal and AIS Group names and logos, including blocks/rosepetal.svg,
+are trademarks of AIS Group and are not licensed for use outside AIS Group
+products.
+
+---
+
+Third-party code
+
+The components in ui/ are based on shadcn-vue, used under the MIT License.
+That code keeps its licence:
+
+Copyright (c) 2023 unovue
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,19 +51,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Trademarks
-
-This licence covers the code only. The Rosepetal and AIS Group names and
-logos, including blocks/rosepetal.svg, are trademarks of AIS Group and are not
-licensed for use outside AIS Group products.
-
----
-
-Third-party code
-
-The components in ui/ are based on shadcn-vue, used under the MIT License:
-
-Copyright (c) 2023 unovue
