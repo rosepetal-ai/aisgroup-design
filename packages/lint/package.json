@@ -2,7 +2,7 @@
   "name": "@aisgroup/design-lint",
   "version": "0.0.0",
   "description": "The AIS Group product UI rules for ESLint, the audit and the browser states check, with a one-command app setup.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "files": [
     "index.mjs",
