@@ -18,7 +18,7 @@ const WIN = process.platform === 'win32', MAC = process.platform === 'darwin';
 export const bin = (name) => path.join(VENV, WIN ? 'Scripts' : 'bin', WIN ? name + '.exe' : name);
 // The setup skill and older setups leave the venv in the account's cache instead of the plugin's data folder; both count.
 const VENVS = [VENV, path.join(os.userInfo().homedir, '.cache/ais-group-design/venv')];
-// The plugin's Python (Pillow, python-pptx, PyMuPDF): AIS_PYTHON, the plugin's venv, the account-wide venv the setup skill
+// The plugin's Python (Pillow, python-pptx, pypdfium2): AIS_PYTHON, the plugin's venv, the account-wide venv the setup skill
 // makes, then the system Python. Every generator asks here, so none depends on how it was started.
 export function pythonPath() {
   if (process.env.AIS_PYTHON) return process.env.AIS_PYTHON;
@@ -34,7 +34,7 @@ async function chromium() {
 }
 const nodeReady = () => { try { createRequire(path.join(ROOT, 'package.json')).resolve('playwright'); return true; } catch { return false; } };
 // The Python the generators will run (a venv, or the system's where CI installs the packages) has what they import.
-const pythonReady = () => spawnSync(pythonPath(), ['-c', 'import PIL, pptx, fitz, psutil'], { stdio: 'ignore' }).status === 0;
+const pythonReady = () => spawnSync(pythonPath(), ['-c', 'import PIL, pptx, pypdfium2, psutil'], { stdio: 'ignore' }).status === 0;
 export const hasPython = () => ['python3', 'python'].some((p) => has(p));
 
 // The studio installs Chromium and the Python packages itself the first time a piece needs them: this same script,
@@ -70,7 +70,7 @@ export async function status() {
   return [
     { item: 'Node packages', ok: nodeReady(), fix: 'npm run setup' },
     { item: 'Chromium for rendering', ok: await chromium(), fix: 'npm run setup' },
-    { item: 'Python packages (Pillow, python-pptx, PyMuPDF, psutil)', ok: pythonReady(), fix: 'npm run setup' },
+    { item: 'Python packages (Pillow, python-pptx, pypdfium2, psutil)', ok: pythonReady(), fix: 'npm run setup' },
     { item: 'Poppler: pdftoppm, pdffonts, pdfinfo (PDF previews and checks)', ok: ['pdftoppm', 'pdffonts', 'pdfinfo'].every((t) => has(t, ['-v'])),
       fix: hint('sudo apt install poppler-utils', 'brew install poppler', 'winget install oschwartz10612.Poppler, then open a new terminal') },
     { item: 'ffmpeg (videos only)', ok: has('ffmpeg', ['-version']), fix: hint('sudo apt install ffmpeg', 'brew install ffmpeg', 'winget install Gyan.FFmpeg'), optional: true },

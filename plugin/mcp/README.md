@@ -68,7 +68,7 @@ Exports run under `skills/_shared/scripts/safe_render.py`: one render at a time 
 | `AIS_MCP_STATE` | `<plugin data>/studio` | Working copies and export jobs. One server owns it at a time; a second session gets its own folder. |
 | `AIS_INBOX` | `<plugin data>/inbox` | Where pasted or dropped pictures are copied before `plan_piece`. |
 | `AIS_RENDER_WAIT_SECONDS` | `600` | How long an export waits for a busy computer before it is reported `blocked`. |
-| `AIS_PYTHON` | the plugin's venv | Python with Pillow, python-pptx and PyMuPDF. |
+| `AIS_PYTHON` | the plugin's venv | Python with Pillow, python-pptx and pypdfium2. |
 | `AIS_PORTABLE_GUARD` | unset | `1` uses the macOS/Windows render guard on Linux (tests). |
 
 Requirements: Node 20 or later, Chromium from Playwright, Python 3 with the packages in `requirements.txt`, Poppler (`pdftoppm`, `pdfinfo`, `pdffonts`) for print, `ffmpeg`/`ffprobe` to inspect video. `npm run setup` installs what it can; `studio_status` lists the rest.

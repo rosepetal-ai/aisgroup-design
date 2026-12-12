@@ -33,7 +33,7 @@ function setupStatus() {
   const media = path.join(STUDIO, 'library/media');
   const missing = [];
   try { if (!fs.existsSync(chromium.executablePath())) missing.push('Chromium for rendering: installs by itself on the first piece'); } catch { missing.push('Chromium for rendering: installs by itself on the first piece'); }
-  if (!ok(process.env.AIS_PYTHON || PYTHON, ['-c', 'import PIL, pptx, fitz'])) missing.push('Python packages: install by themselves on the first piece');
+  if (!ok(process.env.AIS_PYTHON || PYTHON, ['-c', 'import PIL, pptx, pypdfium2'])) missing.push('Python packages: install by themselves on the first piece');
   // The media library comes from the public bucket on demand; a local copy (npm run media:pull) also works offline.
   const local = fs.existsSync(media) && fs.readdirSync(media).length > 0;
   if (!ok('pdftoppm', ['-v'])) missing.push('pdftoppm (page previews): install poppler');
