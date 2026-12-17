@@ -18,7 +18,7 @@ const WIN = process.platform === 'win32', MAC = process.platform === 'darwin';
 export const bin = (name) => path.join(VENV, WIN ? 'Scripts' : 'bin', WIN ? name + '.exe' : name);
 // The setup skill and older setups leave the venv in the account's cache instead of the plugin's data folder; both count.
 const VENVS = [VENV, path.join(os.userInfo().homedir, '.cache/ais-group-design/venv')];
-// The plugin's Python (Pillow, python-pptx, PyMuPDF): AIS_PYTHON, the plugin's venv, the account-wide venv the setup skill
+// The plugin's Python (Pillow, python-pptx, pypdfium2): AIS_PYTHON, the plugin's venv, the account-wide venv the setup skill
 // makes, then the system Python. Every generator asks here, so none depends on how it was started.
 export function pythonPath() {
   if (process.env.AIS_PYTHON) return process.env.AIS_PYTHON;
@@ -34,7 +34,9 @@ async function chromium() {
 }
 const nodeReady = () => { try { createRequire(path.join(ROOT, 'package.json')).resolve('playwright'); return true; } catch { return false; } };
 // The Python the generators will run (a venv, or the system's where CI installs the packages) has what they import.
-const pythonReady = () => spawnSync(pythonPath(), ['-c', 'import PIL, pptx, fitz, psutil'], { stdio: 'ignore' }).status === 0;
+const PYTHON_CHECK = 'import PIL, pptx, psutil, pypdfium2.raw, sys; sys.exit(pypdfium2.PYPDFIUM_INFO.major < 5)';
+export const pythonReady = () => spawnSync(pythonPath(), ['-c', PYTHON_CHECK], { stdio: 'ignore', timeout: 10000 }).status === 0;
+export const PYTHON_OVERRIDE_FIX = 'Install requirements.txt in the AIS_PYTHON environment or unset AIS_PYTHON and run npm run setup.';
 export const hasPython = () => ['python3', 'python'].some((p) => has(p));
 
 // The studio installs Chromium and the Python packages itself the first time a piece needs them: this same script,
@@ -45,12 +47,12 @@ export function setupRunning() {
   try { process.kill(Number(fs.readFileSync(LOCK, 'utf8')), 0); return true; } catch { return false; }
 }
 export async function renderReady() { return (await chromium()) && pythonReady(); }
-// The generators run python3 through PATH: put the venv first, at start and again when a setup finishes while running.
+// Keep PATH current for tools that call python3. Reserve AIS_PYTHON for an explicit
+// override so pythonPath() can pick up a newly installed venv in the same session.
 export function useVenv() {
-  const dir = VENVS.map((v) => path.join(v, WIN ? 'Scripts' : 'bin')).find((d) => fs.existsSync(d));
-  if (!dir || process.env.PATH.split(path.delimiter)[0] === dir) return;
+  const dir = path.dirname(pythonPath());
+  if (!path.isAbsolute(dir) || process.env.PATH.split(path.delimiter)[0] === dir) return;
   process.env.PATH = dir + path.delimiter + process.env.PATH;
-  process.env.AIS_PYTHON = path.join(dir, path.basename(bin('python')));
 }
 export function startSetup() {
   if (setupRunning()) return;
@@ -70,7 +72,7 @@ export async function status() {
   return [
     { item: 'Node packages', ok: nodeReady(), fix: 'npm run setup' },
     { item: 'Chromium for rendering', ok: await chromium(), fix: 'npm run setup' },
-    { item: 'Python packages (Pillow, python-pptx, PyMuPDF, psutil)', ok: pythonReady(), fix: 'npm run setup' },
+    { item: 'Python packages (Pillow, python-pptx, pypdfium2 >= 5, psutil)', ok: pythonReady(), fix: process.env.AIS_PYTHON ? PYTHON_OVERRIDE_FIX : 'npm run setup' },
     { item: 'Poppler: pdftoppm, pdffonts, pdfinfo (PDF previews and checks)', ok: ['pdftoppm', 'pdffonts', 'pdfinfo'].every((t) => has(t, ['-v'])),
       fix: hint('sudo apt install poppler-utils', 'brew install poppler', 'winget install oschwartz10612.Poppler, then open a new terminal') },
     { item: 'ffmpeg (videos only)', ok: has('ffmpeg', ['-version']), fix: hint('sudo apt install ffmpeg', 'brew install ffmpeg', 'winget install Gyan.FFmpeg'), optional: true },
@@ -83,7 +85,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     // The installed plugin ships no lockfile (it lives in the repo's workspace); its dependencies are pinned exactly.
     if (!nodeReady()) { console.error('Installing the Node packages...'); run('npm', ['install', '--omit=dev', '--no-package-lock', '--no-audit', '--no-fund'], { cwd: ROOT, shell: WIN }); }
     if (!(await chromium())) { console.error('Installing Chromium for rendering (a few hundred MB, once)...'); run(process.execPath, [path.join(path.dirname(createRequire(path.join(ROOT, 'package.json')).resolve('playwright/package.json')), 'cli.js'), 'install', 'chromium']); }
-    if (!pythonReady()) {
+    if (!process.env.AIS_PYTHON && !pythonReady()) {
       const py = ['python3', 'python'].find((p) => has(p));
       if (!py) console.error('Python 3 is missing: install it from python.org, then run npm run setup again.');
       else {
