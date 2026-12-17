@@ -1,6 +1,6 @@
 ---
 name: ui-audit
-description: "04. Load before auditing Rosepetal Vue snippets or existing product screens."
+description: "Audit existing Vue screens for AIS compliance."
 ---
 
 # ui-audit

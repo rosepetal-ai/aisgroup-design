@@ -1,6 +1,6 @@
 ---
 name: brand-video
-description: "03. Make AIS brand videos/animations with official intros and templates."
+description: "Edit AIS footage, interviews and branded walkthroughs."
 ---
 
 # brand-video
@@ -11,7 +11,7 @@ Rule [AIS-cba1a88e1cbf: Keep it simple: one purpose, the plainest layout, design
 
 1. Read [plan_piece first](../_shared/references/studio-protocol.md), then [brand-video workflow](references/workflow.md) for exact source files and commands.
 
-2. Use the existing template, verified facts and approved assets. Keep unknown facts explicit.
+2. Ask for the [publishing brand](../_shared/WORKFLOW.md#publishing-brand) if missing. Choose the matching template and approved assets. Keep unknown facts explicit.
 3. Run its text and structural checks, render under the shared lock, then inspect the actual output before delivery.
 
 The render delivers the finished film: the published intro and end card, the footage or recording, and the music. Nothing is left for the edit. Every film of the Rosepetal software, tutorials included, belongs to `platform-film`; this skill keeps the footage templates.

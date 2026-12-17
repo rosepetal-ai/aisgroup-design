@@ -1,6 +1,6 @@
 ---
 name: presentation
-description: "03. Build/edit AIS decks and export HTML, PDF or PPTX."
+description: "Build and export decks in PPTX, PDF or HTML."
 ---
 
 # presentation

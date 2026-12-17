@@ -1,6 +1,6 @@
 ---
 name: explainer-story
-description: Turn a free-form quotation, description, photographs or machine footage into the chapters, shots, evidence and optional captions of an AIS viewer-controlled 3D explainer. Use when planning a new scene, adapting an RSM-style story to another process or correcting an explainer whose action is hard to follow.
+description: "Plan shots, evidence and captions for interactive 3D machine explainers."
 ---
 
 # Telling the story of a machine

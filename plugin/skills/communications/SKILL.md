@@ -1,6 +1,6 @@
 ---
 name: communications
-description: "03. Load for AIS captions/copy in EN/ES/CA; redacción, pies, voz y estilo."
+description: "Write AIS copy and captions in EN, ES or CA. Redacción y estilo."
 ---
 
 # communications
@@ -9,7 +9,7 @@ Apply the [writing essentials: use «» for prose quotes, UI labels and section 
 
 Rule [AIS-cba1a88e1cbf: Keep it simple: one purpose, the plainest layout, design and implementation that serve it.](../ais-brand-guidelines/references/retained-rules-01.md#ais-cba1a88e1cbf).
 
-1. Collect the exact source, product, figure and conditions. No source means no invented claim, certification, customer or quote.
+1. For new branded copy, ask for the [publishing brand](../_shared/WORKFLOW.md#publishing-brand) if missing. Collect the exact source, product, figure and conditions. Never invent claims, certifications, customers or quotes.
 2. Draft in the target language, then cut anything that does not serve the message. Use «» quotations and no middle-dot separators.
 3. Read voice.md and localisation.md; consult the writing references for the requested format.
 4. Run node engine/text-check.mjs on the draft from plugin/. Resolve errors before export.

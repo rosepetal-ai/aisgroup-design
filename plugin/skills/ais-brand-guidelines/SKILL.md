@@ -1,6 +1,6 @@
 ---
 name: ais-brand-guidelines
-description: "01. Load before choosing AIS logos, issuing brands or clear space."
+description: "Choose the publishing brand, logo and clear space."
 ---
 
 # ais-brand-guidelines
@@ -9,7 +9,7 @@ Apply the [writing essentials: use «» for prose quotes, UI labels and section 
 
 Rule [AIS-cba1a88e1cbf: Keep it simple: one purpose, the plainest layout, design and implementation that serve it.](references/retained-rules-01.md#ais-cba1a88e1cbf).
 
-1. Identify the issuing brand and medium before choosing a logo.
+1. Before choosing a logo, identify the medium and [ask which brand signs the piece](../_shared/WORKFLOW.md#publishing-brand) if the user has not specified one.
 2. Read only the matching reference. Corporate colour and type are owned by design-language; do not invent a second palette.
 3. Use supplied logo files and check contrast, clear space and minimum width against logos.md.
 

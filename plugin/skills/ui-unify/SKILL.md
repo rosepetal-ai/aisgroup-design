@@ -1,6 +1,6 @@
 ---
 name: ui-unify
-description: "04. Redesign or unify a Vue app on our design, keeping its framework and behaviour."
+description: "Restyle a Vue app while preserving its behaviour."
 ---
 
 # ui-unify

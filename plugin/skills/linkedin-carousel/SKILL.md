@@ -1,6 +1,6 @@
 ---
 name: linkedin-carousel
-description: "03. Make AIS LinkedIn carousels from shared layouts; not slide decks."
+description: "Build a LinkedIn carousel from shared layouts."
 ---
 
 # linkedin-carousel
