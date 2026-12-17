@@ -5,9 +5,13 @@ import { McpServer, fromJsonSchema } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { load as loadKnowledge, TOOLS as KNOWLEDGE, EXAMPLE_TYPES, bounded, LIMITS } from './tools.mjs';
 import { pending, APPROVED_MASCOTS } from './download-policy.mjs';
+import { loadSkillCatalog } from './skills.mjs';
 
 export function load(dir) {
   const data = loadKnowledge(dir);
+  // One catalogue per snapshot, shared across concurrent stateless requests.
+  let catalog;
+  data.skills = () => catalog ??= loadSkillCatalog(dir);
   data.software = JSON.parse(fs.readFileSync(path.join(dir, 'examples/software.json'), 'utf8'));
   data.web = JSON.parse(fs.readFileSync(path.join(dir, 'downloads/aisgroup-web/index.json'), 'utf8'));
   data.webSource = f => fs.readFileSync(path.join(dir, 'downloads/aisgroup-web', f), 'utf8');
@@ -166,13 +170,15 @@ const lean = value => Array.isArray(value) ? value.map(lean) : value && typeof v
 // The SDK's own schema check would refuse a bad enum without naming the valid values; the zod check in each call does.
 const zodChecks = { getValidator: () => input => ({ valid: true, data: input, errorMessage: undefined }) };
 export function serverFactory({ data, baseUrl, filesBase }) {
-  return ctx => {
+  return async ctx => {
+    const skills = await data.skills();
     const base = baseUrl || (ctx.requestInfo ? new URL(ctx.requestInfo.url).origin : '');
     const server = new McpServer({ name: 'ais-group-design', version: data.catalogue.version }, {
       instructions: INSTRUCTIONS,
-      // Tools never change, and Hosting buffers streams: listChanged made clients wait 25 s on a listen stream.
-      capabilities: { tools: { listChanged: false } },
+      // The snapshot is immutable. Hosting buffers notification streams for 25 s.
+      capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
     });
+    skills.attach(server);
     for (const [name, tool] of Object.entries(TOOLS)) server.registerTool(name, { description: tool.description, inputSchema: fromJsonSchema(lean(z.toJSONSchema(tool.schema)), zodChecks), annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false } }, async args => {
       try {
         const parsed = tool.schema.safeParse(args ?? {});

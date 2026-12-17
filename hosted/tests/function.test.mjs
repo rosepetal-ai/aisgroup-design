@@ -7,11 +7,11 @@ import { mcp } from '../function.mjs';
 
 const RUN_HOST = 'mcp-4sqwbjj4zq-ew.a.run.app'; // the Cloud Run host the hosting rewrite calls the function on
 
-// One tools/call through a handler, as the Firebase front end hands it over; the tool's answer text.
-async function rpc(handle, name, args, headers = {}) {
+// The Firebase front end has already consumed the request stream.
+async function request(handle, method, params, headers = {}) {
   const all = { host: RUN_HOST, 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...headers };
   const req = Object.assign(Readable.from([]), { method: 'POST', url: '/mcp', socket: {}, headers: all, header: (k) => all[k.toLowerCase()],
-    rawBody: Buffer.from(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })),
+    rawBody: Buffer.from(JSON.stringify({ jsonrpc: '2.0', id: 1, method, params })),
     headersDistinct: Object.fromEntries(Object.entries(all).map(([k, v]) => [k, [v]])) });
   const out = []; let status;
   const res = Object.assign(new Writable({ write(c, _e, cb) { out.push(Buffer.from(c)); cb(); } }), { headersSent: false, setHeader() {}, writeHead(s) { status = s; this.headersSent = true; } });
@@ -19,8 +19,26 @@ async function rpc(handle, name, args, headers = {}) {
   const text = Buffer.concat(out).toString();
   const json = JSON.parse(text.startsWith('{') ? text : text.split('\n').find((l) => l.startsWith('data:')).slice(5));
   assert.equal(status, 200);
-  return json.result.content[0].text;
+  assert.ifError(json.error);
+  return json.result;
 }
+
+async function rpc(handle, name, args, headers) {
+  const result = await request(handle, 'tools/call', { name, arguments: args }, headers);
+  return result.content[0].text;
+}
+
+test('Firebase serves skills to clients using the 2025 initialization handshake', async () => {
+  const { capabilities } = await request(mcp, 'initialize', {
+    protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1' },
+  });
+  assert.ok(capabilities.extensions['io.modelcontextprotocol/skills']);
+  const { skills } = await request(mcp, 'skills/list', {});
+  const { uri } = skills[0];
+  const { contents } = await request(mcp, 'resources/read', { uri });
+  assert.equal(contents[0].uri, uri);
+  assert.ok(contents[0].text.includes('name: ' + skills[0].frontmatter.name));
+});
 
 test('function handler answers from rawBody and links files to the guide', async () => {
   const app = createApp({ filesBase: 'https://guide.example', trustProxy: true });

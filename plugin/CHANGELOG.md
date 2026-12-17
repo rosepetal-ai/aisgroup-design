@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.2
+
+- The connection guide explains how to find AIS skills through the design server in compatible clients. The server supplies instructions and supporting references on demand. Studio still renders locally. Existing connections can pick up the hosted skills after deployment without a plugin update.
+
 ## 1.10.1
 
 - When the publishing brand is missing or ambiguous, the skills ask once in the user’s language and keep the answer across formats, translations and revisions of the same piece.
