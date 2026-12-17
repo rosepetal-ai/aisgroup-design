@@ -60,13 +60,10 @@ def chars(page):
         textpage.close()
 
 
-def spans(page):
-    """Runs of characters on one baseline in one font, size and colour, as positioned text.
-
-    A run ends at a line break, at a change of font or baseline, and at a gap wider than a word space
-    (a table cell or a column), so both PDFs split the same way.
-    """
+def extract(page):
+    """Return styled runs for positioning and a style-independent inventory for content."""
     scale = 1920 / page.get_width()
+    text = []
     runs, run = [], None
     space = False
     for c in chars(page):
@@ -78,33 +75,34 @@ def spans(page):
             space = True
             continue
         gap = c['x'] - run['end'] if run else 0
-        if not (run and run['font'] == c['font'] and abs(run['size'] - c['size']) < .01 and abs(run['y'] - c['y']) < .01
-                and abs(gap) < RUN_GAP * c['size']):
+        same_line = run is not None and abs(run['y'] - c['y']) < .01 and abs(gap) < RUN_GAP * c['size']
+        space = space or gap > WORD_GAP * c['size']
+        # A change in weight or colour inside a word splits the baseline runs only.
+        if space or not same_line:
+            text.append(' ')
+        text.append(c['text'])
+        if not same_line or run['font'] != c['font'] or abs(run['size'] - c['size']) >= .01:
             run = dict(text='', x=c['x'], y=c['y'], size=c['size'], font=c['font'])
             runs.append(run)
-        elif space or gap > WORD_GAP * c['size']:
+        elif space:
             run['text'] += ' '
         space = False
         run['text'] += c['text']
         run['end'] = c['end']
-    return [dict(text=normalize(r['text']), x=r['x'] * scale, y=r['y'] * scale, size=round(r['size'] * scale, 1))
+    runs = [dict(text=normalize(r['text']), x=r['x'] * scale, y=r['y'] * scale, size=round(r['size'] * scale, 1))
             for r in runs if normalize(r['text'])]
-
-
-def inventory(runs):
-    """Include every word and punctuation mark, even in unmatched runs."""
-    return collections.Counter(token for run in runs for token in re.findall(r'\w+|[^\w\s]', run['text']))
+    return runs, collections.Counter(re.findall(r'\w+|[^\w\s]', normalize(''.join(text))))
 
 
 def compare(source, native):
     result = {'tolerance_px': 2, 'slides': [], 'failures': []}
-    a, b = pdfium.PdfDocument(source), pdfium.PdfDocument(native)
-    try:
+    with pdfium.PdfDocument(source) as a, pdfium.PdfDocument(native) as b:
         if len(a) != len(b):
             result['failures'].append('Page count differs')
         for n in range(1, min(len(a), len(b)) + 1):
             pa, pb = a[n - 1], b[n - 1]
-            left, right = spans(pa), spans(pb)
+            left, text_a = extract(pa)
+            right, text_b = extract(pb)
             measured, unmatched = [], []
             for s in left:
                 matches = [t for t in right if t['text'] == s['text'] and abs(t['size'] - s['size']) < .1
@@ -122,16 +120,13 @@ def compare(source, native):
             # PDF engines paint SVG numerals and fallback hyphens in different object order.
             # Compare complete word/punctuation inventories, while exact positioned runs
             # above provide the reading-order and baseline evidence.
-            if inventory(left) != inventory(right):
+            if text_a != text_b:
                 result['failures'].append(f'slide {n}: extracted visible text differs')
             if left and len(measured) / len(left) < .8:
                 result['failures'].append(f'slide {n}: insufficient baseline pairing ({len(measured)}/{len(left)})')
             result['slides'].append(dict(slide=n, measured=measured, unmatched=unmatched))
             pa.close()
             pb.close()
-    finally:
-        a.close()
-        b.close()
     result['status'] = 'pass' if not result['failures'] else 'fail'
     return result
 
