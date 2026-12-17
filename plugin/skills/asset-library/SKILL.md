@@ -1,6 +1,6 @@
 ---
 name: asset-library
-description: "Find approved AIS photos or images; check provenance, rights and print size."
+description: "Find AIS photos and check rights and print size."
 ---
 
 # asset-library

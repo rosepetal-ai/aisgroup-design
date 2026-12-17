@@ -1,6 +1,6 @@
 ---
 name: product-render
-description: "Art-direct and review photoreal AIS product and machine stills, from packshots and defect pairs to machine exteriors. Use for still images and machine plates used in films."
+description: "Create photoreal product stills, defect pairs and machine exteriors."
 ---
 
 # product-render

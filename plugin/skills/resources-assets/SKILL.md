@@ -1,6 +1,6 @@
 ---
 name: resources-assets
-description: "Load for AIS downloads and design-MCP client calls: Code, Assets, Examples, Standards."
+description: "Get AIS code, assets, examples and standards via MCP."
 ---
 
 # resources-assets

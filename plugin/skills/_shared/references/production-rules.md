@@ -8,6 +8,7 @@ Rule [AIS-cba1a88e1cbf: Keep it simple: one purpose, the plainest layout, design
 
 ## Working
 
+- For branded work, [ask which brand signs the piece](../WORKFLOW.md#publishing-brand) if the user has not specified one. Keep that choice through revisions.
 - Change only what was asked. A question is not a change request: answer it or offer the change.
 - Search the media library, the catalogue and the AIS websites' media before saying a photo or footage doesn't exist.
 - Keep the computer responsive: one heavy job at a time, as in [the shared workflow](../WORKFLOW.md#responsible-rendering). Renders, crops and QA files go in `~/.cache/ais-group-design/review/`, never `/tmp`.

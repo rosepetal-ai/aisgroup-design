@@ -1,6 +1,6 @@
 ---
 name: ui-theme-diff
-description: "04. Compare product CSS tokens and detect PrimeVue/Vuetify theme drift."
+description: "Compare CSS tokens and PrimeVue or Vuetify themes."
 ---
 
 # ui-theme-diff

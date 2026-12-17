@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "06. Load before fixing AIS studio renderer setup: missing Chromium, Python or media folders."
+description: "Set up or repair AIS studio rendering, Chromium, Python and media."
 ---
 
 # setup

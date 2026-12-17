@@ -1,6 +1,6 @@
 ---
 name: brand-review
-description: "Load before reviewing AIS sales drafts, claims or testimonials for delivery."
+description: "Review AIS sales copy, claims and testimonials."
 ---
 
 # brand-review

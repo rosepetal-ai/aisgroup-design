@@ -1,6 +1,6 @@
 ---
 name: agent-integration
-description: "Load to connect AIS Group Design to an agent or MCP client, or to update an installed copy."
+description: "Connect AIS Group Design to MCP clients or update the plugin."
 ---
 
 # agent-integration

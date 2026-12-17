@@ -1,6 +1,6 @@
 ---
 name: print-stationery
-description: "03. Find AIS business-card, letterhead and print stationery templates."
+description: "Find business card and letterhead templates."
 ---
 
 # print-stationery
@@ -9,7 +9,7 @@ Apply the [writing essentials: use «» for prose quotes, UI labels and section 
 
 Rule [AIS-cba1a88e1cbf: Keep it simple: one purpose, the plainest layout, design and implementation that serve it.](../ais-brand-guidelines/references/retained-rules-01.md#ais-cba1a88e1cbf).
 
-1. Find the existing office or business-card template through resources-assets and the studio catalogue.
+1. If the [publishing brand](../_shared/WORKFLOW.md#publishing-brand) is missing, ask before choosing an office or business card template from resources-assets or the studio catalogue.
 2. For printed material, use the shared print system. Read print.md before selecting a template.
 3. Business cards contain personal data. Keep their source private; do not publish it or invent contact details.
 
