@@ -1,6 +1,6 @@
 ---
 name: linkedin-banner
-description: "03. Make AIS LinkedIn company/personal banners; not feed posts."
+description: "Create LinkedIn company or profile banners."
 ---
 
 # linkedin-banner

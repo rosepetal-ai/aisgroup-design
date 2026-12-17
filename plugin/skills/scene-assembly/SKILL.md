@@ -1,6 +1,6 @@
 ---
 name: scene-assembly
-description: Assemble an AIS industrial animation from references and a free-form description using reusable cabinets, signal towers, marked metal panels, human rigs, materials and the shared player. Use for scene construction and asset selection.
+description: "Assemble 3D machines, operators and inspection stations."
 ---
 
 # Scene assembly

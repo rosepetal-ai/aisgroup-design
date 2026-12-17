@@ -1,6 +1,6 @@
 ---
 name: live-animation
-description: "Build and review AIS Three.js inspection films and viewer-controlled machine explainers, including the station, materials, scene-linked evidence and branded player."
+description: "Build interactive Three.js inspection scenes and players."
 ---
 
 # live-animation

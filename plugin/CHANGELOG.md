@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.1
+
+- When the publishing brand is missing or ambiguous, the skills ask once in the user’s language and keep the answer across formats, translations and revisions of the same piece.
+- Shorter skill descriptions reduce the context needed to select a workflow.
+
 ## 1.10.0
 
 - Walkthrough videos (`brand-video`, `templates/video-walkthrough.json`): a recording shown whole in a frame on ink, or on the lightest neutral with `"theme": "light"`, with a band under it holding each chapter's title, subtitle and the logo for the whole film. One source a shot, the band never repeats what the recording shows, chapters hold their reading time, and the agent asks for recordings, chapters, title and theme instead of guessing. Title cards take an optional `subtitle`.

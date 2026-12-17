@@ -1,6 +1,6 @@
 ---
 name: social-post
-description: "03. Make one AIS LinkedIn feed post; not carousels or banners."
+description: "Create a single AIS LinkedIn feed post."
 ---
 
 # social-post

@@ -1,6 +1,6 @@
 ---
 name: platform-film
-description: "Plan and edit Rosepetal software films, website product footage and step-by-step tutorials. Use for recorded application footage alone or composited onto the machine’s Panel PC."
+description: "Record Rosepetal app demos and tutorials, including Panel PC footage."
 ---
 
 # platform-film
@@ -20,6 +20,8 @@ This skill owns every film that shows the Rosepetal software. Live three.js page
 The bars: for website films, the homepage product film and the `/platform/*` sections ([site film](references/site-film.md)); for customer films, real app recordings with the customer’s approved images and the machine as a photograph would show it; for tutorials, the guide's rules, made with the video engine's tutorial template ([tutorial](references/tutorial.md)). Anything a quality team would read as fake is a blocker.
 
 ## Before recording
+
+For a branded film, [ask who is publishing it](../_shared/WORKFLOW.md#publishing-brand) if the brief leaves this open. Showing Rosepetal software does not determine the signature.
 
 Use the brief and any approved session already supplied. Ask for missing details in one short message: the demo URL, the task and starting screen, the example dataset or product, and what this account may do on camera. An ordinary reply is enough for these details. When sign-in is needed, invite the user to sign in directly or use the host’s secure credential prompt. Passwords, one-time codes and session tokens stay out of chat and take files. [Recording access and setup](references/recording.md#recording-access-and-setup)
 

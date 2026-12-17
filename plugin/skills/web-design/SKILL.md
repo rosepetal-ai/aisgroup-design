@@ -1,6 +1,6 @@
 ---
 name: web-design
-description: "04. Load before AIS website sections; @aisgroup/web and web components."
+description: "Build AIS website sections with @aisgroup/web."
 ---
 
 # web-design
@@ -9,7 +9,7 @@ Apply the [writing essentials: use «» for prose quotes, UI labels and section 
 
 Rule [AIS-cba1a88e1cbf: Keep it simple: one purpose, the plainest layout, design and implementation that serve it.](../ais-brand-guidelines/references/retained-rules-01.md#ais-cba1a88e1cbf).
 
-1. Use @aisgroup/web for company websites; product screens use @aisgroup/design.
+1. For a new company site, ask for the [publishing brand](../_shared/WORKFLOW.md#publishing-brand) if missing. Use @aisgroup/web for company websites and @aisgroup/design for product screens.
 2. Read web.md and web-components.md before editing layout or shared components; use assets.md for site media.
 3. Use the package source, existing examples and website roles. Tailwind v4 product code comes from design_code kind=tailwind.
 

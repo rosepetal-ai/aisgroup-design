@@ -6,6 +6,26 @@ Paths and commands run from the plugin folder (`plugin/`, which holds its own `p
 
 When a piece needs a product screenshot, follow [UI capture and sign-in](../asset-library/references/ui-capture.md).
 
+## Publishing brand
+
+Use the publishing brand the user named for this piece in the brief or conversation. When revising an approved piece, keep its existing signature unless the user requests a change.
+
+If the brand is missing or ambiguous, ask «Which brand should sign this piece?» in the user’s language. Ask once, with any other missing brief details, and wait for the answer before choosing a template or drafting copy.
+
+Offer the five brands by name. For posts, carousels and videos, use the matching `brand` value in the working recipe.
+
+| Publishing brand | Recipe value |
+| --- | --- |
+| AIS Vision Systems | `ais-vision-systems` |
+| Rosepetal | `rosepetal` |
+| AIS Group | `ais-group` |
+| AIS Vision Automation | `ais-vision-automation` |
+| AIS Scanology | `ais-scanology` |
+
+«AIS» alone is ambiguous. A product name, a customer logo in footage or a template default does not establish who is publishing. For joint communications, follow the [group signature rules](../ais-brand-guidelines/references/brands.md#who-signs-what).
+
+Carry the answer across formats, translations and revisions of this piece. Check the logo, contact details and any intro or end card against that choice. If an approved asset is missing, flag the gap before export.
+
 ## Choose and edit the source
 
 | Piece | Canonical editable source | Shared design | Existing exporter |

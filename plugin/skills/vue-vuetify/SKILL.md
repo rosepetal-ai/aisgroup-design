@@ -1,6 +1,6 @@
 ---
 name: vue-vuetify
-description: "04. Vuetify apps: AIS themes, blocks from Vuetify parts; limits."
+description: "Build Vuetify screens with AIS themes and blocks."
 ---
 
 # vue-vuetify

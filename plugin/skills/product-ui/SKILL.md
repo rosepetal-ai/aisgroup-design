@@ -1,6 +1,6 @@
 ---
 name: product-ui
-description: "04. Load before planning Rosepetal Vue tables, forms or product screens."
+description: "Design Rosepetal Vue screens, forms and tables."
 ---
 
 # product-ui

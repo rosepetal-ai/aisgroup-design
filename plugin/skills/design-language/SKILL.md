@@ -1,6 +1,6 @@
 ---
 name: design-language
-description: "02. AIS report/app/web type, grid and themes; tipografía, tamaños y retícula."
+description: "Choose AIS type, colour, layout and themes. Tipografía y retícula."
 ---
 
 # design-language

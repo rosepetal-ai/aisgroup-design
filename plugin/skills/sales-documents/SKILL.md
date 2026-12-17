@@ -1,6 +1,6 @@
 ---
 name: sales-documents
-description: "03. Load before AIS proposals, quotations or case studies; source facts."
+description: "Write proposals, quotations and case studies."
 ---
 
 # sales-documents

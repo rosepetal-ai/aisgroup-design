@@ -38,7 +38,7 @@ A walkthrough shows a recording whole (an engineering tool, a simulator, a 3D mo
 
 - `chapters`: `[{ "at": 0, "title", "subtitle" }, …]`, seconds after `in`. One idea a chapter; title and subtitle one line each; each holds its characters ÷ 15 + 1 s at least, which `check.mjs` enforces.
 - Whatever the person asks to show goes in, CAD, simulations and confidential notes included; the frame, band and type keep it on brand. A film for outside readers gets `brand-review` before it leaves.
-- **Ask, never guess.** Before planning, ask the person for what only they know: the recordings (or the exported film they come from), the chapters with their facts, the film's title, and dark or light. Missing recordings stay a `slot`; chapter facts are never invented.
+- **Brief.** Ask only for missing details. Include the [publishing brand](../../_shared/WORKFLOW.md#publishing-brand), recordings or exported film, chapter facts, film title and choice of dark or light. Keep a `slot` for missing footage and use only confirmed chapter facts.
 - **The band never repeats the recording.** The title says what to look at and the subtitle the one fact to take from it; if the recording already shows a heading, a panel title or a caption, the band says something else. Cut from an exported film, take only the area inside its frame (`ffmpeg -vf crop=…`), never its own band or titles.
 - **The recording, not its player.** Crop away what only frames the recording: a web page's own Pause, Back, Next or Skip buttons, a screen recorder's border, an old film's band. Everything the recording shows stays whole.
 - **One source a shot.** Several recordings (an app, a bench video, a still held as a clip) are consecutive `walkthrough` shots; the band and logo stay in place across each cut.
