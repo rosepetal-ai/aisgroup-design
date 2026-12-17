@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { generate } from '../packages/vue-themes/generate.mjs';
 import { toPrimeVue } from '../packages/design/primevue/to-primevue.mjs';
 import { allowedDownload, pending } from './download-policy.mjs';
+import { loadSkillCatalog } from './skills.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, 'data');
 const DIST = path.resolve(process.env.AIS_GUIDE_DIST || path.join(HERE, '../guide/dist'));
@@ -53,4 +54,6 @@ for (const file of fs.readdirSync(OUT, { recursive: true })) {
   const at = path.join(OUT, file);
   if (fs.lstatSync(at).isFile() && !allowedDownload(file)) fs.rmSync(at);
 }
+const catalog = await loadSkillCatalog(OUT);
+console.log(`Validated ${catalog.entries.length} MCP skills from the public snapshot.`);
 console.log(`Download groups: Code / Assets / Examples / Standards; ${software.length} existing software views; mascots and illustrations held back; no machine models.`);
