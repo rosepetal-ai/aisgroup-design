@@ -1,6 +1,6 @@
 ---
 name: render-review
-description: "Load before reviewing AIS images for print readiness or physical credibility."
+description: "Check image realism and print readiness."
 ---
 
 # render-review

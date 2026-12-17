@@ -1,6 +1,6 @@
 ---
 name: scene-motion-review
-description: Review AIS live Three.js machinery and operators for credible contact, stance, load transfer, body mechanics and task timing in the delivered player. Use when authoring a new handoff, bend, step, guarded mechanism or correcting motion that looks implausible.
+description: "Review 3D operator stance, machine contact, handoffs and timing."
 ---
 
 # Scene motion review

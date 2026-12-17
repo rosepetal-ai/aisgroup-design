@@ -1,6 +1,6 @@
 ---
 name: brochure
-description: "03. Load before changing AIS brochure or datasheet sources and exports."
+description: "Build AIS brochures, catalogues and datasheets."
 ---
 
 # brochure

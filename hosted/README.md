@@ -9,9 +9,23 @@ The read-only MCP at `https://design.aisgroup.ai/mcp` (also `aisgroup-design.web
 | Examples | `design_examples` | Document HTML and PDFs, product component views, approved images |
 | Standards | `design_standards` | Tokens (DTCG, CSS, JS), guide search and sections, brand rules in en, es and ca |
 
-`design_standards.kind` selects `tokens` (default), `guidelines` or `rules`. Every tool is read-only. Every answer is capped at 20 KB. Also `GET /files/…` (the downloads, local runs only) and `GET /health`.
+`design_standards.kind` selects `tokens` (default), `guidelines` or `rules`. Every tool is read-only. Each tool answer is capped at 20 KB. Also `GET /files/…` (the downloads, local runs only) and `GET /health`.
 
 Illustrations, mascots and 3D models are held back by decision: their slots return an empty list and that status. Machine CAD and model files are rejected by both the snapshot builder and the download handler.
+
+## Skills over MCP
+
+The same endpoint advertises the [MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview). A compatible client can discover AIS workflows and load their instructions and supporting Markdown on demand. A client with tool support alone can still use `design_standards` to search the guide. Rendering, editable templates and private media stay in the local plugin.
+
+The build validates the public guide snapshot after download filtering. Each canonical `SKILL.md` becomes one entry. The guide section index covers only part of the plugin, so the catalogue also includes production skills with no section. Aliases never appear as separate skills. Shared pages are packaged inside each skill so clients can verify them by digest. The SDK indexes these files once per server instance. Requests only read the resulting in-memory catalogue.
+
+To check a release, connect to the endpoint and verify the following.
+
+1. Server discovery advertises `resources` and `io.modelcontextprotocol/skills`. Follow `nextCursor` on `skills/list` until it is absent.
+2. Use `skills/get` with `skill://ais-group-design/brand-video/SKILL.md`. Read that URI and the listed `references/workflow.md` with `resources/read`. The latter includes the walkthrough instructions. Clients can also browse with `resources/directory/read`.
+3. Check that `tools/list` still returns the four tools above. Run `npm test -w hosted` locally to check every skill file and relative link with the official client.
+
+Publish changes through the normal guide deployment. Clients discover the new snapshot when they refresh or reconnect. Client support, organisation settings and approval rules determine whether a skill loads. Update the plugin separately for changes to Studio or its local scripts.
 
 ## Build and run
 

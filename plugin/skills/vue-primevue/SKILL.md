@@ -1,6 +1,6 @@
 ---
 name: vue-primevue
-description: "04. PrimeVue apps: Ais* kit, AisPreset, Lucide icons; licence and setup."
+description: "Use PrimeVue, AisPreset, Ais* blocks and Lucide icons."
 ---
 
 # vue-primevue
