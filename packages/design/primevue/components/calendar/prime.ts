@@ -75,7 +75,7 @@ export const isTodayDate = (d: CalendarDate) => isToday(d, getLocalTimeZone())
 // PrimeVue's own methods, which the kit's DatePicker calls from its own
 type Fn = (this: unknown, ...args: any[]) => void
 const prime = (DatePicker as unknown as { methods: Record<'alignOverlay' | 'initFocusableCell' | 'navigateToMonth' | 'onDateCellKeydown' | 'updateFocus', Fn> }).methods
-type Self = { overlay?: HTMLElement; aisTarget?: string; navigationState: { backward?: boolean; button?: boolean } | null; navBackward: (e: Event) => void; navForward: (e: Event) => void }
+type Self = { inline: boolean; overlay?: HTMLElement; aisTarget?: string; navigationState: { backward?: boolean; button?: boolean } | null; navBackward: (e: Event) => void; navForward: (e: Event) => void }
 
 export const LocalDatePicker = defineComponent({
   name: 'DatePicker',
@@ -125,6 +125,9 @@ export const LocalDatePicker = defineComponent({
     // else PrimeVue pages and that day takes the focus, where PrimeVue's would focus the new month's first or last day;
     // a day of another month not on show brings its month
     onDateCellKeydown(this: Self, event: KeyboardEvent, date: { year: number; month: number; day: number }, groupIndex: number) {
+      // PrimeVue cancels Tab before checking whether it has an overlay to trap focus in.
+      // An inline calendar must let the browser move to the next or previous control.
+      if (this.inline && event.key === 'Tab') return
       const d = dayOf(date)
       const by = ({ ArrowDown: { days: 7 }, ArrowUp: { days: -7 }, ArrowRight: { days: 1 }, ArrowLeft: { days: -1 }, PageDown: event.shiftKey ? { years: 1 } : { months: 1 }, PageUp: event.shiftKey ? { years: -1 } : { months: -1 } } as Record<string, object>)[event.code]
       this.aisTarget = by ? d.add(by).toString() : undefined
