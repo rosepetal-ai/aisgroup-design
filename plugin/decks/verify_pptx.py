@@ -19,7 +19,9 @@ def normalize(text):
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', text)).strip()
 
 
-GAP = .8  # in font sizes: a wider gap between two characters starts a new run
+# Distances in em, measured from the previous character's advance, not its ink.
+WORD_GAP = .1  # includes the thin space used between groups of digits
+RUN_GAP = .8   # separate table cells or columns
 
 
 def chars(page):
@@ -30,7 +32,6 @@ def chars(page):
     matrix = pdfium_c.FS_MATRIX()
     flags = ctypes.c_int()
     name = ctypes.create_string_buffer(256)
-    left, right, bottom, top = (ctypes.c_double() for _ in range(4))
     rgba = [ctypes.c_uint() for _ in range(4)]
     try:
         for i in range(textpage.count_chars()):
@@ -38,8 +39,12 @@ def chars(page):
             if code in (0, 0xFFFE, 0xFFFF):
                 continue
             text = chr(code)
-            if pdfium_c.FPDFText_IsGenerated(textpage, i) == 1 or text in '\r\n':
-                yield dict(text=text if text == ' ' else '\n', generated=True)
+            # PDFium can synthesize CR/LF between every letter of a tracked heading.
+            # The next glyph's position tells us whether the line actually changed.
+            if pdfium_c.FPDFText_IsGenerated(textpage, i) == 1 and text != ' ':
+                continue
+            if text.isspace():
+                yield dict(text=text)
                 continue
             pdfium_c.FPDFText_GetCharOrigin(textpage, i, x, y)
             # The font size alone ignores the page scale: Chromium writes 1 pt text under a scaling matrix.
@@ -47,9 +52,9 @@ def chars(page):
             if pdfium_c.FPDFText_GetMatrix(textpage, i, matrix):
                 size *= math.hypot(matrix.c, matrix.d)
             pdfium_c.FPDFText_GetFontInfo(textpage, i, name, len(name), flags)
-            pdfium_c.FPDFText_GetCharBox(textpage, i, left, right, bottom, top)
+            right = textpage.get_charbox(i, loose=True)[2]
             pdfium_c.FPDFText_GetFillColor(textpage, i, *rgba)
-            yield dict(text=text, generated=False, x=x.value, y=height - y.value, end=max(right.value, x.value),
+            yield dict(text=text, x=x.value, y=height - y.value, end=max(right, x.value),
                        size=size, font=(name.value, tuple(c.value for c in rgba)))
     finally:
         textpage.close()
@@ -63,29 +68,32 @@ def spans(page):
     """
     scale = 1920 / page.get_width()
     runs, run = [], None
+    space = False
     for c in chars(page):
-        if c['generated']:
-            if run and c['text'] == ' ':
-                run['text'] += ' '
-            else:
+        # A leading space can be a real character in one export and just a gap in
+        # the other. Always anchor a run at its first visible character.
+        if c['text'].isspace():
+            if c['text'] in '\r\n':
                 run = None
+            space = True
             continue
+        gap = c['x'] - run['end'] if run else 0
         if not (run and run['font'] == c['font'] and abs(run['size'] - c['size']) < .01 and abs(run['y'] - c['y']) < .01
-                and -GAP * c['size'] < c['x'] - run['end'] < GAP * c['size']):
+                and abs(gap) < RUN_GAP * c['size']):
             run = dict(text='', x=c['x'], y=c['y'], size=c['size'], font=c['font'])
             runs.append(run)
+        elif space or gap > WORD_GAP * c['size']:
+            run['text'] += ' '
+        space = False
         run['text'] += c['text']
         run['end'] = c['end']
     return [dict(text=normalize(r['text']), x=r['x'] * scale, y=r['y'] * scale, size=round(r['size'] * scale, 1))
             for r in runs if normalize(r['text'])]
 
 
-def page_text(page):
-    textpage = page.get_textpage()
-    try:
-        return textpage.get_text_bounded()
-    finally:
-        textpage.close()
+def inventory(runs):
+    """Include every word and punctuation mark, even in unmatched runs."""
+    return collections.Counter(token for run in runs for token in re.findall(r'\w+|[^\w\s]', run['text']))
 
 
 def compare(source, native):
@@ -114,9 +122,7 @@ def compare(source, native):
             # PDF engines paint SVG numerals and fallback hyphens in different object order.
             # Compare complete word/punctuation inventories, while exact positioned runs
             # above provide the reading-order and baseline evidence.
-            text_a = collections.Counter(re.findall(r'\w+|[^\w\s]', normalize(page_text(pa))))
-            text_b = collections.Counter(re.findall(r'\w+|[^\w\s]', normalize(page_text(pb))))
-            if text_a != text_b:
+            if inventory(left) != inventory(right):
                 result['failures'].append(f'slide {n}: extracted visible text differs')
             if left and len(measured) / len(left) < .8:
                 result['failures'].append(f'slide {n}: insufficient baseline pairing ({len(measured)}/{len(left)})')
