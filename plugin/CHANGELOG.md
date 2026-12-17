@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.3
+
+- Presentation checks and print box updates now use pypdfium2. Studio picks up a newly installed Python environment without restarting.
+
 ## 1.10.2
 
 - The connection guide explains how to find AIS skills through the design server in compatible clients. The server supplies instructions and supporting references on demand. Studio still renders locally. Existing connections can pick up the hosted skills after deployment without a plugin update.

@@ -10,9 +10,9 @@ import { PATTERNS, patternAssets } from '../engine/linkedin-patterns.mjs';
 import { searchAssets, assetSummary } from './assets.mjs';
 import { findSceneModelsDir, createMachineModels, modelDetail } from './industrial-models.mjs';
 import { sceneRoot, sceneComponents, sceneRefs, isSceneBrief } from './scene-components.mjs';
-import { sourceStamp, resolveMediaReference, inspectMedia, PYTHON, stopTree } from './media.mjs';
+import { sourceStamp, resolveMediaReference, inspectMedia, stopTree } from './media.mjs';
 import { ensureMedia, mediaRefs } from '../scripts/media.mjs';
-import { setupRunning } from '../scripts/setup.mjs';
+import { setupRunning, pythonPath, pythonReady, PYTHON_OVERRIDE_FIX } from '../scripts/setup.mjs';
 import { printSource, printSources, printFamily, printDescriptor, copyPrint, updatePrint, checkPrint, printDigest, preparePrint } from './print.mjs';
 import { VERSION, LIMITS, schemas } from './contracts.mjs';
 import { generators, APPROVAL, DOC_KINDS, documentKind, snapshotDocument, checkDocument as checkDocumentSource, documentCommand, documentOutputs } from './documents.mjs';
@@ -33,7 +33,7 @@ function setupStatus() {
   const media = path.join(STUDIO, 'library/media');
   const missing = [];
   try { if (!fs.existsSync(chromium.executablePath())) missing.push('Chromium for rendering: installs by itself on the first piece'); } catch { missing.push('Chromium for rendering: installs by itself on the first piece'); }
-  if (!ok(process.env.AIS_PYTHON || PYTHON, ['-c', 'import PIL, pptx, fitz'])) missing.push('Python packages: install by themselves on the first piece');
+  if (!pythonReady()) missing.push(process.env.AIS_PYTHON ? PYTHON_OVERRIDE_FIX : 'Python packages: install by themselves on the first piece');
   // The media library comes from the public bucket on demand; a local copy (npm run media:pull) also works offline.
   const local = fs.existsSync(media) && fs.readdirSync(media).length > 0;
   if (!ok('pdftoppm', ['-v'])) missing.push('pdftoppm (page previews): install poppler');
@@ -373,7 +373,7 @@ export class Factory {
         if(print){if(!pdf)throw Error('Technical-sheet export requires render-pdf');const html=preparePrint(json(p),dir);args.splice(1,args.length-1,'--profile','print-family-a4','--timeout','150','--',process.execPath,path.join(STUDIO,'print/render.mjs'),html);}
         j.executionEvidence=args.slice(args.indexOf('--')+1).slice(0,2).concat(args[0]).map(p=>({uri:uri(p),digest:digest(fs.readFileSync(p))}));this.saveJob(j);
         const scratch=path.join(dir,'scratch');fs.mkdirSync(scratch,{recursive:true});
-        const child=this.launch(PYTHON,args,{cwd:STUDIO,stdio:['ignore','pipe','pipe'],env:{...process.env,OMP_NUM_THREADS:'2',TMPDIR:scratch}}); this.child=child; this.writeOwner();
+        const child=this.launch(pythonPath(),args,{cwd:STUDIO,stdio:['ignore','pipe','pipe'],env:{...process.env,OMP_NUM_THREADS:'2',TMPDIR:scratch}}); this.child=child; this.writeOwner();
         j.log=''; const append=b=> { j.log=(j.log+b.toString()).slice(-Math.floor(LIMITS.logBytes/4)); };
         child.stdout.on('data',append);child.stderr.on('data',append);
         const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve);});
@@ -405,7 +405,7 @@ export class Factory {
       const args=heavy?[path.join(STUDIO,'skills/_shared/scripts/safe_render.py'),'--profile','document','--timeout','300','--',process.execPath,...cmd]:null;
       j.executionEvidence=cmd.slice(0,1).map(p=>({uri:uri(p),digest:digest(fs.readFileSync(p))}));this.saveJob(j);
       const scratch=path.join(dir,'scratch');fs.mkdirSync(scratch,{recursive:true});
-      const child=heavy?this.launch(PYTHON,args,{cwd:STUDIO,stdio:['ignore','pipe','pipe'],env:{...process.env,OMP_NUM_THREADS:'2',TMPDIR:scratch,AIS_MCP_STATE:this.state}}):this.launch(process.execPath,cmd,{cwd:STUDIO,stdio:['ignore','pipe','pipe'],env:{...process.env,TMPDIR:scratch}});
+      const child=heavy?this.launch(pythonPath(),args,{cwd:STUDIO,stdio:['ignore','pipe','pipe'],env:{...process.env,OMP_NUM_THREADS:'2',TMPDIR:scratch,AIS_MCP_STATE:this.state}}):this.launch(process.execPath,cmd,{cwd:STUDIO,stdio:['ignore','pipe','pipe'],env:{...process.env,TMPDIR:scratch}});
       this.child=child;this.writeOwner();
       j.log='';const append=b=>{j.log=(j.log+b.toString()).slice(-Math.floor(LIMITS.logBytes/4));};child.stdout.on('data',append);child.stderr.on('data',append);
       const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve);});j.exitCode=code;

@@ -36,8 +36,15 @@ jobs:
         run: |
           npm ci
           pip install -r plugin/requirements.txt
-          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils libreoffice-impress
           npx playwright install --with-deps chromium
+
+      - name: Compare the kit PDFs with native PowerPoint exports from LibreOffice
+        run: |
+          mkdir -p "$HOME/.local/share/fonts"
+          cp plugin/decks/assets/Inter*.ttf "$HOME/.local/share/fonts/"
+          fc-cache -f "$HOME/.local/share/fonts"
+          python3 -m unittest discover -v -s plugin/decks -p test_verify_pptx.py
 
       - name: Build (guide, playground, hosted snapshot)
         run: npm run build

@@ -8,7 +8,7 @@ import { Factory } from './core.mjs';
 import { isSceneBrief } from './scene-components.mjs';
 import { schemas, VERSION, bounded } from './contracts.mjs';
 import { STUDIO, GUIDE } from '../engine/recipe.mjs';
-import { renderReady, startSetup, hasPython, useVenv, SETUP_LOG } from '../scripts/setup.mjs';
+import { renderReady, startSetup, hasPython, useVenv, SETUP_LOG, pythonReady, PYTHON_OVERRIDE_FIX } from '../scripts/setup.mjs';
 // Working copies and export jobs live in the plugin's data folder. A second session at the same time gets its own folder.
 const STATE = process.env.AIS_MCP_STATE || path.join(process.env.AIS_PLUGIN_DATA || path.join(os.homedir(), '.cache/ais-group-design'), 'studio');
 // A render refused because the computer is busy (another render, Blender, low memory) waits its turn this long.
@@ -123,6 +123,7 @@ async function preparing(name, args) {
   if (name === 'plan_piece' && (args.kind === 'live-animation' || ((args.kind ?? 'auto') === 'auto' && isSceneBrief(args.intent)))) return null;
   if (canRender || READ_ONLY.includes(name)) return null;
   if (await renderReady()) { useVenv(); canRender = true; return null; }
+  if (process.env.AIS_PYTHON && !pythonReady()) return { setup: 'needs-python', message: PYTHON_OVERRIDE_FIX };
   if (!hasPython()) return { setup: 'needs-python', message: 'Python 3 is missing on this computer: install it from python.org, then ask again.' };
   startSetup();
   return { setup: 'installing', message: 'Preparing the studio on this computer: Chromium and the Python packages (a few hundred MB, a few minutes, once). Ask again in a few minutes; studio_status says when it is ready.', log: SETUP_LOG };

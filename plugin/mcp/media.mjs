@@ -7,8 +7,6 @@ import { STUDIO, GUIDE } from '../engine/recipe.mjs';
 import { pythonPath } from '../scripts/setup.mjs';
 
 export const PREVIEW_BYTES = 96 * 1024;
-// Windows has no python3: use the plugin venv's python (start.mjs sets AIS_PYTHON). Elsewhere python3, the venv's once start.mjs puts it first on PATH.
-export const PYTHON = pythonPath();
 // Windows has no SIGTERM: child.kill() is TerminateProcess on the Python supervisor alone, which would leave Chromium/ffmpeg running. End the whole tree there.
 export function stopTree(child) {
   if (process.platform !== 'win32') return child.kill('SIGTERM');
@@ -47,7 +45,7 @@ export async function inspectMedia(state, args, {signal,onStart=()=>{},onFinish=
   const dir = path.join(cache,randomUUID());fs.mkdirSync(dir,{mode:0o700});
   const request = {path:media.path,mime:media.mime,action:args.action,seconds:args.seconds,output:dir};
   const result = await new Promise((resolve,reject) => {
-    const child = spawn(PYTHON,[path.join(STUDIO,'mcp/media-preview.py')],{stdio:['pipe','pipe','pipe'],env:{...process.env,OMP_NUM_THREADS:'1',OPENBLAS_NUM_THREADS:'1'}});
+    const child = spawn(pythonPath(),[path.join(STUDIO,'mcp/media-preview.py')],{stdio:['pipe','pipe','pipe'],env:{...process.env,OMP_NUM_THREADS:'1',OPENBLAS_NUM_THREADS:'1'}});
     if(child.pid)onStart(child.pid);
     let stdout='',stderr='',timedOut=false;
     const abort=()=>stopTree(child);signal?.addEventListener('abort',abort,{once:true});

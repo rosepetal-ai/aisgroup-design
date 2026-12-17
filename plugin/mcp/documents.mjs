@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { STUDIO } from '../engine/recipe.mjs';
 import { bannedImage } from '../print/image-rules.mjs';
 import { printFamily } from './print.mjs';
-import { PYTHON } from './media.mjs';
+import { pythonPath } from '../scripts/setup.mjs';
 import { pointThousands } from '../engine/copy.mjs';
 import { LAYOUT_NAMES } from '../decks/layouts.mjs';
 import { priceTables } from './slots.mjs';
@@ -85,7 +85,7 @@ export function checkDocument(raw, dir) {
     const entry = path.join(dir, raw.entry), text = fs.readFileSync(entry, 'utf8');
     const deps = JSON.parse(fs.readFileSync(path.join(dir, 'dependencies.json'))).files;
     for (const f of deps) if (/\.(jpe?g|png|webp)$/i.test(f.path)) { const why = bannedImage(path.join(dir, f.path)); if (why) errors.push(why); }
-    const pattern = spawnSync(PYTHON, ['-I', path.join(STUDIO, 'print/pattern.py'), '--assets', '--check'], { encoding: 'utf8', timeout: 20000 });
+    const pattern = spawnSync(pythonPath(), ['-I', path.join(STUDIO, 'print/pattern.py'), '--assets', '--check'], { encoding: 'utf8', timeout: 20000 });
     if (pattern.status !== 0) errors.push('Hexagon assets differ from print/pattern.py: ' + (pattern.stdout || pattern.stderr).trim().slice(0, 300));
     // Spanish/Catalan numbers (guide, Localisation): 30 000, never 30.000; the generators fail it too.
     if (['es', 'ca'].includes(raw.lang)) {
