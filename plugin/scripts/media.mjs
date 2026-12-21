@@ -15,7 +15,18 @@ import { fileURLToPath } from 'node:url';
 
 export const BUCKET = 'gs://aisgroup-design-assets';
 export const SETS = ['media', 'marketing-kit'];
-export const MEDIA_HOME = process.env.AIS_MEDIA_LIBRARY || path.join(os.userInfo().homedir, '.cache/ais-group-design/media');
+const home = os.userInfo().homedir;
+const cache = path.join(home, '.cache/ais-group-design/media');
+// Plugin settings are plain text. Expand only a leading home shortcut, never shell commands.
+const configured = (process.env.AIS_MEDIA_LIBRARY ?? '').trim()
+  .replace(/^(['"])(.*)\1$/, '$2')
+  .replace(/^(?:~|\$HOME|\$\{HOME\})(?=\/|$)/, () => home);
+// Studio starts in the caller's project. Never resolve a relative setting against it.
+const absolute = path.isAbsolute(configured);
+export const MEDIA_HOME = absolute ? path.normalize(configured) : cache;
+export const MEDIA_WARNING = configured && !absolute
+  ? 'Enter an absolute path or leave the setting blank. Studio is using the shared cache.'
+  : '';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const shell = process.platform === 'win32';
 

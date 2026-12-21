@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DATA, useVenv } from '../scripts/setup.mjs';
-import { MEDIA_HOME } from '../scripts/media.mjs';
+import { MEDIA_HOME, MEDIA_WARNING } from '../scripts/media.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Every plugin update unpacks into a new folder without node_modules, so the server could not start until someone ran
@@ -35,6 +35,7 @@ if (!serverResolves()) {
   catch (e) { process.stderr.write(`Could not link the Node packages (${e.message}): run npm run setup in ${ROOT}\n`); }
 }
 const media = path.join(ROOT, 'library/media'), chosen = MEDIA_HOME;
+if (MEDIA_WARNING) process.stderr.write(`Media library folder: ${MEDIA_WARNING}\n`);
 // ponytail: a symlink inside the plugin root, recreated each start because the root moves on every plugin update
 // The folder exists from the first start: pictures land in it on demand (scripts/media.mjs).
 try { fs.mkdirSync(chosen, { recursive: true }); } catch {}
