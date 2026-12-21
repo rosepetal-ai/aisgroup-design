@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.4
+
+- Studio now shares one media library across projects when the folder path includes quotes, spaces or a home shortcut. For relative paths, Studio warns and uses the shared cache. Existing files stay in place.
+
 ## 1.10.3
 
 - Presentation checks and print box updates now use pypdfium2. Studio picks up a newly installed Python environment without restarting.

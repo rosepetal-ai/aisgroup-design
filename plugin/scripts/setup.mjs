@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { MEDIA_HOME } from './media.mjs';
+import { MEDIA_HOME, MEDIA_WARNING } from './media.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -68,8 +68,8 @@ export function startSetup() {
 const hint = (linux, mac, win) => WIN ? win : MAC ? mac : linux;
 
 export async function status() {
-  const media = path.join(ROOT, 'library/media');
   return [
+    { item: 'Media library folder', ok: !MEDIA_WARNING, fix: MEDIA_WARNING, optional: true },
     { item: 'Node packages', ok: nodeReady(), fix: 'npm run setup' },
     { item: 'Chromium for rendering', ok: await chromium(), fix: 'npm run setup' },
     { item: 'Python packages (Pillow, python-pptx, pypdfium2 >= 5, psutil)', ok: pythonReady(), fix: process.env.AIS_PYTHON ? PYTHON_OVERRIDE_FIX : 'npm run setup' },

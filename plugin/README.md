@@ -17,6 +17,8 @@ The studio prepares itself the first time you ask for a piece: it installs the r
 
 The brand photos and videos download on demand from the media bucket, the first time a piece uses them; no account is needed. For a full copy to work offline, install the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) and run `npm run media:pull`.
 
+Leave **Media library folder** blank to share the default cache across projects. To choose another folder, enter an absolute path or `~/AIS Media`. Studio also accepts `$HOME` and `${HOME}` at the start of the path. Spaces and surrounding quotes are fine. If you enter a relative path such as `media`, Studio warns and uses the shared cache. Restart Studio after changing this setting. Existing media stays where it is.
+
 ## Machine animations and product films
 
 In a local Codex installation, add the marketplace with `codex plugin marketplace add rosepetal-ai/aisgroup-design --ref main` and install with `codex plugin add ais-group-design@ais-group-design`. Claude Code uses the install commands above. The full edition includes the local studio for recording and rendering tutorials. The smaller `claude-plugin` edition includes the standalone animation builder and film-editing helpers for clients that can run local commands.

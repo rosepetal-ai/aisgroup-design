@@ -11,7 +11,7 @@ import { searchAssets, assetSummary } from './assets.mjs';
 import { findSceneModelsDir, createMachineModels, modelDetail } from './industrial-models.mjs';
 import { sceneRoot, sceneComponents, sceneRefs, isSceneBrief } from './scene-components.mjs';
 import { sourceStamp, resolveMediaReference, inspectMedia, stopTree } from './media.mjs';
-import { ensureMedia, mediaRefs } from '../scripts/media.mjs';
+import { ensureMedia, mediaRefs, MEDIA_WARNING } from '../scripts/media.mjs';
 import { setupRunning, pythonPath, pythonReady, PYTHON_OVERRIDE_FIX } from '../scripts/setup.mjs';
 import { printSource, printSources, printFamily, printDescriptor, copyPrint, updatePrint, checkPrint, printDigest, preparePrint } from './print.mjs';
 import { VERSION, LIMITS, schemas } from './contracts.mjs';
@@ -37,7 +37,8 @@ function setupStatus() {
   // The media library comes from the public bucket on demand; a local copy (npm run media:pull) also works offline.
   const local = fs.existsSync(media) && fs.readdirSync(media).length > 0;
   if (!ok('pdftoppm', ['-v'])) missing.push('pdftoppm (page previews): install poppler');
-  return { ready: !missing.length, missing, installing: setupRunning(), inbox: INBOX, media: `on demand from the bucket${local ? ', with a local copy' : ''}` };
+  const source = MEDIA_WARNING ? `Media library folder: ${MEDIA_WARNING}` : `on demand from the bucket${local ? ', with a local copy' : ''}`;
+  return { ready: !missing.length, missing, installing: setupRunning(), inbox: INBOX, media: source };
 }
 export const digest = v => createHash('sha256').update(v).digest('hex');
 const json = p => JSON.parse(fs.readFileSync(p, 'utf8'));
