@@ -63,7 +63,7 @@ Exports run under `skills/_shared/scripts/safe_render.py`: one render at a time 
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `AIS_MEDIA_LIBRARY` | `~/.cache/ais-group-design/media` (plugin setting "Media library folder") | Where the brand photos and videos are kept, linked as `library/media`; pictures download there on demand from the media bucket. |
+| `AIS_MEDIA_LIBRARY` | `~/.cache/ais-group-design/media` (plugin setting "Media library folder") | Shared folder linked as `library/media`. Use an absolute path or start with `~/`, `$HOME/` or `${HOME}/`. Studio strips surrounding quotes. Relative paths trigger a warning and use the shared cache. |
 | `AIS_SCENE_MODELS_DIR` | Installed internal scene model pack, then a sibling Rosepetal website checkout if present | Local `astro/public/models` folder with the prepared industry parts and Compact exterior. An explicit path overrides detection. |
 | `AIS_MCP_STATE` | `<plugin data>/studio` | Working copies and export jobs. One server owns it at a time; a second session gets its own folder. |
 | `AIS_INBOX` | `<plugin data>/inbox` | Where pasted or dropped pictures are copied before `plan_piece`. |
