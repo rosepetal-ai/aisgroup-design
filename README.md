@@ -17,6 +17,7 @@ The single source for how the AIS Group brands look, read and are built: the bra
 | [`packages/design/`](packages/design/) | `@aisgroup/design`: the product components (shadcn-vue), brand blocks, examples and product tokens (`styles.css`). | npm package, public on npmjs |
 | [`packages/lint/`](packages/lint/) | `@aisgroup/design-lint`: the product UI rules for an app, as ESLint presets, the audit with a baseline and the browser states check, with `design-lint init` to set an app up. | npm package, public on npmjs |
 | [`packages/web/`](packages/web/) | `@aisgroup/web`: the websites' Astro components, examples and web tokens. | Copied into each company website |
+| [`mascots/`](mascots/) | The sources of the mascots Rosepetal and Cubit: Blender scripts, expressions and the web Cubit. The guide serves the finished files. | Downloads of the guide |
 | [`packages/vue-themes/`](packages/vue-themes/) | PrimeVue and Vuetify presets generated from the product tokens. | Served by the guide and the MCP |
 | [`playground/`](playground/) | A Vite app to try the product components and tune their variables. | Local only |
 | [`plugin/`](plugin/) | The Claude Code plugin: the guide as skills, and the studio MCP that makes posts, carousels, brochures, datasheets and decks. | Claude Code plugin |

@@ -1,0 +1,21 @@
+{
+  "name": "cubit-web",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Cubit for web pages: 52 gestures and 7 walks in Three.js",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "build": "node construir.mjs",
+    "test": "node pruebas/salud.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "meshoptimizer": "^1.3.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
