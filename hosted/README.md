@@ -5,13 +5,13 @@ The read-only MCP at `https://design.aisgroup.ai/mcp` (also `aisgroup-design.web
 | Surface | Tool | Downloads |
 | --- | --- | --- |
 | Code | `design_code` | Tailwind v4 theme, Vue component search, source and examples (`@aisgroup/design`), website components (`@aisgroup/web`), the PrimeVue kit `@aisgroup/design/primevue` (`kind=primevue`: no `name`, its items; `readme`, `preset`, `theme`, `tokens`, that file; an item, its `Ais*` source and its examples written with the kit), the Vuetify adapter (`name`: `preset`, `base`, `readme`, `tokens`), the PrimeVue, Vuetify and icon migration maps (`kind=migration`) |
-| Assets | `design_assets` | Logos, favicons, the five decorative patterns and backgrounds, approved media, fonts |
+| Assets | `design_assets` | Logos, favicons, the five decorative patterns and backgrounds, the Rosepetal and Cubit mascots, approved media, fonts |
 | Examples | `design_examples` | Document HTML and PDFs, product component views, approved images |
 | Standards | `design_standards` | Tokens (DTCG, CSS, JS), guide search and sections, brand rules in en, es and ca |
 
 `design_standards.kind` selects `tokens` (default), `guidelines` or `rules`. Every tool is read-only. Each tool answer is capped at 20 KB. Also `GET /files/…` (the downloads, local runs only) and `GET /health`.
 
-Illustrations, mascots and 3D models are held back by decision: their slots return an empty list and that status. Machine CAD and model files are rejected by both the snapshot builder and the download handler.
+Two mascots are approved, Rosepetal and Cubit, with their Blender and web models: `design_assets` with `kind=mascot`. Illustrations, other mascots and 3D models are held back by decision: the illustration and 3D model slots return an empty list and that status. Machine CAD and model files are rejected by both the snapshot builder and the download handler.
 
 ## Skills over MCP
 

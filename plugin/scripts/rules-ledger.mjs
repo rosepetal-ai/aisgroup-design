@@ -140,7 +140,7 @@ export function retainRules(pluginRoot, ledger) {
     if (!fs.existsSync(at)) continue;
     const relative = path.relative(path.dirname(at), path.join(pluginRoot, 'skills/communications/references/writing-essentials.md'));
     const body = fs.readFileSync(at, 'utf8');
-    const intro = `Apply the [writing essentials: use «» for prose quotes, UI labels and section names in every language; no decorative separators or English contractions](${relative}) to this reply and artifact; preserve syntax in code, JSON and raw file excerpts. [Production rules](../_shared/references/production-rules.md): no glow or gradients; mascots and illustrations stay held; no public CAD or mesh downloads.\n\n`;
+    const intro = `Apply the [writing essentials: use «» for prose quotes, UI labels and section names in every language; no decorative separators or English contractions](${relative}) to this reply and artifact; preserve syntax in code, JSON and raw file excerpts. [Production rules](../_shared/references/production-rules.md): no glow or gradients; Rosepetal and Cubit are the only public mascots; illustrations stay held; no public machine CAD or meshes.\n\n`;
     if (body.includes(intro)) continue;
     const clean = body.replace(/^(?:Before writing copy or an explanation,|Apply the \[writing essentials:)[^\n]+\n\n/m, '');
     fs.writeFileSync(at, clean.replace(/(^# [^\n]+\n\n)/m, `$1${intro}`));

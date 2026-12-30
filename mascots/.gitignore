@@ -1,0 +1,5 @@
+blender/out/
+blender/__pycache__/
+cubit-web/node_modules/
+cubit-web/dist/
+cubit-web/prueba.html

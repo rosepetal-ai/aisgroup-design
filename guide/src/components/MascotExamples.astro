@@ -1,0 +1,91 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = '/downloads/mascots';
+const t = {
+  en: {
+    app: [
+      { img: 'search', name: 'Nothing to show yet', title: 'No inspections yet', text: 'The first images appear here when the line starts.', cta: 'Connect a camera' },
+      { img: 'think', name: 'Waiting', title: 'Preparing the report', text: '1,240 images in the sample. You can keep working in another tab.' },
+      { img: 'success', name: 'Finished', title: 'Report sent', text: 'Quality has it in their inbox.', cta: 'Open the report' },
+      { img: 'worried', name: 'Something went wrong', title: 'No connection to the server', text: 'We try again every 10 seconds. Your changes are saved on this computer.', cta: 'Try again' },
+    ],
+    post: 'Post', postTitle: 'Back on Monday, 11 January.', postAlt: 'Rosepetal asleep',
+    slide: 'Closing slide', slideTitle: 'Thank you. Questions?', slideText: 'rosepetal.ai', slideAlt: 'Rosepetal gives thanks with its paws together',
+    banner: 'Banner', bannerTitle: 'Office closed on Friday', bannerText: 'Support answers by email until 15:00.', bannerAlt: 'Rosepetal lying down',
+  },
+  es: {
+    app: [
+      { img: 'search', name: 'Todavía no hay nada', title: 'Todavía no hay inspecciones', text: 'Las primeras imágenes aparecen aquí cuando arranca la línea.', cta: 'Conecta una cámara' },
+      { img: 'think', name: 'Espera', title: 'Preparando el informe', text: '1240 imágenes en la muestra. Puedes seguir trabajando en otra pestaña.' },
+      { img: 'success', name: 'Terminado', title: 'Informe enviado', text: 'Calidad lo tiene en su bandeja de entrada.', cta: 'Abre el informe' },
+      { img: 'worried', name: 'Algo ha fallado', title: 'Sin conexión con el servidor', text: 'Lo intentamos cada 10 segundos. Tus cambios están guardados en este equipo.', cta: 'Inténtalo de nuevo' },
+    ],
+    post: 'Publicación', postTitle: 'Volvemos el lunes 11 de enero.', postAlt: 'Rosepetal dormido',
+    slide: 'Diapositiva de cierre', slideTitle: 'Gracias. ¿Preguntas?', slideText: 'rosepetal.ai', slideAlt: 'Rosepetal da las gracias con las patas juntas',
+    banner: 'Banner', bannerTitle: 'El viernes la oficina está cerrada', bannerText: 'Soporte responde por correo hasta las 15:00.', bannerAlt: 'Rosepetal tumbado',
+  },
+  ca: {
+    app: [
+      { img: 'search', name: 'Encara no hi ha res', title: 'Encara no hi ha inspeccions', text: 'Les primeres imatges apareixen aquí quan arrenca la línia.', cta: 'Connecta una càmera' },
+      { img: 'think', name: 'Espera', title: 'Preparant l’informe', text: '1240 imatges a la mostra. Pots continuar treballant en una altra pestanya.' },
+      { img: 'success', name: 'Acabat', title: 'Informe enviat', text: 'Qualitat el té a la safata d’entrada.', cta: 'Obre l’informe' },
+      { img: 'worried', name: 'Alguna cosa ha fallat', title: 'Sense connexió amb el servidor', text: 'Ho intentem cada 10 segons. Els teus canvis estan desats en aquest equip.', cta: 'Torna-ho a provar' },
+    ],
+    post: 'Publicació', postTitle: 'Tornem dilluns 11 de gener.', postAlt: 'Rosepetal adormit',
+    slide: 'Diapositiva de tancament', slideTitle: 'Gràcies. Preguntes?', slideText: 'rosepetal.ai', slideAlt: 'Rosepetal dona les gràcies amb les potes juntes',
+    banner: 'Bàner', bannerTitle: 'Divendres l’oficina és tancada', bannerText: 'Suport respon per correu fins a les 15:00.', bannerAlt: 'Rosepetal ajagut',
+  },
+}[lang];
+---
+<div class="examples wide">
+  <div class="app">
+    {t.app.map((x) => (
+      <figure>
+        <div class="card"><img src={`${d}/cubit/${x.img}.webp`} alt="" loading="lazy" /><p class="title">{x.title}</p><p>{x.text}</p>{x.cta && <span class="cta">{x.cta}</span>}</div>
+        <figcaption>{x.name}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="comms">
+    <figure>
+      <div class="post"><p>{t.postTitle}</p><img src={`${d}/rosepetal/sleep.webp`} alt={t.postAlt} loading="lazy" /><img class="logo" src="/logos/rosepetal-blue.svg" alt="Rosepetal" loading="lazy" /></div>
+      <figcaption>{t.post}</figcaption>
+    </figure>
+    <figure>
+      <div class="slide"><div><p>{t.slideTitle}</p><span>{t.slideText}</span></div><img src={`${d}/rosepetal/thanks.webp`} alt={t.slideAlt} loading="lazy" /></div>
+      <figcaption>{t.slide}</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <div class="banner"><div><p>{t.bannerTitle}</p><span>{t.bannerText}</span></div><img src={`${d}/rosepetal/lie-down.webp`} alt={t.bannerAlt} loading="lazy" /></div>
+    <figcaption>{t.banner}</figcaption>
+  </figure>
+</div>
+<style>
+  .examples { display: grid; gap: 32px; margin-top: 32px; }
+  figure { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+  figcaption { margin-top: 8px; font-size: var(--ais-text-small); line-height: var(--ais-text-small-leading); color: var(--muted); }
+  p { margin: 0; }
+  .app { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .card { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px; text-align: center; border: 1px solid var(--line); font-size: var(--ais-text-small); line-height: var(--ais-text-small-leading); color: var(--muted); }
+  .card img { width: 160px; height: 160px; object-fit: contain; }
+  .card p { max-width: 36ch; text-wrap: balance; }
+  .card .title { font-size: var(--ais-text-body); line-height: var(--ais-text-body-leading); font-weight: 600; color: var(--ink); }
+  .cta { margin-top: 8px; padding: 8px 16px; background: var(--link); color: #fff; font-weight: 500; }
+  .comms { display: grid; grid-template-columns: 5fr 7fr; gap: 24px 16px; align-items: start; }
+  .post { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ais-blue-50); }
+  .post p { position: absolute; z-index: 1; top: 26%; left: 8%; width: 46%; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+  .post > img:first-of-type { position: absolute; right: -24%; top: 28%; height: 135%; width: auto; max-width: none; }
+  .post .logo { position: absolute; left: 8%; top: 8%; width: 130px; height: auto; }
+  .slide { position: relative; display: grid; align-items: center; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ais-neutral-50); }
+  .slide > div { width: 58%; padding-left: 8%; }
+  .slide p { font-size: clamp(22px, 3vw, 36px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+  .slide span, .banner span { display: block; margin-top: 8px; font-size: var(--ais-text-small); line-height: var(--ais-text-small-leading); color: var(--muted); }
+  .slide img { position: absolute; right: -4%; top: -4%; height: 210%; width: auto; max-width: none; }
+  .banner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; padding: 24px; background: var(--ais-blue-50); }
+  .banner p { font-weight: 600; color: var(--ink); }
+  .banner img { width: 100%; height: auto; }
+  @media (max-width: 700px) { .app, .comms, .banner { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -393,6 +393,8 @@ Source: brand decisions.
 
 ## AIS-d6b17f5a2987
 
+Historical wording: explicitly superseded by AIS-3d9c49e7ddd0. Apply the dated resolution to the mascot clause; illustrations stay held back.
+
 <!-- AIS-d6b17f5a2987 -->
 Held back until further notice: illustrations and mascots.
 

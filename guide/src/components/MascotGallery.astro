@@ -1,0 +1,89 @@
+---
+import type { Lang } from '../i18n';
+import { mascots, views, colours, downloads, type Mascot } from '../mascots';
+import AssetActions from './AssetActions.astro';
+interface Props { lang: Lang; part: 'pair' | 'views' | 'colours' | 'expressions' | 'files'; mascot?: Mascot }
+const { lang, part, mascot = 'cubit' } = Astro.props;
+const m = mascots[mascot];
+const dir = (id: Mascot) => `/downloads/mascots/${id}`;
+const both = ['rosepetal', 'cubit'] as const;
+const t = {
+  en: { pair: 'Rosepetal waves beside Cubit, which reaches a little over half its height' },
+  es: { pair: 'Rosepetal saluda junto a Cubit, que mide algo más de la mitad' },
+  ca: { pair: 'Rosepetal saluda al costat de Cubit, que fa una mica més de la meitat' },
+}[lang];
+---
+{part === 'pair' && <figure class="pair"><img src="/downloads/mascots/rosepetal-and-cubit.webp" alt={t.pair} /></figure>}
+
+{part === 'views' && (
+  <figure class="views">
+    <ul>{views.map((v) => <li><img src={`${dir(mascot)}/view-${v.id}.webp`} alt={`${m.alt[lang]}: ${v.name[lang].toLowerCase()}`} loading="lazy" /><span>{v.name[lang]}</span></li>)}</ul>
+  </figure>
+)}
+
+{part === 'colours' && both.map((id) => (
+  <div class="colours">
+    <p class="who">{mascots[id].name}</p>
+    <ul>{colours[id].map((c) => <li><span class="chip" style={`background:${c.hex}`}></span><span>{c.name[lang]}<br /><code>{c.hex}</code></span></li>)}</ul>
+  </div>
+))}
+
+{part === 'expressions' && (
+  <figure class:list={['faces', mascot]}>
+    <ul>
+      {m.list.map((x) => (
+        <li class:list={[x.id === 'lie-down' && 'long']} id={`${mascot}-${x.id}`}>
+          <div class="tile"><img src={`${dir(mascot)}/${x.id}.webp`} alt={`${m.name}: ${x.name[lang].toLowerCase()}`} loading="lazy" /></div>
+          <strong>{x.name[lang]}</strong>
+          <span class="use">{x.use[lang]}</span>
+          <AssetActions lang={lang} href={`${dir(mascot)}/${x.id}.webp`} name={`${m.name}, ${x.name[lang].toLowerCase()}, WebP`} label="WebP" filename={`${mascot}-${x.id}.webp`} />
+          <code>{x.id}</code>
+        </li>
+      ))}
+    </ul>
+  </figure>
+)}
+
+{part === 'files' && (
+  <div class="dl-grid">
+    {downloads.map((f) => (
+      <div class="dl">
+        <div class="dl-tile file"><img src={`/downloads/mascots/${f.image}`} alt="" loading="lazy" /></div>
+        <p class="dl-name">{f.name[lang]}</p>
+        <AssetActions lang={lang} href={`/downloads/mascots/${f.file}`} name={f.name[lang]} label={f.label} view={false} />
+      </div>
+    ))}
+  </div>
+)}
+<style>
+  figure { margin: 32px 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0 !important; min-width: 0; }
+  .pair { background: var(--ais-neutral-50); }
+  .pair img { display: block; width: auto; height: auto; max-width: 100%; max-height: 560px; margin: 0 auto; }
+  .views ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--ais-neutral-50); }
+  .views li { display: flex; flex-direction: column; align-items: center; padding: 16px 8px; }
+  .views img { display: block; width: 100%; height: 280px; object-fit: contain; }
+  .views span { margin-top: 8px; font-size: var(--ais-text-small); line-height: var(--ais-text-small-leading); color: var(--muted); }
+  .colours { margin-top: 24px; }
+  .who { margin: 0 0 12px; font-weight: 600; }
+  .colours ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .colours li { font-size: var(--ais-text-small); line-height: var(--ais-text-small-leading); }
+  .chip { display: block; height: 72px; margin-bottom: 8px; box-shadow: inset 0 0 0 1px var(--line); }
+  .faces ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 16px; }
+  .faces li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; scroll-margin-top: calc(var(--top) + 16px); font-size: var(--ais-text-small); line-height: var(--ais-text-small-leading); }
+  .tile { width: 100%; aspect-ratio: 1; margin-bottom: 4px; overflow: hidden; background: var(--ais-neutral-50); }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  /* The cat is tall: the tile shows the half where the expression is, the file has the whole body. */
+  .rosepetal li:not(.long) .tile img { object-fit: cover; object-position: 50% 12%; }
+  .long { grid-column: 1 / -1; }
+  .long .tile { aspect-ratio: auto; }
+  .long .tile img { height: auto; max-height: 180px; }
+  .use { color: var(--muted); flex: 1; }
+  .dl-tile.file { aspect-ratio: 4 / 3; padding: 0; background: var(--ais-neutral-50); box-shadow: none; }
+  .dl-tile.file img { width: 100%; height: 100%; object-fit: contain; }
+  @media (max-width: 700px) {
+    .faces ul, .colours ul, .views ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .views img { height: 220px; }
+  }
+</style>

@@ -1,0 +1,176 @@
+---
+title: Mascotas
+rules:
+  - 'Dos mascotas: Rosepetal, el gato alargado, para Rosepetal; Cubit, el pollito cámara, para AIS Vision Systems. Cada una aparece en las piezas de su marca; las dos juntas, solo en piezas conjuntas o internas.'
+  - 'La mascota acompaña al mensaje y nunca lo sustituye: el texto se entiende solo. Una mascota y una expresión por pantalla o pieza.'
+  - 'Sin mascotas en alarmas de producción, seguridad, rechazos, presupuestos, contratos, certificados, manuales ni malas noticias sobre personas.'
+  - 'Usa los renders entregados o renderiza el .blend: nunca las redibujes, recolorees, deformes ni regeneres con IA. Altura mínima: Cubit 64 px, Rosepetal 120 px.'
+---
+import MascotGallery from '../../../components/MascotGallery.astro';
+import MascotExamples from '../../../components/MascotExamples.astro';
+import CubitDemo from '../../../components/CubitDemo.astro';
+import DoDont from '../../../components/DoDont.astro';
+
+Rosepetal y Cubit dan calidez a momentos que una foto o un icono dejarían fríos: una bienvenida, una espera, un agradecimiento.
+
+<MascotGallery lang="es" part="pair" />
+
+## Cuál usar
+
+| | Rosepetal | Cubit |
+| --- | --- | --- |
+| **Qué es** | Un gato de peluche alargado, naranja y crema | Un pollito cuadrado cuyo ojo es un objetivo de cámara |
+| **Marca** | Rosepetal | AIS Vision Systems |
+| **Carácter** | Tranquilo, cariñoso, un poco tímido | Curioso, rápido, con ganas de ayudar |
+| **Dónde funciona mejor** | Publicaciones, correos, diapositivas, banners, actos | Apps, paneles, estados vacíos, mensajes de espera y de resultado |
+| **Formatos** | WebP, PNG, Blender | WebP, PNG, Blender, 3D en vivo para webs |
+
+El gato se llama igual que la marca. Cuando una frase pueda referirse a cualquiera de los dos, escribe «la mascota Rosepetal».
+
+Cuando aparecen juntas, Cubit mide el 55 % de la altura de Rosepetal, las dos pisan el mismo suelo y ninguna tapa a la otra.
+
+## Vistas
+
+### Rosepetal
+
+<MascotGallery lang="es" part="views" mascot="rosepetal" />
+
+### Cubit
+
+<MascotGallery lang="es" part="views" mascot="cubit" />
+
+## Colores
+
+Estos colores son de los personajes. No son colores de marca: los textos, los botones y los fondos siguen la [paleta de marca](/es/colour/).
+
+<MascotGallery lang="es" part="colours" />
+
+## Expresiones
+
+Elige la expresión por lo que la persona acaba de hacer o está a punto de hacer. El nombre en letra de código es el del archivo y el del marcador en la línea de tiempo de Blender.
+
+### Expresiones de Cubit
+
+<MascotGallery lang="es" part="expressions" mascot="cubit" />
+
+### Expresiones de Rosepetal
+
+Las miniaturas muestran la mitad superior; cada archivo tiene el cuerpo entero.
+
+<MascotGallery lang="es" part="expressions" mascot="rosepetal" />
+
+## Ejemplos de uso
+
+<MascotExamples lang="es" />
+
+- **En una app**, la mascota mide de 120 a 200 px de alto y va centrada sobre el título, con una sola acción debajo. Aparece en estados vacíos, de espera y de resultado, nunca junto a datos de trabajo.
+- **En una publicación o una diapositiva** ocupa como máximo la mitad de la pieza y mira o se inclina hacia el texto.
+- **Se puede cortar** con un borde de la pieza: Rosepetal, por debajo de los brazos; ninguna, por la cara.
+- **El logotipo va aparte**, con su [área de protección](/es/logos/#área-de-protección). Una mascota no es un logotipo, ni un icono de app, ni un favicon.
+
+En una página, usa el WebP al tamaño en que se muestra. El texto alternativo va vacío cuando el mensaje de al lado ya lo dice todo, y describe la escena cuando la mascota es el contenido.
+
+```html
+<img src="/mascots/cubit/success.webp" width="160" height="160" alt="">
+<img src="/mascots/rosepetal/thanks.webp" width="200" height="400" alt="Rosepetal says thank you">
+```
+
+| | Altura mínima | Altura habitual |
+| --- | ---: | ---: |
+| Cubit en pantalla | 64 px | 120–200 px |
+| Rosepetal en pantalla | 120 px | 240–480 px |
+| Cubit en papel | 15 mm | 30–60 mm |
+| Rosepetal en papel | 30 mm | 60–120 mm |
+
+Los archivos miden 1000 px con su margen transparente: a 300 ppp, Cubit se imprime hasta a 55 mm de alto y Rosepetal, hasta a 70 mm. Para algo más grande, renderiza el archivo de Blender al tamaño final.
+
+## Uso correcto
+
+<DoDont doLabel="Haz" dontLabel="No hagas"
+  dos={['Elige la expresión que corresponde al mensaje', 'Deja aire alrededor: un cuarto de su altura', 'Colócala sobre blanco, gris claro o azul claro', 'Conserva su sombra cuando está de pie en el suelo', 'Escribe el mensaje para que funcione sin la imagen']}
+  donts={['Usarla en alarmas, rechazos, seguridad o textos legales', 'Ponerla sobre fotos reales de máquinas o junto al logotipo de un cliente', 'Cambiar sus colores, sus proporciones, su ojo o su cara', 'Vestirla, escribirle encima o hacerla hablar', 'Repetirla en todas las pantallas o mostrar varias expresiones a la vez', 'Regenerarla con IA a partir de un render']} />
+
+## Modelos de Blender
+
+Cada mascota es un archivo .blend sin texturas externas. Ábrelo con Blender 5.3 o posterior. Cada expresión es un fotograma de la línea de tiempo con un marcador del mismo nombre: Cubit tiene 20 y Rosepetal, 12. Ve a un fotograma y pulsa F12 para renderizarlo con fondo transparente.
+
+| | Cubit | Rosepetal |
+| --- | --- | --- |
+| **Mover la mascota entera** | `CUBIT_control` | `ROSEPETAL_control` |
+| **Cabeza** | `Rig_Cubit` inclina a la vez el cuerpo y la cara | `Cabeza` |
+| **Brazos** | `Rig_Ala_derecha`, `Rig_Ala_izquierda` | `Hombro_derecho`, `Codo_derecho`, `Hombro_izquierdo`, `Codo_izquierdo` |
+| **Ojos** | `Rig_Ojo`, `Rig_Parpado` y los corazones, estrellas y espirales `Extra_Ojo_*` | `Ojo_*`; cerrados son `Ojo_*_feliz` y `Ojo_*_dormido` |
+| **Boca** | `Rig_Mandibula`, `Extra_Boca_o`, `Extra_Boca_triste` | Fija |
+| **Accesorios** | `Extra_*`: lupa, tableta, portátil, taza, bombilla, flor, tic, equis | Ninguno |
+
+«Derecha» e «izquierda» son las de la propia mascota.
+
+**Para crear una expresión**, ve a un fotograma vacío después del último, copia la pose más parecida, gira los controles e inserta fotogramas clave de rotación, posición y visibilidad. Añade un marcador con el nombre nuevo. Mueve los controles y deja las piezas como están, para que las uniones sigan cerradas. En Rosepetal, cada hombro y cada codo guarda dos poses listas en sus propiedades personalizadas, `pose_relajada` y `pose_patas_juntas`, en grados.
+
+```bash
+blender -b cubit.blend -o //cubit- -F PNG -f 4        # frame 4, «celebrate»
+python render.py cubit.blend out/cubit 1000 48 12 6 12.5 .2 celebrate,love
+python render.py rosepetal.blend out/rosepetal 1000 64 8 4 13 2.25
+```
+
+`render.py` y los scripts que construyen los dos modelos están en el repositorio, en `mascots/blender/`.
+
+## Cubit en webs
+
+Cubit también existe en vivo: pasea por el borde superior de un cuadro de texto, mira lo que se escribe, reacciona al cursor y se duerme cuando no pasa nada. Tiene 52 gestos y 7 formas de andar, todos en la demo. Al pasar el cursor por un botón se lee el nombre que se usa en el código.
+
+<CubitDemo lang="es" />
+
+Copia `cubit-three.js` y `cubit.glb` en la web y monta a Cubit sobre la caja que contiene el campo, cuando la página ya esté lista.
+
+```js
+const later = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+later(async () => {
+  try {
+    const [{ montarCubit }, modelo] = await Promise.all([
+      import('/cubit/cubit-three.js'),
+      fetch('/cubit/cubit.glb').then((r) => r.arrayBuffer()),
+    ]);
+    const cubit = montarCubit(document.querySelector('#box'), { modelo, alto: 112 });
+    cubit.haz('saluda');       // one gesture
+    cubit.estado('piensa');    // repeats while the answer arrives
+    cubit.estado(null);        // and ends it
+    // cubit.destruir() when the view closes
+  } catch { /* no WebGL or no model: the page stays the same, without Cubit */ }
+});
+```
+
+| Momento | Llamada |
+| --- | --- |
+| El asistente piensa, busca o escribe | `estado('piensa')`, `estado('busca')`, `estado('teclea')` |
+| Se están analizando imágenes | `estado('escanea')` |
+| Una espera larga o una reparación | `estado('espera')`, `estado('repara')` |
+| Termina la espera | `estado(null)` |
+| Ha salido bien, ha salido mal | `haz('acierto')`, `haz('fallo')` |
+| Un informe está listo, una sugerencia | `haz('informa')`, `haz('idea')` |
+| Saludo, celebración | `haz('saluda')`, `haz('celebra')` |
+
+| Opción | Qué hace | Por defecto |
+| --- | --- | ---: |
+| `modelo` | El archivo .glb, como ArrayBuffer | Obligatoria |
+| `alto` | Altura en píxeles | 112 |
+| `fps` | Fotogramas por segundo | 30 |
+| `siesta` | Segundos sin actividad hasta dormirse | 45 |
+| `pausa` | Pausa mínima y máxima entre gestos, en segundos | `[2, 5]` |
+| `campo` | El campo, si no es el primero de la caja | Primer `input` o `textarea` |
+
+- **Espacio:** deja 175 px libres por encima de la caja, y sin `overflow: hidden` en los elementos que la rodean.
+- **Campo:** un `input` o un `textarea`. No sigue a los editores `contenteditable`.
+- **Peso:** 316 KB comprimidos, con Three.js incluido. Cárgalo después de la página, nunca antes que el contenido.
+- **Accesibilidad:** se queda quieto cuando el sistema pide menos movimiento, y no aporta información por sí solo.
+- **Privacidad:** reacciona a palabras como «hola» o «gracias» dentro del navegador. No las guarda ni las envía.
+- **Idioma:** las pocas palabras que muestra en pantalla están en español.
+- **Uno por página**, y solo donde se escribe. No en pantallas de pago, de inicio de sesión ni de alarmas.
+
+Las otras llamadas son `ve(px, andar)` para ir a un punto, `duerme()` para dormir, `haciendo()` para saber el gesto en curso y `gestos` para la lista completa.
+
+## Descargas
+
+<MascotGallery lang="es" part="files" />
+
+Los archivos WebP sueltos están debajo de cada expresión.
