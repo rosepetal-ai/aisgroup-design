@@ -91,7 +91,7 @@ const DOWNLOADS = [
   ['Assets', 'Logos', async () => (await call('design_assets', { kind: 'logo' })).total > 0],
   ['Assets', 'Favicons', async () => (await call('design_assets', { kind: 'favicon' })).total > 0],
   ['Assets', 'Patterns and backgrounds', async () => (await call('design_assets', { kind: 'background' })).total > 0],
-  ['Assets', 'Mascots (held back by decision)', async () => typeof (await call('design_assets', { kind: 'mascot' })).pending === 'string'],
+  ['Assets', 'Mascots (Rosepetal and Cubit)', async () => { const r = await call('design_assets', { kind: 'mascot' }); return r.total > 0 && r.assets.every((a) => /\/downloads\/mascots\/(?:rosepetal|cubit)/.test(a.url)); }],
   ['Examples', 'HTML documents', async () => (await call('design_examples', {})).total > 0],
   ['Examples', 'Software views', async () => (await call('design_examples', { type: 'software-view' })).total > 0],
   ['Examples', '3D models (pending decision)', async () => typeof (await call('design_examples', { type: '3d-model' })).pending === 'string'],

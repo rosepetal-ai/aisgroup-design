@@ -65,7 +65,7 @@ const cell = (file, label) => plain(line(file, label).split('|').filter((c) => c
 const sentences = (s, n) => s.split(/(?<=\.)\s+(?=[A-Z])/).slice(0, n).join(' ');
 const sentence = (file, start) => { const i = read(file).indexOf(start); if (i < 0) fail(`Guide changed: no "${start}" in ${file}. Update hosted/build.mjs.`); return sentences(plain(read(file).slice(i).split('\n')[0]), 1); };
 
-const BRAND = 'en/brand.md', LOGOS = 'skills/ais-brand-guidelines/references/logos.md', DOWNLOADS = 'skills/resources-assets/references/downloads.md';
+const MASCOTS = 'skills/ais-brand-guidelines/references/mascots.md', BRAND = 'en/brand.md', LOGOS = 'skills/ais-brand-guidelines/references/logos.md', DOWNLOADS = 'skills/resources-assets/references/downloads.md';
 const WEB = 'skills/web-design/references/web-components.md', WEB_ASSETS = 'skills/web-design/references/assets.md';
 const rules = {
   logo: rule(BRAND, 'Use only the supplied logo files', 'Clear space is', 'Minimum widths'),
@@ -81,6 +81,7 @@ const rules = {
   stock: sentence(DOWNLOADS, 'Stock photographs link'),
   video: rule(DOWNLOADS, 'The brand intros, and'),
   poster: rule(DOWNLOADS, 'The brand intros, and'),
+  mascot: rule(BRAND, 'Two mascots:', 'A mascot accompanies', 'No mascots in production', 'Use the supplied renders'),
   code: 'Brand tools to run on your own files.',
   tokens: 'The tokens, version 1.0. Use design_tokens to get them in another format.'
 };
@@ -132,6 +133,10 @@ for (const e of library.entries.filter((e) => e.kind === 'photo' && e.origin !==
     const about = [e.title.includes(e.subjectLabel) ? e.title : `${e.subjectLabel}: ${e.title}`, ...v.variant.split('+').filter(Boolean).map((k) => VARIANT[k] ?? fail(`Unknown variant ${k} in ${v.file}.`))].join(', ');
     add('photo', path.basename(v.file, path.extname(v.file)), v.file, `${about}. ${library.origins[e.origin]}, ${v.width} × ${v.height} px.`);
   }
+// The two approved mascots, as the guide's Mascots page lists them: every expression with when to use it, views and files.
+const mascots = [...read(MASCOTS).matchAll(/^- \*\*(.+?)\*\* \(`([a-z-]+)`\): (.+?)\. \[[^\]]+\]\([^)]*\/(downloads\/mascots\/[^)]+)\)$/gm)];
+if (mascots.length < 40) fail(`Guide changed: ${mascots.length} mascot files read from ${MASCOTS}.`);
+for (const [, name, id, use, file] of mascots) add('mascot', id, file, `${name}: ${use}`);
 add('code', 'brand-check', 'downloads/qa/brand-check.js', cell(DOWNLOADS, 'brand-check.js'));
 add('code', 'overlay', 'downloads/overlays/overlay.mjs', cell(DOWNLOADS, 'overlay.mjs'));
 add('tokens', 'ais-theme-css', 'downloads/ais-theme.css', cell(DOWNLOADS, 'ais-theme.css'));

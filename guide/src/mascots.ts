@@ -50,6 +50,15 @@ export const mascots = {
 } as const;
 export type Mascot = keyof typeof mascots;
 
+/** The files under Downloads on the page. */
+export const downloads: { id: string; name: Text; file: string; label: string; image: string }[] = [
+  { id: 'rosepetal-blend', name: t('Rosepetal: Blender model', 'Rosepetal: modelo de Blender', 'Rosepetal: model de Blender'), file: 'rosepetal/rosepetal.blend', label: 'BLEND', image: 'rosepetal/cheer.webp' },
+  { id: 'rosepetal-expressions', name: t('Rosepetal: all expressions, PNG', 'Rosepetal: todas las expresiones, PNG', 'Rosepetal: totes les expressions, PNG'), file: 'rosepetal/rosepetal-expressions.zip', label: 'ZIP', image: 'rosepetal/happy.webp' },
+  { id: 'cubit-blend', name: t('Cubit: Blender model', 'Cubit: modelo de Blender', 'Cubit: model de Blender'), file: 'cubit/cubit.blend', label: 'BLEND', image: 'cubit/welcome.webp' },
+  { id: 'cubit-expressions', name: t('Cubit: all expressions, PNG', 'Cubit: todas las expresiones, PNG', 'Cubit: totes les expressions, PNG'), file: 'cubit/cubit-expressions.zip', label: 'ZIP', image: 'cubit/celebrate.webp' },
+  { id: 'cubit-web', name: t('Cubit for websites', 'Cubit para webs', 'Cubit per a webs'), file: 'cubit/cubit-web.zip', label: 'ZIP', image: 'cubit/type.webp' },
+];
+
 export const views: { id: string; name: Text }[] = [
   { id: 'front', name: t('Front', 'Frente', 'Davant') },
   { id: 'three-quarter', name: t('Three-quarter', 'Tres cuartos', 'Tres quarts') },

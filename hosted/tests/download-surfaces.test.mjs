@@ -60,9 +60,18 @@ test('Examples exposes existing software HTML, registry source and images withou
   const models = await call('design_examples', { type: '3d-model' });
   assert.equal(models.total, 0); assert.match(models.pending, /Pending a brand decision/);
 });
-test('unapproved mascots remain empty; machine models are excluded from downloads and the snapshot', async () => {
+test('only the approved mascots are served; machine models are excluded from downloads and the snapshot', async () => {
   const mascots = await call('design_assets', { kind: 'mascot' });
-  assert.equal(mascots.total, 0); assert.match(mascots.pending, /Held back/);
+  assert(mascots.total > 40); assert.match(mascots.pending, /Only Rosepetal and Cubit/);
+  for (const [query, file] of [['cubit blend', 'cubit/cubit.blend'], ['rosepetal blend', 'rosepetal/rosepetal.blend'], ['cubit celebrate', 'cubit/celebrate.webp']]) {
+    const { assets } = await call('design_assets', { kind: 'mascot', query });
+    const hit = assets.find(a => a.url.endsWith(`/downloads/mascots/${file}`));
+    assert(hit, query); assert.equal((await fetch(hit.url, { method: 'HEAD' })).status, 200, hit.url);
+  }
+  for (const file of ['mascots/lumina.webp', 'mascots/lumina/lumina.blend', 'mascots/cubit-old/x.webp', 'mascots/cubit/../lumina/x.webp', 'mascot/cubit.webp', 'brand-proposals/cubit.webp', 'machines/cubit/cubit.blend'])
+    assert.equal(allowedDownload(`downloads/${file}`), false, file);
+  const drawings = await call('design_assets', { kind: 'illustration' });
+  assert.equal(drawings.total, 0); assert.match(drawings.pending, /Held back/);
   for (const ext of ['glb', 'gltf', 'step', 'stp', 'stl', 'blend', 'obj', 'fbx', 'sldprt']) {
     assert.equal(allowedDownload(`downloads/machine.${ext}`), false);
     assert.equal((await fetch(`${server.url}/files/downloads/machine.${ext}`)).status, 404);

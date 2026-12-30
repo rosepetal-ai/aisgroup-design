@@ -4,7 +4,7 @@ import path from 'node:path';
 import { McpServer, fromJsonSchema } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { load as loadKnowledge, TOOLS as KNOWLEDGE, EXAMPLE_TYPES, bounded, LIMITS } from './tools.mjs';
-import { pending, APPROVED_MASCOTS } from './download-policy.mjs';
+import { pending } from './download-policy.mjs';
 import { loadSkillCatalog } from './skills.mjs';
 
 export function load(dir) {
@@ -124,10 +124,11 @@ export const TOOLS = {
     }
   },
   design_assets: {
-    description: 'Assets: logos, favicons, patterns/backgrounds, approved media and fonts. Mascots held back.',
+    description: 'Assets: logos, favicons, patterns/backgrounds, the Rosepetal and Cubit mascots, approved media and fonts.',
     schema: z.object({ query: text.optional(), kind: z.string().max(40).optional(), surface: z.enum(['social', 'print', 'office', 'deck', 'web']).optional(), offset }).strict(),
     run(data, args, base, files) {
-      if (['mascot', 'illustration'].includes(args.kind)) return { assets: APPROVED_MASCOTS, total: 0, next: null, pending: pending.mascots };
+      if (args.kind === 'illustration') return { assets: [], total: 0, next: null, pending: pending.illustrations };
+      if (args.kind === 'mascot') return { ...invoke('design_assets', data, args, base, files), pending: pending.mascots };
       if (args.kind === 'background') args = { ...args, kind: 'pattern' };
       const r = invoke('design_assets', data, args, base, files);
       if (!r.assets.some(a => BRAND_FILES[a.kind])) return r;
@@ -164,7 +165,7 @@ export const TOOLS = {
     }
   }
 };
-export const INSTRUCTIONS = 'AIS Group Design downloads: Code, Assets, Examples, Standards. Read-only. Use registry/package source and tokens; never invent brand rules or product facts. Vue app: read its package.json first; reka-ui/shadcn-vue: kind=components, PrimeVue: kind=primevue, Vuetify: kind=vuetify; no UI kit yet: ask the owner «shadcn-vue or PrimeVue?». Never move an app to another kit. In an app: the app mark and the product name alone, app favicons from logos/app; names exact (AIS Vision Systems, Rosepetal; never AISVision, RosePetal). Mascots held back; no machine CAD/models. Exterior renders only. Essential 1: Keep it simple.';
+export const INSTRUCTIONS = 'AIS Group Design downloads: Code, Assets, Examples, Standards. Read-only. Use registry/package source and tokens; never invent brand rules or product facts. Vue app: read its package.json first; reka-ui/shadcn-vue: kind=components, PrimeVue: kind=primevue, Vuetify: kind=vuetify; no UI kit yet: ask the owner «shadcn-vue or PrimeVue?». Never move an app to another kit. In an app: the app mark and the product name alone, app favicons from logos/app; names exact (AIS Vision Systems, Rosepetal; never AISVision, RosePetal). Mascots: only Rosepetal and Cubit, kind=mascot; no machine CAD/models. Exterior renders only. Essential 1: Keep it simple.';
 const omit = new Set(['maxLength', 'minLength', 'pattern', 'maximum', 'minimum', 'default', '$schema', 'additionalProperties']);
 const lean = value => Array.isArray(value) ? value.map(lean) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).filter(([k]) => !omit.has(k)).map(([k, v]) => [k, lean(v)])) : value;
 // The SDK's own schema check would refuse a bad enum without naming the valid values; the zod check in each call does.

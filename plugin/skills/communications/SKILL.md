@@ -5,7 +5,7 @@ description: "Write AIS copy and captions in EN, ES or CA. Redacción y estilo."
 
 # communications
 
-Apply the [writing essentials: use «» for prose quotes, UI labels and section names in every language; no decorative separators or English contractions](references/writing-essentials.md) to this reply and artifact; preserve syntax in code, JSON and raw file excerpts. [Production rules](../_shared/references/production-rules.md): no glow or gradients; mascots and illustrations stay held; no public CAD or mesh downloads.
+Apply the [writing essentials: use «» for prose quotes, UI labels and section names in every language; no decorative separators or English contractions](references/writing-essentials.md) to this reply and artifact; preserve syntax in code, JSON and raw file excerpts. [Production rules](../_shared/references/production-rules.md): no glow or gradients; Rosepetal and Cubit are the only public mascots; illustrations stay held; no public machine CAD or meshes.
 
 Rule [AIS-cba1a88e1cbf: Keep it simple: one purpose, the plainest layout, design and implementation that serve it.](../ais-brand-guidelines/references/retained-rules-01.md#ais-cba1a88e1cbf).
 

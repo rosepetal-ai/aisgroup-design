@@ -16,6 +16,6 @@ Each object below is input to an MCP client’s `callTool` method (`name` and `a
 
 `software-view` returns existing reusable views. `image` retrieves existing photographs; it is not the software-view request. No new screen is created. Retrieve registry source through Code when implementation is needed.
 
-Mascot and illustration slots stay empty. Machine model/CAD requests return no downloadable model; approved exterior images are the alternative. Check actual availability before reporting a URL or a completed retrieval.
+`design_assets` with `kind` `mascot` returns the two approved mascots, Rosepetal and Cubit, with their Blender and web models. The illustration slot stays empty. Machine model/CAD requests return no downloadable model; approved exterior images are the alternative. Check actual availability before reporting a URL or a completed retrieval.
 
 The current API accepts `surface` but does not use it to filter favicon or pattern results. Omitting it returns the same asset set. Confirm suitability from the returned usage and guide; do not invent a required API field.

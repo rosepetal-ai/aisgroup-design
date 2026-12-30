@@ -46,7 +46,7 @@ for (const item of registry.items.filter(i => i.type !== 'registry:theme')) {
 }
 fs.writeFileSync(path.join(OUT, 'examples/software.json'), JSON.stringify(software, null, 2));
 const catalogue = JSON.parse(fs.readFileSync(path.join(OUT, 'catalogue.json')));
-catalogue.assets = catalogue.assets.filter(a => a.kind !== 'mascot' && allowedDownload(a.file ?? a.source ?? ''));
+catalogue.assets = catalogue.assets.filter(a => allowedDownload(a.file ?? a.source ?? ''));
 catalogue.downloads = { Code: ['tailwind', 'components', 'web', 'primevue', 'vuetify'], Assets: ['logos', 'favicons', 'patterns', 'backgrounds', 'mascots'], Examples: ['html-documents', 'software-view', 'image', 'pdf', '3d-model'], Standards: ['tokens', 'dtcg', 'guidelines', 'rules'] };
 catalogue.pending = pending;
 fs.writeFileSync(path.join(OUT, 'catalogue.json'), JSON.stringify(catalogue, null, 1));
@@ -54,11 +54,6 @@ for (const file of fs.readdirSync(OUT, { recursive: true })) {
   const at = path.join(OUT, file);
   if (fs.lstatSync(at).isFile() && !allowedDownload(file)) fs.rmSync(at);
 }
-// A folder whose files are all held back leaves nothing behind, deepest first.
-for (const dir of fs.readdirSync(OUT, { recursive: true }).filter((f) => !allowedDownload(`${f}/`)).sort().reverse()) {
-  const at = path.join(OUT, dir);
-  if (fs.lstatSync(at).isDirectory() && !fs.readdirSync(at).length) fs.rmdirSync(at);
-}
 const catalog = await loadSkillCatalog(OUT);
 console.log(`Validated ${catalog.entries.length} MCP skills from the public snapshot.`);
-console.log(`Download groups: Code / Assets / Examples / Standards; ${software.length} existing software views; mascots and illustrations held back; no machine models.`);
+console.log(`Download groups: Code / Assets / Examples / Standards; ${software.length} existing software views; mascots: Rosepetal and Cubit; illustrations held back; no machine models.`);

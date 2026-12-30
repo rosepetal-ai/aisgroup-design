@@ -5,7 +5,7 @@ description: "Choose the publishing brand, logo and clear space."
 
 # ais-brand-guidelines
 
-Apply the [writing essentials: use «» for prose quotes, UI labels and section names in every language; no decorative separators or English contractions](../communications/references/writing-essentials.md) to this reply and artifact; preserve syntax in code, JSON and raw file excerpts. [Production rules](../_shared/references/production-rules.md): no glow or gradients; mascots and illustrations stay held; no public CAD or mesh downloads.
+Apply the [writing essentials: use «» for prose quotes, UI labels and section names in every language; no decorative separators or English contractions](../communications/references/writing-essentials.md) to this reply and artifact; preserve syntax in code, JSON and raw file excerpts. [Production rules](../_shared/references/production-rules.md): no glow or gradients; Rosepetal and Cubit are the only public mascots; illustrations stay held; no public machine CAD or meshes.
 
 Rule [AIS-cba1a88e1cbf: Keep it simple: one purpose, the plainest layout, design and implementation that serve it.](references/retained-rules-01.md#ais-cba1a88e1cbf).
 
@@ -18,6 +18,7 @@ Read only the reference needed for this task.
 - [brands](references/brands.md)
 - [index](references/index.md)
 - [logos](references/logos.md)
+- [mascots](references/mascots.md)
 
 Source rules, loaded only when needed:
 

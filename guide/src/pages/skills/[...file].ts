@@ -15,6 +15,7 @@ import {postAnatomy} from '../../data/post-anatomy';
 import kit from '../../data/kit.json';
 import {imageTypes,imageCopy} from '../../imagery';
 import { photos } from '../../photos';
+import { mascots, views, colours, downloads, gestures, walks } from '../../mascots';
 import { blue, neutral, status, statusDark, roles, core, hexFor } from '../../palette';
 import { postTypes } from '../../data/linkedin';
 import { usage, resolve } from '../../design/themes';
@@ -55,6 +56,16 @@ function markdown(entry: CollectionEntry<'guide'>, from: string) {
     .replace(/<IconDownloads[^>]*\/>/, '- [ais-icons.zip](/downloads/icons/ais-icons.zip)')
     .replace(/<PhotoDownloads[^>]*\/>/, () => photos().map((p) => `- [${p.name}](/${p.file})${p.frame ? ': video frame, never a print cover' : ''}`).join('\n'))
     .replace(/<VideoDownloads[^>]*\/>/, ['ais-vision-systems', 'rosepetal'].map((v) => `- ${v} intro: [1080p](/downloads/video/${v}-intro.mp4), [poster](/downloads/video/${v}-intro.jpg); the 4K original is on the guide's Downloads page`).join('\n'))
+    // The mascots: every expression, view and file with its public address (the plugin links to them, it holds no copy).
+    .replace(/<MascotGallery lang="en" part="(pair|views|colours|expressions|files)"(?: mascot="(cubit|rosepetal)")? \/>/g, (_, part, id: keyof typeof mascots) => {
+      const row = (name: string, key: string, use: string, file: string) => `- **${name}** (\`${key}\`): ${use}. [${file.split('.').pop()}](${LIVE}/downloads/mascots/${file})`;
+      if (part === 'pair') return row('Rosepetal and Cubit', 'rosepetal-and-cubit', 'Both together, at their relative size', 'rosepetal-and-cubit.webp');
+      if (part === 'views') return views.map((v) => row(`${mascots[id].name}, ${v.name.en.toLowerCase()}`, `${id}-view-${v.id}`, 'Reference view', `${id}/view-${v.id}.webp`)).join('\n');
+      if (part === 'colours') return Object.entries(colours).map(([k, list]) => `- ${mascots[k as keyof typeof mascots].name}: ${list.map((c) => `${c.name.en.toLowerCase()} \`${c.hex}\``).join(', ')}`).join('\n');
+      if (part === 'expressions') return mascots[id].list.map((x) => row(`${mascots[id].name}, ${x.name.en.toLowerCase()}`, `${id}-${x.id}`, x.use.en, `${id}/${x.id}.webp`)).join('\n');
+      return downloads.map((f) => row(f.name.en, f.id, `${f.label} file`, f.file)).join('\n');
+    })
+    .replace(/<CubitDemo[^>]*\/>/g, () => `${gestures.map((g) => `- ${g.group.en}: ${g.list.map(([k, name]) => `\`${k}\` (${name.en.toLowerCase()})`).join(', ')}`).join('\n')}\n- Walks, for \`ve()\`: ${walks.map(([k, name]) => `\`${k}\` (${name.en.toLowerCase()})`).join(', ')}`)
     // Format examples carry the same rules in the guide and the agent reference.
     .replace(/<KitFinal\b[^>]*rules=\{(\{[^\n]*?\})\}[^>]*\/>/g, (_, rules) => Object.entries(JSON.parse(rules) as Record<string, string>).map(([id, rule]) => {
       const piece = kit.find((k) => k.id === id);

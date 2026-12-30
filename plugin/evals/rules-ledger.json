@@ -68078,7 +68078,12 @@
       ],
       "ownerSkill": "ais-brand-guidelines",
       "owner": "skills/ais-brand-guidelines/references/retained-rules-04.md",
-      "enforcedBy": []
+      "enforcedBy": [],
+      "status": "superseded",
+      "supersededBy": "AIS-3d9c49e7ddd0",
+      "supersededScope": "approved-mascots",
+      "supersededDate": "2026-12-30",
+      "supersededNote": "Apply the dated resolution to the mascot clause; illustrations stay held back."
     },
     {
       "id": "AIS-ca128a3a9848",
@@ -85860,6 +85865,27 @@
           "file": "brand-decisions",
           "line": 372,
           "text": "4. Illustrations and mascots: the assets stay held back (no downloads, no MCP). The guide's illustration guidance stays."
+        }
+      ],
+      "ownerSkill": "resources-assets",
+      "owner": "skills/resources-assets/references/retained-resolutions.md",
+      "enforcedBy": [],
+      "addedAfterBaseline": true,
+      "status": "superseded",
+      "supersededBy": "AIS-3d9c49e7ddd0",
+      "supersededScope": "approved-mascots",
+      "supersededDate": "2026-12-30",
+      "supersededNote": "Apply the dated resolution to the mascot clause; illustrations stay held back."
+    },
+    {
+      "id": "AIS-3d9c49e7ddd0",
+      "rule": "Mascots: Rosepetal and Cubit are approved and public in the guide, the plugin and the MCP, with their Blender and web models. Other mascot proposals and illustration assets stay held back.",
+      "source": "brand decisions",
+      "sources": [
+        {
+          "file": "brand decisions",
+          "line": 1,
+          "text": "Mascots: Rosepetal and Cubit are approved and public in the guide, the plugin and the MCP, with their Blender and web models. Other mascot proposals and illustration assets stay held back."
         }
       ],
       "ownerSkill": "resources-assets",
