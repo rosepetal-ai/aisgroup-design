@@ -54,6 +54,11 @@ for (const file of fs.readdirSync(OUT, { recursive: true })) {
   const at = path.join(OUT, file);
   if (fs.lstatSync(at).isFile() && !allowedDownload(file)) fs.rmSync(at);
 }
+// A folder whose files are all held back leaves nothing behind, deepest first.
+for (const dir of fs.readdirSync(OUT, { recursive: true }).filter((f) => !allowedDownload(`${f}/`)).sort().reverse()) {
+  const at = path.join(OUT, dir);
+  if (fs.lstatSync(at).isDirectory() && !fs.readdirSync(at).length) fs.rmdirSync(at);
+}
 const catalog = await loadSkillCatalog(OUT);
 console.log(`Validated ${catalog.entries.length} MCP skills from the public snapshot.`);
 console.log(`Download groups: Code / Assets / Examples / Standards; ${software.length} existing software views; mascots and illustrations held back; no machine models.`);
